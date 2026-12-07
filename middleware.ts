@@ -1,9 +1,11 @@
 import { createServerClient } from '@supabase/ssr';
-import { SUPABASE_URL, SUPABASE_KEY } from '@/lib/supabase/env';
+import { SUPABASE_URL, SUPABASE_KEY, SUPABASE_READY } from '@/lib/supabase/env';
 import { NextResponse, type NextRequest } from 'next/server';
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
+  if (!SUPABASE_READY) return response;
+  try {
   const supabase = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
     cookies: {
       getAll: () => request.cookies.getAll(),
@@ -15,6 +17,9 @@ export async function middleware(request: NextRequest) {
     },
   });
   await supabase.auth.getUser();
+  } catch {
+    // не роняем сайт, если Supabase недоступен
+  }
   return response;
 }
 

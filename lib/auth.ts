@@ -1,9 +1,11 @@
 import { redirect } from 'next/navigation';
 import { createClient } from './supabase/server';
+import { SUPABASE_READY } from './supabase/env';
 
 export type Profile = { id: string; full_name: string; class_name: string; phone: string; role: 'student' | 'teacher'; status: 'pending' | 'approved' | 'rejected'; created_at: string };
 
 export async function getSession() {
+  if (!SUPABASE_READY) redirect('/setup');
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { supabase, user: null, profile: null };
