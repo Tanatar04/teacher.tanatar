@@ -21,3 +21,16 @@ export function summarize(done: Set<string>) {
   const next = LESSONS.find((l) => !done.has(l.id)) ?? null;
   return { sections, total: LESSONS.length, done: done.size, percent: pct(done.size, LESSONS.length), next };
 }
+
+/** Дни подряд с активностью (уроки или тесты), по времени Казахстана. */
+export function streak(dates: string[]) {
+  const day = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Almaty' });
+  const set = new Set(dates.map((d) => day(new Date(d))));
+  let n = 0;
+  const d = new Date();
+  if (!set.has(day(d))) d.setDate(d.getDate() - 1); // сегодня ещё не занимался — считаем со вчера
+  while (set.has(day(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+export const days = (n: number) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'день' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'дня' : 'дней');

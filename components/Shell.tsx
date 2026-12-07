@@ -1,37 +1,52 @@
 import Link from 'next/link';
 import { signOut } from '@/app/actions';
 import type { Profile } from '@/lib/auth';
+import Icon, { Logo } from './Icon';
 
 type Item = { href: string; icon: string; label: string; soon?: boolean };
 
-const STUDENT: Item[] = [
-  { href: '/student', icon: '🏠', label: 'Главная' },
-  { href: '/course', icon: '📚', label: 'Программа курса' },
-  { href: '#', icon: '📝', label: 'Пробные ЕНТ', soon: true },
-  { href: '#', icon: '🔁', label: 'Работа над ошибками', soon: true },
+const ENT: Item[] = [
+  { href: '/student', icon: 'home', label: 'Главная' },
+  { href: '/course', icon: 'book', label: 'Программа курса' },
+  { href: '/results', icon: 'test', label: 'Мои тесты' },
+  { href: '#mock', icon: 'trophy', label: 'Пробные ЕНТ', soon: true },
+  { href: '#mistakes', icon: 'redo', label: 'Работа над ошибками', soon: true },
+];
+const G6: Item[] = [
+  { href: '/g6', icon: 'home', label: 'Мои тесты' },
+  { href: '/results', icon: 'trophy', label: 'Мои результаты' },
 ];
 const TEACHER: Item[] = [
-  { href: '/teacher', icon: '📊', label: 'Ученики и заявки' },
-  { href: '/teacher/content', icon: '🎬', label: 'Видео и тесты' },
-  { href: '#', icon: '📝', label: 'Пробные ЕНТ', soon: true },
-  { href: '/course', icon: '👀', label: 'Курс глазами ученика' },
+  { href: '/teacher', icon: 'users', label: 'Ученики и заявки' },
+  { href: '/teacher/content', icon: 'video', label: 'Видеоуроки' },
+  { href: '/teacher/tests', icon: 'test', label: 'Тесты' },
+  { href: '#mock', icon: 'trophy', label: 'Пробные ЕНТ', soon: true },
+  { href: '/course', icon: 'eye', label: 'Курс ЕНТ' },
+  { href: '/g6', icon: 'six', label: 'Кабинет 6 класса' },
 ];
 
-export default function Shell({ profile, active, children }: { profile: Profile; active: string; children: React.ReactNode }) {
-  const items = profile.role === 'teacher' ? TEACHER : STUDENT;
+export default function Shell({ profile, active, children, badge }: { profile: Profile; active: string; children: React.ReactNode; badge?: Record<string, number> }) {
+  const items = profile.role === 'teacher' ? TEACHER : profile.track === 'g6' ? G6 : ENT;
+  const initials = (profile.full_name || '?').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+  const sub = profile.role === 'teacher' ? 'Учитель' : [profile.track === 'g6' ? '6 класс' : 'ЕНТ', profile.class_name].filter(Boolean).join(' · ');
   return (
     <div className="shell">
-      <aside className="side">
-        <Link href="/" className="logo"><i>∑</i> ЕНТ Математика</Link>
-        {items.map((it) => it.soon ? (
-          <span key={it.label} className="nav" style={{ opacity: .5, cursor: 'default' }}>{it.icon} {it.label}<span className="soon">скоро</span></span>
-        ) : (
-          <Link key={it.label} href={it.href} className={'nav' + (active === it.href ? ' on' : '')}>{it.icon} {it.label}</Link>
-        ))}
+      <aside className={'side' + (profile.role === 'teacher' ? ' dark' : '')}>
+        <Link href="/" className="side-logo"><Logo dark={profile.role === 'teacher'} /></Link>
+        <nav className="side-nav">
+          {items.map((it) => it.soon ? (
+            <span key={it.label} className="nav off"><Icon name={it.icon} /><span style={{ flex: 1 }}>{it.label}</span><span className="soon">скоро</span></span>
+          ) : (
+            <Link key={it.label} href={it.href} className={'nav' + (active === it.href ? ' on' : '')}>
+              <Icon name={it.icon} /><span style={{ flex: 1 }}>{it.label}</span>
+              {badge?.[it.href] ? <span className="badge">{badge[it.href]}</span> : null}
+            </Link>
+          ))}
+        </nav>
         <div className="me">
-          <b>{profile.full_name || 'Без имени'}</b>
-          {profile.role === 'teacher' ? 'Учитель' : profile.class_name ? `Ученик · ${profile.class_name}` : 'Ученик'}
-          <form action={signOut}><button>Выйти</button></form>
+          <span className="avatar">{initials}</span>
+          <span style={{ flex: 1, minWidth: 0 }}><b>{profile.full_name || 'Без имени'}</b><span className="muted small">{sub}</span></span>
+          <form action={signOut}><button title="Выйти" aria-label="Выйти"><Icon name="logout" size={18} /></button></form>
         </div>
       </aside>
       <main className="main">{children}</main>

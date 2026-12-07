@@ -8,4 +8,4 @@ const DEFAULT_KEY = 'sb_publishable_qRuiuH8kRjXvRnlWN3ktkQ_SbT6259u';
 
 export const SUPABASE_URL = clean(process.env.NEXT_PUBLIC_SUPABASE_URL) || DEFAULT_URL;
 export const SUPABASE_KEY = clean(process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) || clean(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) || DEFAULT_KEY;
-export const SUPABASE_READY = /^https:\/\/.+/.test(SUPABASE_URL) && SUPABASE_KEY.length > 10;
+export const SUPABASE_READY = /^https?:\/\/.+/.test(SUPABASE_URL) && SUPABASE_KEY.length > 10;
