@@ -25,8 +25,14 @@ export async function signUp(_: unknown, form: FormData) {
 export async function signIn(_: unknown, form: FormData) {
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email: str(form, 'email'), password: str(form, 'password') });
-  if (error) return { error: 'Неверная почта или пароль.' };
+  if (error) {
+    const m = error.message.toLowerCase();
+    if (m.includes('not confirmed')) return { error: 'Почта не подтверждена. Откройте письмо от Supabase и нажмите ссылку (или учитель может отключить подтверждение почты).' };
+    if (m.includes('invalid login')) return { error: 'Неверная почта или пароль.' };
+    return { error: 'Не удалось войти: ' + error.message };
+  }
   const { profile } = await getSession();
+  if (!profile) return { error: 'Вход выполнен, но профиль не найден. Проверьте, что файл schema.sql выполнен в Supabase полностью.' };
   redirect(homeFor(profile));
 }
 
