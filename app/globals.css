@@ -235,3 +235,5 @@ p { margin: 0; }
 .sq-btn.no:hover { border-color: #DC2626; }
 .sq-btn.yes { background: var(--green); border-color: var(--green); color: #fff; }
 .sq-btn.yes:hover { filter: brightness(1.08); }
+
+.badge.red { background: #EF4444; color: #fff; box-shadow: 0 0 0 3px rgba(239,68,68,.25); }

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { signOut } from '@/app/actions';
 import type { Profile } from '@/lib/auth';
 import Icon, { Logo } from './Icon';
+import { createClient } from '@/lib/supabase/server';
 
 type Item = { href: string; icon: string; label: string; soon?: boolean };
 
@@ -25,7 +26,13 @@ const TEACHER: Item[] = [
   { href: '/g6', icon: 'six', label: 'Кабинет 6 класса' },
 ];
 
-export default function Shell({ profile, active, children, badge }: { profile: Profile; active: string; children: React.ReactNode; badge?: Record<string, number> }) {
+export default async function Shell({ profile, active, children, badge = {} }: { profile: Profile; active: string; children: React.ReactNode; badge?: Record<string, number> }) {
+  if (profile.role === 'teacher') {
+    // красный счётчик новых заявок у пункта «Ученики и заявки»
+    const supabase = await createClient();
+    const { count } = await supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'student').eq('status', 'pending');
+    if (count) badge = { ...badge, '/teacher': count };
+  }
   const items = profile.role === 'teacher' ? TEACHER : profile.track === 'g6' ? G6 : ENT;
   const initials = (profile.full_name || '?').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
   const sub = profile.role === 'teacher' ? 'Учитель' : [profile.track === 'g6' ? '6 класс' : 'ЕНТ', profile.class_name].filter(Boolean).join(' · ');
@@ -39,7 +46,7 @@ export default function Shell({ profile, active, children, badge }: { profile: P
           ) : (
             <Link key={it.label} href={it.href} className={'nav' + (active === it.href ? ' on' : '')}>
               <Icon name={it.icon} /><span style={{ flex: 1 }}>{it.label}</span>
-              {badge?.[it.href] ? <span className="badge">{badge[it.href]}</span> : null}
+              {badge[it.href] ? <span className="badge red" title="Новые заявки">{badge[it.href]}</span> : null}
             </Link>
           ))}
         </nav>

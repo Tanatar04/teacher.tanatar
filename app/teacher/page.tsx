@@ -123,7 +123,7 @@ export default async function TeacherHome({ searchParams }: { searchParams: Prom
 
         <section style={{ flex: '1 1 300px', display: 'flex', flexDirection: 'column', gap: 24 }}>
           <div className="card">
-            <h2 style={{ fontSize: 18, marginBottom: 14 }}>Заявки на доступ {pending.length > 0 && <span className="badge" style={{ marginLeft: 6 }}>{pending.length}</span>}</h2>
+            <h2 style={{ fontSize: 18, marginBottom: 14 }}>Заявки на доступ {pending.length > 0 && <span className="badge red" style={{ marginLeft: 6 }}>{pending.length}</span>}</h2>
             {pending.length === 0 ? <p className="muted small">Новых заявок нет.</p> : pending.map((s) => (
               <div key={s.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderTop: '1px solid #F0F1F7' }}>
                 <span style={{ flex: 1, minWidth: 0 }}><b style={{ display: 'block' }}>{s.full_name || 'Без имени'}</b><span className="muted small">{s.track === 'g6' ? '6 класс' : 'ЕНТ'}{s.class_name ? ' · ' + s.class_name : ''}</span></span>
