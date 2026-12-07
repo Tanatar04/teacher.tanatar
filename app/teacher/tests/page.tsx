@@ -25,7 +25,7 @@ export default async function TeacherTests({ searchParams }: { searchParams: Pro
   for (const t of all.filter((t) => t.track === 'ent')) byUnit.set(t.unit_id, [...(byUnit.get(t.unit_id) ?? []), t]);
   const g6 = all.filter((t) => t.track === 'g6').reverse();
   const sel = SECTIONS.find((s) => s.num === sp.s) ?? SECTIONS[0];
-  const entCount = all.length - g6.length;
+  const entCount = all.filter((t) => t.track === 'ent').length;
 
   const TestLine = ({ t }: { t: Row }) => {
     const st = stats.get(t.id);

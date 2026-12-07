@@ -17,10 +17,15 @@ D) 35
 Решите уравнение: 3x − 7 = 11
 Ответ: 6`;
 
+// ISO → значение для <input type="datetime-local"> во времени браузера
+const toLocal = (iso?: string | null) => { if (!iso) return ''; const d = new Date(iso); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
+
 export default function TestEditor({ init, track, unitId, backHref }: {
-  init: { id?: string; title: string; questions: Question[]; published: boolean };
-  track: 'ent' | 'g6'; unitId: string; backHref: string;
+  init: { id?: string; title: string; questions: Question[]; published: boolean; opens_at?: string | null; due_at?: string | null };
+  track: 'ent' | 'g6' | 'mock'; unitId: string; backHref: string;
 }) {
+  const [opens, setOpens] = useState(toLocal(init.opens_at));
+  const [due, setDue] = useState(toLocal(init.due_at));
   const router = useRouter();
   const [title, setTitle] = useState(init.title);
   const [published, setPublished] = useState(init.published);
@@ -43,7 +48,8 @@ export default function TestEditor({ init, track, unitId, backHref }: {
 
   const save = () => start(async () => {
     setMsg({});
-    const r = await saveTest({ id: init.id, track, unit_id: unitId, title, questions: qs, published });
+    const r = await saveTest({ id: init.id, track, unit_id: unitId, title, questions: qs, published,
+      opens_at: opens ? new Date(opens).toISOString() : null, due_at: due ? new Date(due).toISOString() : null });
     if ('error' in r && r.error) { setMsg({ err: r.error }); return; }
     router.push(backHref);
     router.refresh();
@@ -57,6 +63,12 @@ export default function TestEditor({ init, track, unitId, backHref }: {
           <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} style={{ width: 18, height: 18 }} />
           <span><b>Опубликован</b> <span className="muted small">— ученики видят тест. Снимите галочку, чтобы сохранить черновик.</span></span>
         </label>
+        {track === 'mock' && (
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginTop: 16 }}>
+            <div className="field" style={{ margin: 0 }}><label>Откроется у учеников</label><input className="input" type="datetime-local" value={opens} onChange={(e) => setOpens(e.target.value)} /><span className="muted" style={{ fontSize: 12 }}>Пусто — сразу после сохранения</span></div>
+            <div className="field" style={{ margin: 0 }}><label>Сдать до</label><input className="input" type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} /><span className="muted" style={{ fontSize: 12 }}>Пусто — без срока</span></div>
+          </div>
+        )}
       </div>
 
       <div className="card" style={{ background: 'var(--accent-soft)', boxShadow: 'none', display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>

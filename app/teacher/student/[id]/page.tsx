@@ -15,9 +15,12 @@ export default async function StudentProgress({ params, searchParams }: { params
   const st = data as Profile;
   const track = st.track === 'g6' ? 'g6' : 'ent';
   const [done, results, { data: testRows }] = await Promise.all([
-    getDoneSet(supabase, id), getResults(supabase, id),
+    getDoneSet(supabase, id), getResults(supabase, id, track),
     supabase.from('tests').select('id, unit_id, title, questions, track').eq('track', track).eq('published', true).order('created_at'),
   ]);
+  const { data: mockRows } = track === 'ent'
+    ? await supabase.from('test_results').select('test_id, score, max_score, created_at, tests(title)').eq('user_id', id).eq('track', 'mock').order('created_at')
+    : { data: [] as never[] };
   const tests: TestInfo[] = (testRows ?? []).map((t) => ({ id: t.id, unit_id: t.unit_id, title: t.title, question_count: t.questions.length }));
   const testsByUnit = new Map<string, TestInfo[]>();
   for (const t of tests) testsByUnit.set(t.unit_id, [...(testsByUnit.get(t.unit_id) ?? []), t]);
@@ -55,6 +58,21 @@ export default async function StudentProgress({ params, searchParams }: { params
           ? <div className="card kpi"><p className="muted small">Уроков пройдено</p><div className="v">{s.done} <span className="muted" style={{ fontSize: 18 }}>из {s.total}</span></div></div>
           : <div className="card kpi" style={weakCount ? { background: '#FEF2F2' } : undefined}><p className="muted small">Нужно повторить</p><div className="v" style={weakCount ? { color: '#B91C1C' } : undefined}>{weakCount}</div></div>}
       </div>
+
+      {track === 'ent' && (
+        <div className="card" style={{ marginBottom: 24 }}>
+          <h2 style={{ fontSize: 18, marginBottom: 10 }}>Пробные ЕНТ</h2>
+          {!mockRows?.length ? <p className="muted small">Ещё не сдавал(а) пробные ЕНТ.</p> : (
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              {mockRows.map((r) => {
+                const p = r.max_score ? Math.round((r.score / r.max_score) * 100) : 0;
+                const title = (r.tests as unknown as { title: string } | null)?.title ?? 'Вариант';
+                return <Link key={r.test_id} href={`/teacher/mock/${r.test_id}`} className={'chip ' + scoreColor(p)} style={{ padding: '8px 12px', fontSize: 13 }}>{title}: {r.score}/{r.max_score}</Link>;
+              })}
+            </div>
+          )}
+        </div>
+      )}
 
       {track === 'g6' ? (
         <div className="card">

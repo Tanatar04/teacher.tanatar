@@ -82,10 +82,10 @@ export async function submitTest(testId: string, answers: (string | null)[]) {
 }
 
 /** Учитель создаёт или меняет тест. */
-export async function saveTest(input: { id?: string; track: 'ent' | 'g6'; unit_id: string; title: string; questions: Question[]; published: boolean }) {
+export async function saveTest(input: { id?: string; track: 'ent' | 'g6' | 'mock'; unit_id: string; title: string; questions: Question[]; published: boolean; opens_at?: string | null; due_at?: string | null }) {
   const { supabase } = await requireTeacher();
-  if (input.track === 'g6') input.unit_id = 'g6';
-  const okUnit = input.track === 'g6' || !!getLesson(input.unit_id);
+  if (input.track !== 'ent') input.unit_id = input.track;
+  const okUnit = input.track !== 'ent' || !!getLesson(input.unit_id);
   if (!okUnit) return { error: 'Не найден урок или тема.' };
   const questions = input.questions
     .map((q) => q.type === 'input'
@@ -98,7 +98,8 @@ export async function saveTest(input: { id?: string; track: 'ent' | 'g6'; unit_i
     if (q.type === 'input' && !q.answer) return { error: `Вопрос ${i + 1}: напишите правильный ответ.` };
     if (q.type === 'choice' && ((q.options?.filter(Boolean).length ?? 0) < 2 || !q.options?.[q.correct ?? 0])) return { error: `Вопрос ${i + 1}: нужно минимум 2 варианта и отмеченный правильный.` };
   }
-  const row = { track: input.track, unit_id: input.unit_id, title: input.title.trim(), questions, published: input.published, updated_at: new Date().toISOString() };
+  const row: Record<string, unknown> = { track: input.track, unit_id: input.unit_id, title: input.title.trim(), questions, published: input.published, updated_at: new Date().toISOString() };
+  if (input.track === 'mock') { row.opens_at = input.opens_at || null; row.due_at = input.due_at || null; }
   const res = input.id
     ? await supabase.from('tests').update(row).eq('id', input.id).select('id').single()
     : await supabase.from('tests').insert(row).select('id').single();
@@ -111,5 +112,6 @@ export async function deleteTest(form: FormData) {
   const { supabase } = await requireTeacher();
   await supabase.from('tests').delete().eq('id', str(form, 'id'));
   revalidatePath('/', 'layout');
-  redirect('/teacher/tests?t=' + (str(form, 'track') || 'ent'));
+  const tr = str(form, 'track');
+  redirect(tr === 'mock' ? '/teacher/mock' : '/teacher/tests?t=' + (tr || 'ent'));
 }

@@ -9,7 +9,7 @@ const TINTS = [['#EEF0FA', '#4F46E5'], ['#DCFCE7', '#16A34A'], ['#FEF3C7', '#D97
 
 export default async function Grade6() {
   const { supabase, user, profile } = await requireStudent('g6');
-  const [byUnit, results] = await Promise.all([listTests(supabase, 'g6'), getResults(supabase, user.id)]);
+  const [byUnit, results] = await Promise.all([listTests(supabase, 'g6'), getResults(supabase, user.id, 'g6')]);
   const tests = [...byUnit.values()].flat().reverse(); // новые сверху
   const solved = tests.filter((t) => results.byTest.has(t.id));
   const avg = solved.length ? Math.round(solved.reduce((a, t) => a + results.byTest.get(t.id)!.percent, 0) / solved.length) : null;

@@ -8,7 +8,7 @@ type Q = { type: 'choice' | 'input'; text: string; options: string[] };
 type Result = { score: number; max: number; details: { ok: boolean; given: string | null; right: string }[] };
 const LETTERS = 'ABCDEFGH';
 
-export default function TestRunner({ id, title, questions, backHref, backLabel }: { id: string; title: string; questions: Q[]; backHref: string; backLabel: string }) {
+export default function TestRunner({ id, title, questions, backHref, backLabel, once = false }: { id: string; title: string; questions: Q[]; backHref: string; backLabel: string; once?: boolean }) {
   const [answers, setAnswers] = useState<(string | null)[]>(() => questions.map(() => null));
   const [cur, setCur] = useState(0);
   const [result, setResult] = useState<Result | null>(null);
@@ -35,7 +35,7 @@ export default function TestRunner({ id, title, questions, backHref, backLabel }
           <div style={{ fontFamily: 'Manrope', fontSize: 54, fontWeight: 800, lineHeight: 1 }}>{result.score} <span style={{ fontSize: 28, opacity: .7 }}>из {result.max}</span></div>
           <div className="bar" style={{ maxWidth: 320, margin: '18px auto 22px', background: 'rgba(255,255,255,.2)', height: 10 }}><span style={{ width: p + '%', background: '#fff' }} /></div>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button className="btn white" onClick={() => { setResult(null); setAnswers(questions.map(() => null)); setCur(0); }}>↻ Пройти ещё раз</button>
+            {!once && <button className="btn white" onClick={() => { setResult(null); setAnswers(questions.map(() => null)); setCur(0); }}>↻ Пройти ещё раз</button>}
             <Link className="btn" style={{ background: 'rgba(255,255,255,.15)' }} href={backHref}>{backLabel}</Link>
           </div>
         </div>

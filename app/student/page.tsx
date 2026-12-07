@@ -13,7 +13,7 @@ export default async function StudentHome() {
   const [done, tests, results, { data: activity }] = await Promise.all([
     getDoneSet(supabase, user.id),
     listTests(supabase, 'ent'),
-    getResults(supabase, user.id),
+    getResults(supabase, user.id, 'ent'),
     supabase.from('lesson_progress').select('completed_at').eq('user_id', user.id),
   ]);
   const s = summarize(done);

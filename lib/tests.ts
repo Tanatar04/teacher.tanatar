@@ -1,8 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-export type Track = 'ent' | 'g6';
+export type Track = 'ent' | 'g6' | 'mock';
 export type Question = { type: 'choice' | 'input'; text: string; options?: string[]; correct?: number; answer?: string };
-export type TestInfo = { id: string; unit_id: string; title: string; question_count: number };
+export type TestInfo = { id: string; unit_id: string; title: string; question_count: number; opens_at?: string | null; due_at?: string | null; created_at?: string };
 export type Best = { score: number; max: number; percent: number; tries: number };
 
 /** Опубликованные тесты курса (без ответов), сгруппированные по уроку/теме. */
@@ -14,8 +14,10 @@ export async function listTests(supabase: SupabaseClient, track: Track) {
 }
 
 /** Лучший результат ученика по каждому тесту + сводка по урокам/темам. */
-export async function getResults(supabase: SupabaseClient, userId: string) {
-  const { data } = await supabase.from('test_results').select('test_id, lesson_id, score, max_score, created_at').eq('user_id', userId).not('test_id', 'is', null);
+export async function getResults(supabase: SupabaseClient, userId: string, track?: Track) {
+  let q = supabase.from('test_results').select('test_id, lesson_id, score, max_score, created_at').eq('user_id', userId).not('test_id', 'is', null);
+  if (track) q = q.eq('track', track);
+  const { data } = await q;
   const byTest = new Map<string, Best>();
   for (const r of data ?? []) {
     const percent = r.max_score ? Math.round((r.score / r.max_score) * 100) : 0;

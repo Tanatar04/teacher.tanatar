@@ -10,7 +10,7 @@ const ENT: Item[] = [
   { href: '/student', icon: 'home', label: 'Главная' },
   { href: '/course', icon: 'book', label: 'Программа курса' },
   { href: '/results', icon: 'test', label: 'Мои тесты' },
-  { href: '#mock', icon: 'trophy', label: 'Пробные ЕНТ', soon: true },
+  { href: '/mock', icon: 'trophy', label: 'Пробные ЕНТ' },
   { href: '#mistakes', icon: 'redo', label: 'Работа над ошибками', soon: true },
 ];
 const G6: Item[] = [
@@ -21,17 +21,27 @@ const TEACHER: Item[] = [
   { href: '/teacher', icon: 'users', label: 'Ученики и заявки' },
   { href: '/teacher/content', icon: 'video', label: 'Видеоуроки' },
   { href: '/teacher/tests', icon: 'test', label: 'Тесты' },
-  { href: '#mock', icon: 'trophy', label: 'Пробные ЕНТ', soon: true },
+  { href: '/teacher/mock', icon: 'trophy', label: 'Пробные ЕНТ' },
   { href: '/course', icon: 'eye', label: 'Курс ЕНТ' },
   { href: '/g6', icon: 'six', label: 'Кабинет 6 класса' },
 ];
 
-export default async function Shell({ profile, active, children, badge = {} }: { profile: Profile; active: string; children: React.ReactNode; badge?: Record<string, number> }) {
+export default async function Shell({ profile, active, children, badge = {} }: { profile: Profile; active: string; children: React.ReactNode; badge?: Record<string, number | string> }) {
   if (profile.role === 'teacher') {
     // красный счётчик новых заявок у пункта «Ученики и заявки»
     const supabase = await createClient();
     const { count } = await supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'student').eq('status', 'pending');
     if (count) badge = { ...badge, '/teacher': count };
+  } else if (profile.track !== 'g6') {
+    // метка NEW, если открыт вариант пробного ЕНТ, который ученик ещё не сдал
+    const supabase = await createClient();
+    const [{ data: mocks }, { data: mine }] = await Promise.all([
+      supabase.rpc('list_tests', { p_track: 'mock' }),
+      supabase.from('test_results').select('test_id').eq('user_id', profile.id).eq('track', 'mock'),
+    ]);
+    const done = new Set((mine ?? []).map((r) => r.test_id));
+    const fresh = ((mocks ?? []) as { id: string; due_at: string | null }[]).some((t) => !done.has(t.id) && (!t.due_at || new Date(t.due_at).getTime() > Date.now()));
+    if (fresh) badge = { ...badge, '/mock': 'NEW' };
   }
   const items = profile.role === 'teacher' ? TEACHER : profile.track === 'g6' ? G6 : ENT;
   const initials = (profile.full_name || '?').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
@@ -46,7 +56,7 @@ export default async function Shell({ profile, active, children, badge = {} }: {
           ) : (
             <Link key={it.label} href={it.href} className={'nav' + (active === it.href ? ' on' : '')}>
               <Icon name={it.icon} /><span style={{ flex: 1 }}>{it.label}</span>
-              {badge[it.href] ? <span className="badge red" title="Новые заявки">{badge[it.href]}</span> : null}
+              {badge[it.href] ? <span className={'badge' + (typeof badge[it.href] === 'number' ? ' red' : '')}>{badge[it.href]}</span> : null}
             </Link>
           ))}
         </nav>

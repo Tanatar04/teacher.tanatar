@@ -7,7 +7,7 @@ import Shell from '@/components/Shell';
 export default async function Results() {
   const { supabase, user, profile } = await requireStudent();
   const track = profile.track === 'g6' ? 'g6' : 'ent';
-  const [byUnit, results] = await Promise.all([listTests(supabase, track), getResults(supabase, user.id)]);
+  const [byUnit, results] = await Promise.all([listTests(supabase, track), getResults(supabase, user.id, track)]);
   const titleOf = new Map([...byUnit.values()].flat().map((t) => [t.id, t.title]));
   const rows = [...results.rows].sort((a, b) => b.created_at.localeCompare(a.created_at));
   const pcts = [...results.byTest.values()].map((b) => b.percent);

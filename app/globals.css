@@ -237,3 +237,21 @@ p { margin: 0; }
 .sq-btn.yes:hover { filter: brightness(1.08); }
 
 .badge.red { background: #EF4444; color: #fff; box-shadow: 0 0 0 3px rgba(239,68,68,.25); }
+
+/* Пробные ЕНТ */
+.mock-hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #1E1B4B 0%, #3730A3 60%, #4F46E5 100%); color: #fff; border-radius: 26px; padding: 36px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; margin-bottom: 24px; }
+.mock-hero-side { flex: 0 1 280px; display: flex; gap: 12px; align-items: flex-start; background: rgba(255,255,255,.08); border-radius: 18px; padding: 18px; }
+.mock-hero-side b { display: block; margin-bottom: 2px; }
+.mock-hero-side span { color: #C7CAE8; font-size: 14px; }
+.bars { display: flex; align-items: flex-end; gap: 14px; height: 220px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; min-width: 0; }
+.bar-val { font-weight: 700; font-size: 14px; }
+.bar-track { flex: 1; width: 100%; max-width: 56px; display: flex; align-items: flex-end; }
+.bar-track span { display: block; width: 100%; border-radius: 10px 10px 4px 4px; }
+.bar-lbl { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.archive-row { display: flex; align-items: center; gap: 14px; padding: 14px 4px; border-top: 1px solid #F0F1F7; flex-wrap: wrap; }
+.heat { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; }
+.heat div { border-radius: 12px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.heat b { font-size: 12px; opacity: .7; }
+.heat span { font-weight: 800; font-family: Manrope, sans-serif; }
+.lg { display: inline-block; width: 12px; height: 12px; border-radius: 4px; vertical-align: -1px; margin-right: 4px; }

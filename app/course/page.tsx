@@ -9,7 +9,7 @@ import Icon from '@/components/Icon';
 export default async function Course({ searchParams }: { searchParams: Promise<{ s?: string }> }) {
   const sp = await searchParams;
   const { supabase, user, profile } = await requireStudent('ent');
-  const [done, videos, tests, results] = await Promise.all([getDoneSet(supabase, user.id), getVideoSet(supabase), listTests(supabase, 'ent'), getResults(supabase, user.id)]);
+  const [done, videos, tests, results] = await Promise.all([getDoneSet(supabase, user.id), getVideoSet(supabase), listTests(supabase, 'ent'), getResults(supabase, user.id, 'ent')]);
   const firstOpen = SECTIONS.find((s) => s.lessons.some((l) => !done.has(l.id))) ?? SECTIONS[0];
   const sel = SECTIONS.find((s) => s.num === sp.s) ?? firstOpen;
   const current = LESSONS.find((l) => !done.has(l.id));

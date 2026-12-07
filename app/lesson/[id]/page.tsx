@@ -18,7 +18,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
     getDoneSet(supabase, user.id),
     supabase.from('lesson_content').select('*').eq('lesson_id', id).maybeSingle(),
     listTests(supabase, 'ent'),
-    getResults(supabase, user.id),
+    getResults(supabase, user.id, 'ent'),
   ]);
   const topic = getTopic(lesson.topicNum)!;
   const src = embedUrl(content?.video_url);
