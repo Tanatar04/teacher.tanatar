@@ -31,8 +31,8 @@ export async function signIn(_: unknown, form: FormData) {
     if (m.includes('invalid login')) return { error: 'Неверная почта или пароль.' };
     return { error: 'Не удалось войти: ' + error.message };
   }
-  const { profile } = await getSession();
-  if (!profile) return { error: 'Вход выполнен, но профиль не найден. Проверьте, что файл schema.sql выполнен в Supabase полностью.' };
+  const { profile, profileError } = await getSession();
+  if (!profile) return { error: 'Вход выполнен, но профиль не найден. ' + (profileError ? 'Ответ базы: ' + profileError : 'В таблице profiles нет строки для этой почты.') };
   redirect(homeFor(profile));
 }
 

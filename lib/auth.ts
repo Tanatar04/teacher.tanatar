@@ -9,8 +9,8 @@ export async function getSession() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { supabase, user: null, profile: null };
-  const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single();
-  return { supabase, user, profile: data as Profile | null };
+  const { data, error } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
+  return { supabase, user, profile: data as Profile | null, profileError: error?.message ?? null };
 }
 
 /** Только для одобренных учеников (и учителя). */

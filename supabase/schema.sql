@@ -126,3 +126,10 @@ create policy "results write" on public.test_results for insert
 -- (замените почту на свою и выполните эту строку отдельно):
 -- update public.profiles set role = 'teacher', status = 'approved'
 --   where id = (select id from auth.users where email = 'ваша@почта');
+
+-- Права для сайта на чтение и запись таблиц (в новых проектах Supabase они не выдаются сами).
+-- Что именно можно читать и менять, всё равно решают правила RLS выше.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.profiles, public.lesson_content, public.lesson_progress, public.test_results to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on function public.is_teacher(), public.is_approved() to anon, authenticated;
