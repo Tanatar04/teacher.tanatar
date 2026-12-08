@@ -5,8 +5,10 @@ import 'katex/dist/katex.min.css';
 export const metadata: Metadata = {
   title: 'ЕНТ Математика — видеоуроки, тесты и пробные ЕНТ',
   description: 'Подготовка к ЕНТ по математике: 96 видеоуроков, тесты к каждому уроку, еженедельные пробные ЕНТ.',
+  applicationName: 'Математика',
+  appleWebApp: { capable: true, title: 'Математика', statusBarStyle: 'default' },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#4F46E5' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
-import { submitTest } from '@/app/actions';
+import { startTest, submitTest } from '@/app/actions';
 import MathText from './MathText';
 import QuestionBody from './QuestionBody';
 import { LETTERS, fmtGiven, qPoints, type PublicQ } from '@/lib/tests';
@@ -16,8 +16,22 @@ const isAnswered = (q: PublicQ, a: string | null) => {
   return true;
 };
 
-export default function TestRunner({ id, title, questions, backHref, backLabel, once = false }: { id: string; title: string; questions: PublicQ[]; backHref: string; backLabel: string; once?: boolean }) {
+const fmtLeft = (ms: number) => {
+  const t = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+  return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(s).padStart(2, '0');
+};
+
+export default function TestRunner({ id, title, questions, backHref, backLabel, once = false, timeLimit = null, startedAt = null, serverNow }: {
+  id: string; title: string; questions: PublicQ[]; backHref: string; backLabel: string; once?: boolean;
+  timeLimit?: number | null; startedAt?: string | null; serverNow?: string;
+}) {
   const key = 'test-answers:' + id;
+  // разница часов телефона и сервера, чтобы таймер был точным
+  const [offset, setOffset] = useState(() => (serverNow ? new Date(serverNow).getTime() - Date.now() : 0));
+  const [started, setStarted] = useState<string | null>(startedAt);
+  const [now, setNow] = useState(() => Date.now());
+  const autoSent = useRef(false);
+  const [starting, startStart] = useTransition();
   const [answers, setAnswers] = useState<(string | null)[]>(() => questions.map(() => null));
   const [cur, setCur] = useState(0);
   const [result, setResult] = useState<Result | null>(null);
@@ -41,8 +55,26 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
 
   const send = () => start(async () => {
     const r = await submitTest(id, answers);
-    if ('error' in r) setError('Не удалось отправить: ' + r.error);
+    if ('error' in r) { setError('Не удалось отправить: ' + r.error); autoSent.current = false; }
     else { try { localStorage.removeItem(key); } catch {} setResult(r); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+
+  // таймер: тикает раз в секунду, по нулю тест сдаётся сам
+  const deadline = timeLimit && started ? new Date(started).getTime() + timeLimit * 60000 : null;
+  const left = deadline ? deadline - (now + offset) : null;
+  useEffect(() => {
+    if (!deadline || result) return;
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [deadline, result]);
+  useEffect(() => {
+    if (left !== null && left <= 0 && !result && !pending && !autoSent.current) { autoSent.current = true; send(); }
+  });
+  const begin = () => startStart(async () => {
+    const r = await startTest(id);
+    if ('error' in r) { setError(r.error ?? 'Не удалось начать'); return; }
+    setOffset(new Date(r.now).getTime() - Date.now()); setNow(Date.now()); setStarted(r.started_at);
+    autoSent.current = false;
   });
   const finish = () => {
     if (answered < questions.length && !confirm(`Вы ответили на ${answered} из ${questions.length}. Завершить тест?`)) return;
@@ -61,12 +93,42 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
           <div style={{ fontFamily: 'Manrope', fontSize: 54, fontWeight: 800, lineHeight: 1 }}>{result.score} <span style={{ fontSize: 24, opacity: .7 }}>из {result.max} баллов</span></div>
           <div className="bar" style={{ maxWidth: 320, margin: '18px auto 22px', background: 'rgba(255,255,255,.2)', height: 10 }}><span style={{ width: p + '%', background: '#fff' }} /></div>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-            {!once && <button className="btn white" onClick={() => { setResult(null); setAnswers(questions.map(() => null)); setCur(0); }}>↻ Пройти ещё раз</button>}
+            {!once && <button className="btn white" onClick={() => { setResult(null); setAnswers(questions.map(() => null)); setCur(0); setError(''); if (timeLimit) setStarted(null); }}>↻ Пройти ещё раз</button>}
             <Link className="btn" style={{ background: 'rgba(255,255,255,.15)' }} href={backHref}>{backLabel}</Link>
           </div>
         </div>
         <h3 style={{ fontSize: 20, marginTop: 8 }}>Разбор ответов</h3>
         {questions.map((q, i) => <Review key={i} n={i + 1} q={q} d={result.details[i]} />)}
+      </div>
+    );
+  }
+
+  if (timeLimit && !started) {
+    return (
+      <div className="card start-card">
+        <div className="start-clock">⏱</div>
+        <h2>На этот тест даётся {timeLimit} мин.</h2>
+        <p className="muted">{questions.length} {questions.length % 10 === 1 && questions.length % 100 !== 11 ? 'задание' : [2, 3, 4].includes(questions.length % 10) && ![12, 13, 14].includes(questions.length % 100) ? 'задания' : 'заданий'}. Таймер запустится, когда вы нажмёте «Начать». Когда время закончится, тест сдастся автоматически — с теми ответами, которые вы успели отметить.</p>
+        <ul className="start-rules">
+          <li>Отвечать можно в любом порядке, ответы сохраняются сами.</li>
+          <li>Если закроете страницу, таймер не остановится.</li>
+        </ul>
+        <button className="btn green" style={{ padding: '14px 30px', fontSize: 16 }} disabled={starting} onClick={begin}>{starting ? 'Запускаем…' : 'Начать тест'}</button>
+        {error && <div className="alert err" style={{ marginTop: 16 }}>{error}</div>}
+      </div>
+    );
+  }
+
+  const timer = left !== null && (
+    <span className={'timer' + (left <= 5 * 60000 ? ' low' : '')} title="Осталось времени">⏱ {fmtLeft(left)}</span>
+  );
+  if (left !== null && left <= 0) {
+    return (
+      <div className="card start-card">
+        <div className="start-clock">⏰</div>
+        <h2>Время вышло</h2>
+        <p className="muted">{pending ? 'Отправляем ваши ответы…' : 'Ответы отправляются автоматически.'}</p>
+        {error && <><div className="alert err" style={{ marginTop: 16 }}>{error}</div><button className="btn" onClick={send} disabled={pending}>Отправить ещё раз</button></>}
       </div>
     );
   }
@@ -79,7 +141,7 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
         <div className="runner-head">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
             <span className="chip">Задание {cur + 1} из {questions.length}{qPoints(q) > 1 ? ` · ${qPoints(q)} балла` : ''}</span>
-            <span className="muted small">Отвечено: <b>{answered}</b>/{questions.length}</span>
+            {timer || <span className="muted small">Отвечено: <b>{answered}</b>/{questions.length}</span>}
           </div>
           <div className="bar" style={{ height: 6, marginTop: 10 }}><span style={{ width: (answered / questions.length) * 100 + '%' }} /></div>
           <div className="qstrip" ref={strip}>
@@ -104,6 +166,7 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
       </div>
 
       <aside className="card runner-side">
+        {timer && <div style={{ marginBottom: 14 }}>{timer}<span className="muted small" style={{ marginLeft: 8 }}>Отвечено: {answered}/{questions.length}</span></div>}
         <h3 style={{ fontSize: 16, marginBottom: 12 }}>Задания</h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 8 }}>
           {questions.map((qq, i) => (
@@ -117,7 +180,7 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
   );
 }
 
-function Answer({ q, value, onChange, onEnter }: { q: PublicQ; value: string | null; onChange: (v: string | null) => void; onEnter: () => void }) {
+export function Answer({ q, value, onChange, onEnter }: { q: PublicQ; value: string | null; onChange: (v: string | null) => void; onEnter: () => void }) {
   if (q.type === 'input') {
     return <input className="input" style={{ fontSize: 18, padding: 16 }} placeholder="Введите ответ" inputMode="decimal" value={value ?? ''} onChange={(e) => onChange(e.target.value)}
       onKeyDown={(e) => { if (e.key === 'Enter') onEnter(); }} />;

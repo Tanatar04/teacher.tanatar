@@ -22,11 +22,12 @@ D) 35
 const toLocal = (iso?: string | null) => { if (!iso) return ''; const d = new Date(iso); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
 
 export default function TestEditor({ init, track, unitId, backHref }: {
-  init: { id?: string; title: string; questions: Question[]; published: boolean; opens_at?: string | null; due_at?: string | null };
+  init: { id?: string; title: string; questions: Question[]; published: boolean; opens_at?: string | null; due_at?: string | null; time_limit?: number | null };
   track: 'ent' | 'g6' | 'mock'; unitId: string; backHref: string;
 }) {
   const [opens, setOpens] = useState(toLocal(init.opens_at));
   const [due, setDue] = useState(toLocal(init.due_at));
+  const [limit, setLimit] = useState(init.time_limit ? String(init.time_limit) : '');
   const router = useRouter();
   const [title, setTitle] = useState(init.title);
   const [published, setPublished] = useState(init.published);
@@ -50,7 +51,7 @@ export default function TestEditor({ init, track, unitId, backHref }: {
   const save = () => start(async () => {
     setMsg({});
     const r = await saveTest({ id: init.id, track, unit_id: unitId, title, questions: qs, published,
-      opens_at: opens ? new Date(opens).toISOString() : null, due_at: due ? new Date(due).toISOString() : null });
+      opens_at: opens ? new Date(opens).toISOString() : null, due_at: due ? new Date(due).toISOString() : null, time_limit: limit ? Number(limit) : null });
     if ('error' in r && r.error) { setMsg({ err: r.error }); return; }
     router.push(backHref);
     router.refresh();
@@ -64,6 +65,11 @@ export default function TestEditor({ init, track, unitId, backHref }: {
           <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} style={{ width: 18, height: 18 }} />
           <span><b>Опубликован</b> <span className="muted small">— ученики видят тест. Снимите галочку, чтобы сохранить черновик.</span></span>
         </label>
+        <div className="field" style={{ margin: '16px 0 0', maxWidth: 360 }}>
+          <label>⏱ Время на тест (минут)</label>
+          <input className="input" type="number" inputMode="numeric" min={1} max={600} value={limit} onChange={(e) => setLimit(e.target.value.replace(/\D/g, ''))} placeholder="Без ограничения" />
+          <span className="muted" style={{ fontSize: 12 }}>Пусто — без таймера. Например, 40. Когда время выйдет, тест сдастся сам.</span>
+        </div>
         {track === 'mock' && (
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginTop: 16 }}>
             <div className="field" style={{ margin: 0 }}><label>Откроется у учеников</label><input className="input" type="datetime-local" value={opens} onChange={(e) => setOpens(e.target.value)} /><span className="muted" style={{ fontSize: 12 }}>Пусто — сразу после сохранения</span></div>

@@ -30,6 +30,7 @@ export default async function TeacherTests({ searchParams }: { searchParams: Pro
   const TestLine = ({ t }: { t: Row }) => {
     const st = stats.get(t.id);
     return (
+      <div className="test-line-row">
       <Link href={`/teacher/tests/edit?id=${t.id}`} className="test-line">
         <span style={{ flex: 1, fontWeight: 600 }}>{t.title}</span>
         <span className="muted small">{t.questions.length} вопр.</span>
@@ -37,6 +38,8 @@ export default async function TeacherTests({ searchParams }: { searchParams: Pro
         {t.published ? <span className="chip green">Опубликован</span> : <span className="chip dashed">Черновик</span>}
         <span className="link">Изменить</span>
       </Link>
+      {st && <a className="xl-btn" href={`/teacher/export?test=${t.id}`} title="Скачать результаты в Excel" download>📊<span className="hide-xs"> Excel</span></a>}
+      </div>
     );
   };
 
@@ -44,7 +47,10 @@ export default async function TeacherTests({ searchParams }: { searchParams: Pro
     <Shell profile={profile} active="/teacher/tests">
       <div className="head">
         <div><p className="muted">Создавайте тесты прямо на сайте или вставляйте текстом из Word</p><h1>Тесты</h1></div>
-        {track === 'g6' && <Link className="btn" href="/teacher/tests/edit?track=g6">+ Новый тест для 6 класса</Link>}
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <a className="btn white outline" href={`/teacher/export?all=${track}`} download>📊 Все результаты в Excel</a>
+          {track === 'g6' && <Link className="btn" href="/teacher/tests/edit?track=g6">+ Новый тест для 6 класса</Link>}
+        </div>
       </div>
       <div className="tabs">
         <Link href="/teacher/tests?t=ent" className={track === 'ent' ? 'on' : ''}>ЕНТ · 11 класс <span>{entCount}</span></Link>

@@ -27,7 +27,10 @@ export default async function TeacherMock() {
     <Shell profile={profile} active="/teacher/mock">
       <div className="head" style={{ alignItems: 'center' }}>
         <div><h1>Пробные ЕНТ</h1><p className="muted">Еженедельные варианты для 11 класса · каждый сдаётся один раз</p></div>
-        <Link className="btn" href="/teacher/tests/edit?track=mock">+ Новый вариант</Link>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <a className="btn white outline" href="/teacher/export?all=ent" download>📊 Сводка в Excel</a>
+          <Link className="btn" href="/teacher/tests/edit?track=mock">+ Новый вариант</Link>
+        </div>
       </div>
 
       <div className="card navy" style={{ display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap', marginBottom: 24 }}>
@@ -63,7 +66,7 @@ export default async function TeacherMock() {
                       <td>{a?.n ?? 0} <span className="muted small">из {students ?? 0}</span></td>
                       <td>{a ? <b>{(a.sum / a.n).toFixed(1)}</b> : '—'} {a && <span className="muted small">из {a.max}</span>}</td>
                       <td>{a ? a.best : '—'}</td>
-                      <td style={{ whiteSpace: 'nowrap' }}><Link className="link" href={`/teacher/mock/${t.id}`}>Результаты и срок</Link> · <Link className="link" href={`/teacher/tests/edit?id=${t.id}`}>Изменить</Link></td>
+                      <td style={{ whiteSpace: 'nowrap' }}><Link className="link" href={`/teacher/mock/${t.id}`}>Результаты и срок</Link> · <Link className="link" href={`/teacher/tests/edit?id=${t.id}`}>Изменить</Link> · <a className="link" href={`/teacher/export?test=${t.id}`} download>Excel</a></td>
                     </tr>
                   );
                 })}

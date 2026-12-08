@@ -85,8 +85,24 @@ export async function submitTest(testId: string, answers: (string | null)[]) {
   return data as { score: number; max: number; details: { ok: boolean; given: string | null; right: string }[] };
 }
 
+/** Ученик нажал «Начать» в тесте с таймером — сервер запоминает время начала. */
+export async function startTest(testId: string) {
+  const { supabase } = await requireStudent();
+  const { data, error } = await supabase.rpc('start_test', { p_id: testId });
+  if (error) return { error: error.message };
+  return { started_at: data as string, now: new Date().toISOString() };
+}
+
+/** Работа над ошибками: ученик решает задание заново. */
+export async function checkMistake(testId: string, idx: number, answer: string | null) {
+  const { supabase } = await requireStudent();
+  const { data, error } = await supabase.rpc('check_mistake', { p_test: testId, p_idx: idx, p_answer: answer ?? '' });
+  if (error) return { error: error.message };
+  return data as { ok: boolean; right: string; pts: number; max: number };
+}
+
 /** Учитель создаёт или меняет тест. */
-export async function saveTest(input: { id?: string; track: 'ent' | 'g6' | 'mock'; unit_id: string; title: string; questions: Question[]; published: boolean; opens_at?: string | null; due_at?: string | null }) {
+export async function saveTest(input: { id?: string; track: 'ent' | 'g6' | 'mock'; unit_id: string; title: string; questions: Question[]; published: boolean; opens_at?: string | null; due_at?: string | null; time_limit?: number | null }) {
   const { supabase } = await requireTeacher();
   if (input.track !== 'ent') input.unit_id = input.track;
   const okUnit = input.track !== 'ent' || !!getLesson(input.unit_id);
@@ -112,10 +128,20 @@ export async function saveTest(input: { id?: string; track: 'ent' | 'g6' | 'mock
     if (q.type === 'match' && (!q.rows?.length || q.rows.some((r) => !r) || (q.correct as number[]).length !== q.rows.length || (q.correct as number[]).some((c) => !q.options?.[c]))) return { error: `Вопрос ${i + 1}: для каждой строки соответствия выберите правильный ответ.` };
   }
   const row: Record<string, unknown> = { track: input.track, unit_id: input.unit_id, title: input.title.trim(), questions, published: input.published, updated_at: new Date().toISOString() };
+  const tl = Math.round(Number(input.time_limit) || 0);
+  if (tl < 0 || tl > 600) return { error: 'Время на тест — от 1 до 600 минут (или оставьте пустым).' };
+  row.time_limit = tl || null;
   if (input.track === 'mock') { row.opens_at = input.opens_at || null; row.due_at = input.due_at || null; }
-  const res = input.id
-    ? await supabase.from('tests').update(row).eq('id', input.id).select('id').single()
-    : await supabase.from('tests').insert(row).select('id').single();
+  const write = (r: Record<string, unknown>) => input.id
+    ? supabase.from('tests').update(r).eq('id', input.id).select('id').single()
+    : supabase.from('tests').insert(r).select('id').single();
+  let res = await write(row);
+  if (res.error && /time_limit/.test(res.error.message)) {
+    // база ещё не обновлена файлом 011 — без таймера сохраняем как раньше
+    if (tl) return { error: 'Чтобы включить таймер, выполните в Supabase файл supabase/011_timer_mistakes.sql.' };
+    delete row.time_limit;
+    res = await write(row);
+  }
   if (res.error) return { error: 'Не удалось сохранить: ' + res.error.message };
   revalidatePath('/', 'layout');
   return { id: res.data.id as string };

@@ -4,6 +4,7 @@ import { LESSONS } from '@/lib/course';
 import { getDoneSet, summarize, streak, days } from '@/lib/progress';
 import { listTests, getResults, scoreColor } from '@/lib/tests';
 import Shell from '@/components/Shell';
+import InstallApp from '@/components/InstallApp';
 import Icon from '@/components/Icon';
 
 const COLOR = { green: '#15803D', orange: '#B45309', red: '#B91C1C' };
@@ -32,6 +33,7 @@ export default async function StudentHome() {
 
   return (
     <Shell profile={profile} active="/student">
+      <InstallApp />
       <div className="head" style={{ alignItems: 'center' }}>
         <div>
           <h1>Привет, {first}!</h1>

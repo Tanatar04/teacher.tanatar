@@ -4,6 +4,7 @@ import { LESSONS, TOPICS, getLesson } from '@/lib/course';
 import { pct } from '@/lib/progress';
 import { setStudentStatus } from '@/app/actions';
 import Shell from '@/components/Shell';
+import InstallApp from '@/components/InstallApp';
 import Icon from '@/components/Icon';
 import { getGroups } from '@/lib/groups';
 
@@ -77,9 +78,11 @@ export default async function TeacherHome({ searchParams }: { searchParams: Prom
 
   return (
     <Shell profile={profile} active="/teacher">
+      <InstallApp />
       <div className="head" style={{ alignItems: 'center' }}>
         <div><h1>Обзор учеников</h1><p className="muted">Результаты, активность и заявки на доступ</p></div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <a className="btn white outline" href={`/teacher/export?all=${track}${g ? '&g=' + encodeURIComponent(g) : ''}`} download>📊 Excel{g ? ' · ' + g : ''}</a>
           <Link className="btn white outline" href="/teacher/groups">Группы</Link>
           <Link className="btn" href={`/teacher/tests?t=${track}`}>+ Добавить тест</Link>
         </div>

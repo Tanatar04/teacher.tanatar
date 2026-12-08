@@ -38,7 +38,10 @@ export default async function MockResults({ params, searchParams }: { params: Pr
       <div className="crumbs"><Link href="/teacher/mock">← Пробные ЕНТ</Link><span>·</span><span>{fmtDate(t.opens_at ?? t.created_at)}{t.due_at ? ` — ${fmtDate(t.due_at, true)}` : ''}</span></div>
       <div className="head" style={{ alignItems: 'center' }}>
         <h1>{t.title}</h1>
-        <Link className="btn white outline" href={`/teacher/tests/edit?id=${t.id}`}>Изменить вариант</Link>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <a className="btn green" href={`/teacher/export?test=${t.id}`} download>📊 Скачать Excel</a>
+          <Link className="btn white outline" href={`/teacher/tests/edit?id=${t.id}`}>Изменить вариант</Link>
+        </div>
       </div>
       <div className="card deadline-card" style={{ marginBottom: 20, borderLeft: `5px solid ${closed ? 'var(--red)' : 'var(--green)'}` }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'flex-start', marginBottom: 14 }}>

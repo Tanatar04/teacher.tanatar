@@ -23,6 +23,8 @@ export default async function StudentProgress({ params, searchParams }: { params
   const { data: mockRows } = track === 'ent'
     ? await supabase.from('test_results').select('test_id, score, max_score, created_at, tests(title)').eq('user_id', id).eq('track', 'mock').order('created_at')
     : { data: [] as never[] };
+  const { data: ms } = await supabase.rpc('mistakes_stat', { p_user: id });
+  const mist = ms as { open: number; fixed: number } | null;
   const groups = (await getGroups(supabase)).filter((x) => x.track === track);
   const tests: TestInfo[] = (testRows ?? []).map((t) => ({ id: t.id, unit_id: t.unit_id, title: t.title, question_count: t.questions.length }));
   const testsByUnit = new Map<string, TestInfo[]>();
@@ -71,6 +73,7 @@ export default async function StudentProgress({ params, searchParams }: { params
         {track === 'ent'
           ? <div className="card kpi"><p className="muted small">Уроков пройдено</p><div className="v">{s.done} <span className="muted" style={{ fontSize: 18 }}>из {s.total}</span></div></div>
           : <div className="card kpi" style={weakCount ? { background: '#FEF2F2' } : undefined}><p className="muted small">Нужно повторить</p><div className="v" style={weakCount ? { color: '#B91C1C' } : undefined}>{weakCount}</div></div>}
+        {mist && <div className="card kpi"><p className="muted small">Работа над ошибками</p><div className="v"><span style={{ color: '#15803D' }}>{mist.fixed}</span> <span className="muted" style={{ fontSize: 18 }}>исправлено · {mist.open} осталось</span></div></div>}
       </div>
 
       {track === 'ent' && (

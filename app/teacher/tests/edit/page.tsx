@@ -10,13 +10,13 @@ import TestEditor from '@/components/TestEditor';
 export default async function EditTest({ searchParams }: { searchParams: Promise<{ id?: string; track?: string; unit?: string }> }) {
   const sp = await searchParams;
   const { supabase, profile } = await requireTeacher();
-  let init = { id: undefined as string | undefined, title: '', questions: [] as Question[], published: true, opens_at: null as string | null, due_at: null as string | null };
+  let init = { id: undefined as string | undefined, title: '', questions: [] as Question[], published: true, opens_at: null as string | null, due_at: null as string | null, time_limit: null as number | null };
   let track: 'ent' | 'g6' | 'mock' = sp.track === 'g6' ? 'g6' : sp.track === 'mock' ? 'mock' : 'ent';
   let unit = track === 'ent' ? sp.unit ?? '' : track;
   if (sp.id) {
     const { data } = await supabase.from('tests').select('*').eq('id', sp.id).maybeSingle();
     if (!data) notFound();
-    init = { id: data.id, title: data.title, questions: data.questions, published: data.published, opens_at: data.opens_at ?? null, due_at: data.due_at ?? null };
+    init = { id: data.id, title: data.title, questions: data.questions, published: data.published, opens_at: data.opens_at ?? null, due_at: data.due_at ?? null, time_limit: data.time_limit ?? null };
     track = data.track; unit = data.unit_id;
   }
   const lesson = track === 'ent' ? getLesson(unit) : null;

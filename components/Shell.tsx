@@ -11,11 +11,12 @@ const ENT: Item[] = [
   { href: '/course', icon: 'book', label: 'Программа курса' },
   { href: '/results', icon: 'test', label: 'Мои тесты' },
   { href: '/mock', icon: 'trophy', label: 'Пробные ЕНТ' },
-  { href: '#mistakes', icon: 'redo', label: 'Работа над ошибками', soon: true },
+  { href: '/mistakes', icon: 'redo', label: 'Работа над ошибками' },
 ];
 const G6: Item[] = [
   { href: '/g6', icon: 'home', label: 'Мои тесты' },
   { href: '/results', icon: 'trophy', label: 'Мои результаты' },
+  { href: '/mistakes', icon: 'redo', label: 'Работа над ошибками' },
 ];
 const TEACHER: Item[] = [
   { href: '/teacher', icon: 'users', label: 'Ученики и заявки' },
@@ -32,7 +33,15 @@ export default async function Shell({ profile, active, children, badge = {} }: {
     const supabase = await createClient();
     const { count } = await supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'student').eq('status', 'pending');
     if (count) badge = { ...badge, '/teacher': count };
-  } else if (profile.track !== 'g6') {
+  }
+  if (profile.role !== 'teacher') {
+    // красный счётчик неисправленных ошибок
+    const supabase = await createClient();
+    const { data } = await supabase.rpc('mistakes_stat');
+    const n = (data as { open?: number } | null)?.open;
+    if (n) badge = { ...badge, '/mistakes': n };
+  }
+  if (profile.role !== 'teacher' && profile.track !== 'g6') {
     // метка NEW, если открыт вариант пробного ЕНТ, который ученик ещё не сдал
     const supabase = await createClient();
     const [{ data: mocks }, { data: mine }] = await Promise.all([

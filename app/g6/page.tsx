@@ -3,6 +3,7 @@ import { requireStudent } from '@/lib/auth';
 import { listTests, getResults, scoreColor } from '@/lib/tests';
 import { streak, days } from '@/lib/progress';
 import Shell from '@/components/Shell';
+import InstallApp from '@/components/InstallApp';
 import Icon from '@/components/Icon';
 
 const TINTS = [['#EEF0FA', '#4F46E5'], ['#DCFCE7', '#16A34A'], ['#FEF3C7', '#D97706'], ['#FCE7F3', '#DB2777'], ['#E0F2FE', '#0284C7'], ['#EDE9FE', '#7C3AED']];
@@ -19,6 +20,7 @@ export default async function Grade6() {
 
   return (
     <Shell profile={profile} active="/g6">
+      <InstallApp />
       <div className="head" style={{ alignItems: 'center' }}>
         <div><h1>Привет, {first}!</h1><p className="muted">{profile.class_name ? `${profile.class_name} · ` : ''}тесты по математике для 6 класса</p></div>
         <div className="streak"><Icon name="fire" size={22} color="#C2410C" /><span>{st ? `${days(st)} подряд` : 'Начни серию сегодня'}</span></div>
