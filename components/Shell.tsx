@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { signOut } from '@/app/actions';
 import type { Profile } from '@/lib/auth';
 import Icon, { Logo } from './Icon';
+import Avatar from './Avatar';
 import { createClient } from '@/lib/supabase/server';
 
 type Item = { href: string; icon: string; label: string; soon?: boolean };
@@ -12,11 +13,13 @@ const ENT: Item[] = [
   { href: '/results', icon: 'test', label: 'Мои тесты' },
   { href: '/mock', icon: 'trophy', label: 'Пробные ЕНТ' },
   { href: '/mistakes', icon: 'redo', label: 'Работа над ошибками' },
+  { href: '/profile', icon: 'user', label: 'Мой профиль' },
 ];
 const G6: Item[] = [
   { href: '/g6', icon: 'home', label: 'Мои тесты' },
   { href: '/results', icon: 'trophy', label: 'Мои результаты' },
   { href: '/mistakes', icon: 'redo', label: 'Работа над ошибками' },
+  { href: '/profile', icon: 'user', label: 'Мой профиль' },
 ];
 const TEACHER: Item[] = [
   { href: '/teacher', icon: 'users', label: 'Ученики и заявки' },
@@ -72,8 +75,15 @@ export default async function Shell({ profile, active, children, badge = {} }: {
           ))}
         </nav>
         <div className="me">
-          <span className="avatar">{initials}</span>
-          <span style={{ flex: 1, minWidth: 0 }}><b>{profile.full_name || 'Без имени'}</b><span className="muted small">{sub}</span></span>
+          {profile.role === 'teacher' ? <>
+            <span className="avatar">{initials}</span>
+            <span style={{ flex: 1, minWidth: 0 }}><b>{profile.full_name || 'Без имени'}</b><span className="muted small">{sub}</span></span>
+          </> : (
+            <Link href="/profile" className="me-link" title="Мой профиль">
+              <Avatar avatar={profile.avatar} name={profile.full_name} size={38} />
+              <span className="me-name"><b>{profile.full_name || 'Без имени'}</b><span className="muted small">{sub}</span></span>
+            </Link>
+          )}
           <form action={signOut}><button title="Выйти" aria-label="Выйти"><Icon name="logout" size={18} /></button></form>
         </div>
       </aside>

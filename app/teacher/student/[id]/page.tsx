@@ -7,6 +7,7 @@ import Shell from '@/components/Shell';
 import Icon from '@/components/Icon';
 import { getGroups } from '@/lib/groups';
 import { updateStudent } from '@/app/actions';
+import Avatar from '@/components/Avatar';
 
 export default async function StudentProgress({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ s?: string; edit?: string; saved?: string; err?: string }> }) {
   const { id } = await params;
@@ -51,10 +52,13 @@ export default async function StudentProgress({ params, searchParams }: { params
       <div className="crumbs"><Link href={`/teacher?t=${track}`}>← Все ученики</Link></div>
       <div className="head" style={{ alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <span className="avatar" style={{ width: 60, height: 60, fontSize: 20 }}>{(st.full_name || '?').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase()}</span>
+          <Avatar avatar={st.avatar} name={st.full_name} size={60} />
           <div><h1>{st.full_name || 'Без имени'}</h1><p className="muted">{track === 'g6' ? '6 класс' : 'ЕНТ · 11 класс'}{st.class_name ? ' · ' + st.class_name : ''}</p></div>
         </div>
-        <a className="btn white outline" href={`/teacher/student/${id}?edit=1`}>✏️ Изменить данные</a>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <Link className="btn" href={`/teacher/student/${id}/profile`}>👤 Профиль ученика</Link>
+          <a className="btn white outline" href={`/teacher/student/${id}?edit=1`}>✏️ Изменить данные</a>
+        </div>
       </div>
 
       {sp.saved && <div className="alert ok">✓ Данные ученика сохранены.</div>}

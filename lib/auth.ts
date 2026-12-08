@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 import { createClient } from './supabase/server';
 import { SUPABASE_READY } from './supabase/env';
 
-export type Profile = { id: string; full_name: string; class_name: string; phone: string; role: 'student' | 'teacher'; track: 'ent' | 'g6'; status: 'pending' | 'approved' | 'rejected'; created_at: string };
+export type Profile = { id: string; full_name: string; class_name: string; phone: string; role: 'student' | 'teacher'; track: 'ent' | 'g6'; status: 'pending' | 'approved' | 'rejected'; created_at: string; avatar?: string | null };
 
 export async function getSession() {
   if (!SUPABASE_READY) redirect('/setup');

@@ -257,3 +257,41 @@ export async function rejectRetake(form: FormData) {
   revalidatePath('/', 'layout');
   redirect('/teacher/mock?rej=1');
 }
+
+// ── Профиль ───────────────────────────────────────────────────────
+/** Ученик выбирает персонажа (или убирает аватар). */
+export async function setAvatar(value: string | null) {
+  const { supabase, user } = await requireStudent();
+  const { error } = await supabase.rpc('set_avatar', { p_avatar: value });
+  if (error) return { error: error.message.includes('function') ? 'Аватары ещё не включены: учителю нужно выполнить 013_profile.sql' : error.message };
+  if (!value || value.startsWith('emoji:')) await removeOldPhotos(supabase, user.id, null);
+  revalidatePath('/', 'layout');
+  return { ok: true };
+}
+
+/** Ученик загружает фото (уже сжатое в браузере до 320×320). */
+export async function uploadAvatar(form: FormData) {
+  const { supabase, user } = await requireStudent();
+  const file = form.get('file');
+  if (!(file instanceof File) || !file.size) return { error: 'Файл не выбран' };
+  if (file.size > 512 * 1024) return { error: 'Фото слишком большое' };
+  if (!['image/webp', 'image/jpeg', 'image/png'].includes(file.type)) return { error: 'Нужна картинка (jpg, png или webp)' };
+  const ext = file.type === 'image/png' ? 'png' : file.type === 'image/jpeg' ? 'jpg' : 'webp';
+  const path = `${user.id}/${Date.now()}.${ext}`;
+  const { error } = await supabase.storage.from('avatars').upload(path, file, { contentType: file.type, upsert: true });
+  if (error) return { error: error.message.toLowerCase().includes('bucket') ? 'Фото ещё не включены: учителю нужно выполнить 013_profile.sql' : 'Не удалось загрузить: ' + error.message };
+  const url = supabase.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+  const r = await supabase.rpc('set_avatar', { p_avatar: url });
+  if (r.error) return { error: r.error.message };
+  await removeOldPhotos(supabase, user.id, path);
+  revalidatePath('/', 'layout');
+  return { ok: true, url };
+}
+
+async function removeOldPhotos(supabase: Awaited<ReturnType<typeof createClient>>, uid: string, keep: string | null) {
+  try {
+    const { data } = await supabase.storage.from('avatars').list(uid);
+    const old = (data ?? []).map((f) => `${uid}/${f.name}`).filter((p) => p !== keep);
+    if (old.length) await supabase.storage.from('avatars').remove(old);
+  } catch {}
+}

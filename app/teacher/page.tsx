@@ -5,6 +5,7 @@ import { pct } from '@/lib/progress';
 import { setStudentStatus } from '@/app/actions';
 import Shell from '@/components/Shell';
 import InstallApp from '@/components/InstallApp';
+import Avatar from '@/components/Avatar';
 import Icon from '@/components/Icon';
 import { getGroups } from '@/lib/groups';
 
@@ -125,7 +126,7 @@ export default async function TeacherHome({ searchParams }: { searchParams: Prom
                     const p = track === 'g6' ? pct(best.get(s.id)?.size ?? 0, g6Tests ?? 0) : pct(lessonsDone.get(s.id) ?? 0, LESSONS.length);
                     return (
                       <tr key={s.id}>
-                        <td><Link href={`/teacher/student/${s.id}`} style={{ display: 'flex', alignItems: 'center', gap: 10, fontWeight: 600 }}><span className="av">{initials(s.full_name)}</span><span>{s.full_name || 'Без имени'}<span className="muted small" style={{ display: 'block', fontWeight: 400 }}>{s.class_name}</span></span></Link></td>
+                        <td><Link href={`/teacher/student/${s.id}`} style={{ display: 'flex', alignItems: 'center', gap: 10, fontWeight: 600 }}>{s.avatar ? <Avatar avatar={s.avatar} name={s.full_name} size={34} /> : <span className="av">{initials(s.full_name)}</span>}<span>{s.full_name || 'Без имени'}<span className="muted small" style={{ display: 'block', fontWeight: 400 }}>{s.class_name}</span></span></Link></td>
                         <td style={{ minWidth: 170 }}><div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><div className="bar" style={{ flex: 1, height: 6 }}><span style={{ width: p + '%', background: p < 50 ? 'var(--orange)' : undefined }} /></div><span className="muted small" style={{ width: 40 }}>{track === 'g6' ? `${best.get(s.id)?.size ?? 0}/${g6Tests ?? 0}` : p + '%'}</span></div></td>
                         <td>{avg === null ? <span className="muted small">—</span> : <span className={'chip ' + badge(avg)}>{avg}%</span>}</td>
                         <td className="muted small">{ago(last.get(s.id))}</td>
