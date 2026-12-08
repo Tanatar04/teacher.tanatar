@@ -344,3 +344,18 @@ p { margin: 0; }
 .mist-group > summary::-webkit-details-marker { display: none; }
 .mist-group > summary::after { content: '▾'; color: var(--muted); transition: transform .2s; }
 .mist-group[open] > summary::after { transform: rotate(180deg); }
+
+/* Пробный ЕНТ: отмеченные — зелёные, неотмеченные — оранжевые */
+.runner.mock .qnum.done { background: #DCFCE7; color: #15803D; box-shadow: inset 0 0 0 2px #22C55E; }
+.runner.mock .qnum.empty { background: #FFEDD5; color: #C2410C; box-shadow: inset 0 0 0 2px #FB923C; }
+.runner.mock .qnum.cur { background: var(--accent); color: #fff; }
+.runner.mock .qnum.cur.done { box-shadow: 0 0 0 3px #22C55E; }
+.runner.mock .qnum.cur.empty { box-shadow: 0 0 0 3px #FB923C; }
+.runner.mock .qstrip { padding: 4px 4px 8px; }
+.qlegend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 12px; }
+.qlegend.sm { margin-top: 10px; font-size: 12.5px; }
+.qlegend span { display: inline-flex; align-items: center; gap: 6px; }
+.qlegend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.qlegend i.done { background: #DCFCE7; box-shadow: inset 0 0 0 2px #22C55E; }
+.qlegend i.empty { background: #FFEDD5; box-shadow: inset 0 0 0 2px #FB923C; }
+@media (min-width: 901px) { .qlegend.sm { display: none; } }

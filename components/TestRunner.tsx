@@ -77,7 +77,8 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
     autoSent.current = false;
   });
   const finish = () => {
-    if (answered < questions.length && !confirm(`Вы ответили на ${answered} из ${questions.length}. Завершить тест?`)) return;
+    const missed = questions.map((q, i) => (isAnswered(q, answers[i]) ? 0 : i + 1)).filter(Boolean);
+    if (missed.length && !confirm(`Не отмечены задания: ${missed.join(', ')}.\nВы ответили на ${answered} из ${questions.length}. Всё равно завершить тест?`)) return;
     send();
   };
 
@@ -136,7 +137,7 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
   const q = questions[cur];
   const last = cur === questions.length - 1;
   return (
-    <div className="runner" ref={top}>
+    <div className={'runner' + (once ? ' mock' : '')} ref={top}>
       <div className="runner-main">
         <div className="runner-head">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
@@ -144,9 +145,10 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
             {timer || <span className="muted small">Отвечено: <b>{answered}</b>/{questions.length}</span>}
           </div>
           <div className="bar" style={{ height: 6, marginTop: 10 }}><span style={{ width: (answered / questions.length) * 100 + '%' }} /></div>
+          {once && <div className="qlegend sm"><span><i className="done" />Отмечено · {answered}</span><span><i className="empty" />Не отмечено · {questions.length - answered}</span></div>}
           <div className="qstrip" ref={strip}>
             {questions.map((qq, i) => (
-              <button key={i} type="button" className={'qnum' + (i === cur ? ' cur' : isAnswered(qq, answers[i]) ? ' done' : '')} onClick={() => go(i)}>{i + 1}</button>
+              <button key={i} type="button" className={'qnum' + (isAnswered(qq, answers[i]) ? ' done' : ' empty') + (i === cur ? ' cur' : '')} onClick={() => go(i)}>{i + 1}</button>
             ))}
           </div>
         </div>
@@ -170,9 +172,10 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
         <h3 style={{ fontSize: 16, marginBottom: 12 }}>Задания</h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 8 }}>
           {questions.map((qq, i) => (
-            <button key={i} type="button" className={'qnum' + (i === cur ? ' cur' : isAnswered(qq, answers[i]) ? ' done' : '')} onClick={() => go(i)}>{i + 1}</button>
+            <button key={i} type="button" className={'qnum' + (isAnswered(qq, answers[i]) ? ' done' : ' empty') + (i === cur ? ' cur' : '')} onClick={() => go(i)}>{i + 1}</button>
           ))}
         </div>
+        {once && <div className="qlegend"><span><i className="done" />Отмечено · {answered}</span><span><i className="empty" />Не отмечено · {questions.length - answered}</span></div>}
         <button className="btn green block" style={{ marginTop: 18 }} disabled={pending} onClick={finish}>{pending ? 'Проверяем…' : 'Завершить тест'}</button>
         <p className="muted small" style={{ marginTop: 10 }}>Ответы сохраняются автоматически — можно вернуться к любому заданию.</p>
       </aside>
