@@ -91,16 +91,25 @@ export async function saveTest(input: { id?: string; track: 'ent' | 'g6' | 'mock
   if (input.track !== 'ent') input.unit_id = input.track;
   const okUnit = input.track !== 'ent' || !!getLesson(input.unit_id);
   if (!okUnit) return { error: 'Не найден урок или тема.' };
-  const questions = input.questions
-    .map((q) => q.type === 'input'
-      ? { type: 'input', text: q.text.trim(), answer: (q.answer ?? '').trim() }
-      : { type: 'choice', text: q.text.trim(), options: (q.options ?? []).map((o) => o.trim()), correct: q.correct ?? 0 })
-    .filter((q) => q.text);
+  const clean = (q: Question): Record<string, unknown> => {
+    const base: Record<string, unknown> = { type: q.type, text: q.text.trim() };
+    if (q.figure) base.figure = q.figure;
+    if (q.context?.text) base.context = q.context;
+    if (q.type === 'input') return { ...base, answer: (q.answer ?? '').trim() };
+    const options = (q.options ?? []).map((o) => o.trim());
+    if (q.type === 'multi') return { ...base, options, correct: [...new Set((Array.isArray(q.correct) ? q.correct : [q.correct ?? 0]))].sort((a, b) => a - b) };
+    if (q.type === 'match') return { ...base, rows: (q.rows ?? []).map((r) => r.trim()), options, correct: Array.isArray(q.correct) ? q.correct : [] };
+    return { ...base, options, correct: typeof q.correct === 'number' ? q.correct : 0 };
+  };
+  const questions = input.questions.map(clean).filter((q) => q.text) as unknown as Question[];
   if (!input.title.trim()) return { error: 'Напишите название теста.' };
   if (!questions.length) return { error: 'Добавьте хотя бы один вопрос.' };
   for (const [i, q] of questions.entries()) {
+    const n = (q.options ?? []).filter(Boolean).length;
     if (q.type === 'input' && !q.answer) return { error: `Вопрос ${i + 1}: напишите правильный ответ.` };
-    if (q.type === 'choice' && ((q.options?.filter(Boolean).length ?? 0) < 2 || !q.options?.[q.correct ?? 0])) return { error: `Вопрос ${i + 1}: нужно минимум 2 варианта и отмеченный правильный.` };
+    if (q.type === 'choice' && (n < 2 || !q.options?.[q.correct as number])) return { error: `Вопрос ${i + 1}: нужно минимум 2 варианта и отмеченный правильный.` };
+    if (q.type === 'multi' && (n < 2 || !(q.correct as number[]).length || (q.correct as number[]).length > 3)) return { error: `Вопрос ${i + 1}: отметьте от 1 до 3 правильных ответов.` };
+    if (q.type === 'match' && (!q.rows?.length || q.rows.some((r) => !r) || (q.correct as number[]).length !== q.rows.length || (q.correct as number[]).some((c) => !q.options?.[c]))) return { error: `Вопрос ${i + 1}: для каждой строки соответствия выберите правильный ответ.` };
   }
   const row: Record<string, unknown> = { track: input.track, unit_id: input.unit_id, title: input.title.trim(), questions, published: input.published, updated_at: new Date().toISOString() };
   if (input.track === 'mock') { row.opens_at = input.opens_at || null; row.due_at = input.due_at || null; }
@@ -110,6 +119,33 @@ export async function saveTest(input: { id?: string; track: 'ent' | 'g6' | 'mock
   if (res.error) return { error: 'Не удалось сохранить: ' + res.error.message };
   revalidatePath('/', 'layout');
   return { id: res.data.id as string };
+}
+
+/** Учитель меняет срок сдачи пробного ЕНТ: продлить/сократить на N дней, точная дата, закрыть сейчас или без срока. */
+export async function setDeadline(form: FormData) {
+  const { supabase } = await requireTeacher();
+  const id = str(form, 'id'), op = str(form, 'op');
+  const { data: t } = await supabase.from('tests').select('due_at').eq('id', id).maybeSingle();
+  if (!t) return;
+  let due: string | null = t.due_at;
+  if (op === 'add') {
+    const days = Number(str(form, 'days')) || 0;
+    const base = t.due_at && new Date(t.due_at).getTime() > Date.now() ? new Date(t.due_at) : endOfToday();
+    due = new Date(base.getTime() + days * 864e5).toISOString();
+  } else if (op === 'set') {
+    const v = str(form, 'due'); // «2026-12-15T23:59» — время Казахстана
+    if (v) due = new Date(v + ':00+05:00').toISOString();
+  } else if (op === 'close') due = new Date().toISOString();
+  else if (op === 'none') due = null;
+  await supabase.from('tests').update({ due_at: due, updated_at: new Date().toISOString() }).eq('id', id);
+  revalidatePath('/', 'layout');
+  redirect(`/teacher/mock/${id}?saved=1`);
+}
+
+/** Сегодня 23:59 по времени Казахстана. */
+function endOfToday() {
+  const d = new Date(Date.now() + 5 * 36e5);
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 23, 59) - 5 * 36e5);
 }
 
 export async function deleteTest(form: FormData) {

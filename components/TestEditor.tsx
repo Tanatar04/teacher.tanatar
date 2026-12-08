@@ -4,7 +4,8 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { saveTest } from '@/app/actions';
 import { parseTestText } from '@/lib/parseTest';
-import type { Question } from '@/lib/tests';
+import type { Question, QType } from '@/lib/tests';
+import MathText from './MathText';
 
 const LETTERS = 'ABCDEFGH';
 const blank = (): Question => ({ type: 'choice', text: '', options: ['', '', '', ''], correct: 0 });
@@ -99,15 +100,22 @@ export default function TestEditor({ init, track, unitId, backHref }: {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
             <span className="chip">Вопрос {i + 1}</span>
             <div className="seg">
-              <button type="button" className={q.type === 'choice' ? 'on' : ''} onClick={() => upd(i, { type: 'choice', options: q.options?.length ? q.options : ['', '', '', ''], correct: q.correct ?? 0 })}>Варианты ответа</button>
-              <button type="button" className={q.type === 'input' ? 'on' : ''} onClick={() => upd(i, { type: 'input', answer: q.answer ?? '' })}>Ввести ответ</button>
+              {([['choice', 'Один ответ'], ['multi', 'Несколько'], ['match', 'Соответствие'], ['input', 'Ввести ответ']] as [QType, string][]).map(([ty, label]) => (
+                <button key={ty} type="button" className={q.type === ty ? 'on' : ''} onClick={() => upd(i, {
+                  type: ty, options: q.options?.length ? q.options : ['', '', '', ''],
+                  correct: ty === 'multi' ? (Array.isArray(q.correct) ? q.correct : [q.correct ?? 0]) : ty === 'match' ? (q.rows ?? ['', '']).map(() => 0) : ty === 'choice' ? (Array.isArray(q.correct) ? q.correct[0] ?? 0 : q.correct ?? 0) : q.correct,
+                  rows: ty === 'match' ? q.rows ?? ['', ''] : q.rows, answer: q.answer ?? '' })}>{label}</button>
+              ))}
             </div>
             <span style={{ flex: 1 }} />
             <button type="button" className="icon-btn" disabled={i === 0} onClick={() => move(i, -1)} title="Выше">↑</button>
             <button type="button" className="icon-btn" disabled={i === qs.length - 1} onClick={() => move(i, 1)} title="Ниже">↓</button>
             <button type="button" className="icon-btn danger" onClick={() => setQs((a) => a.filter((_, j) => j !== i))} title="Удалить вопрос">✕</button>
           </div>
-          <textarea className="input" rows={2} value={q.text} onChange={(e) => upd(i, { text: e.target.value })} placeholder="Текст вопроса" style={{ fontSize: 16, marginBottom: 12 }} />
+          <textarea className="input" rows={2} value={q.text} onChange={(e) => upd(i, { text: e.target.value })} placeholder="Текст вопроса (формулы — между знаками $…$, например $\\sqrt{x}$)" style={{ fontSize: 16, marginBottom: 12 }} />
+          {q.text.includes('$') && <div className="small" style={{ background: '#F8F9FD', borderRadius: 10, padding: '8px 12px', marginBottom: 12 }}><span className="muted">Как увидит ученик: </span><MathText text={q.text} /></div>}
+          {q.context && <div className="q-ctx" style={{ marginBottom: 12 }}>📄 Доп. материал{q.context.title ? `: «${q.context.title}»` : ''} <button type="button" className="link" style={{ border: 0, background: 'none', cursor: 'pointer', color: 'var(--red)' }} onClick={() => upd(i, { context: undefined })}>убрать</button></div>}
+          {q.figure && <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 12 }}><img src={q.figure} alt="" style={{ maxHeight: 90, borderRadius: 8, border: '1px solid var(--line)' }} /><button type="button" className="btn sm danger" onClick={() => upd(i, { figure: undefined })}>Убрать рисунок</button></div>}
           {q.type === 'input' ? (
             <div className="field" style={{ marginBottom: 0 }}>
               <label>Правильный ответ <span style={{ fontWeight: 400 }}>(если подходит несколько записей — через точку с запятой: 0,5; 1/2)</span></label>
@@ -115,14 +123,34 @@ export default function TestEditor({ init, track, unitId, backHref }: {
             </div>
           ) : (
             <div className="grid" style={{ gap: 8 }}>
-              <span className="muted small">Нажмите на букву, чтобы отметить правильный ответ</span>
-              {(q.options ?? []).map((o, j) => (
-                <div key={j} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  <button type="button" className={'letter-btn' + (q.correct === j ? ' on' : '')} onClick={() => upd(i, { correct: j })} title="Правильный ответ">{q.correct === j ? '✓' : LETTERS[j]}</button>
-                  <input className="input" value={o} onChange={(e) => upd(i, { options: q.options!.map((x, k) => (k === j ? e.target.value : x)) })} placeholder={`Вариант ${LETTERS[j]}`} />
-                  {(q.options?.length ?? 0) > 2 && <button type="button" className="icon-btn" onClick={() => upd(i, { options: q.options!.filter((_, k) => k !== j), correct: (q.correct ?? 0) > j ? (q.correct ?? 0) - 1 : (q.correct === j ? 0 : q.correct) })}>✕</button>}
-                </div>
-              ))}
+              {q.type === 'match' && <>
+                <span className="muted small">Строки соответствия и правильный ответ для каждой</span>
+                {(q.rows ?? []).map((r, k) => (
+                  <div key={k} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                    <b style={{ width: 22 }}>{LETTERS[k]}</b>
+                    <input className="input" value={r} onChange={(e) => upd(i, { rows: q.rows!.map((x, m) => (m === k ? e.target.value : x)) })} placeholder={`Строка ${LETTERS[k]}`} />
+                    <select className="input" style={{ width: 150 }} value={(q.correct as number[] | undefined)?.[k] ?? 0} onChange={(e) => upd(i, { correct: (q.rows ?? []).map((_, m) => (m === k ? Number(e.target.value) : ((q.correct as number[] | undefined)?.[m] ?? 0))) })}>
+                      {(q.options ?? []).map((o, j) => <option key={j} value={j}>{LETTERS[j]}) {o.replace(/\$/g, '')}</option>)}
+                    </select>
+                  </div>
+                ))}
+                <span className="muted small" style={{ marginTop: 6 }}>Варианты ответа (общие для всех строк)</span>
+              </>}
+              {q.type !== 'match' && <span className="muted small">{q.type === 'multi' ? 'Отметьте от 1 до 3 правильных ответов' : 'Нажмите на букву, чтобы отметить правильный ответ'}</span>}
+              {(q.options ?? []).map((o, j) => {
+                const on = q.type === 'multi' ? (q.correct as number[] | undefined)?.includes(j) : q.type === 'choice' && q.correct === j;
+                const mark = () => q.type === 'multi'
+                  ? upd(i, { correct: on ? (q.correct as number[]).filter((x) => x !== j) : [...((q.correct as number[]) ?? []), j].slice(-3) })
+                  : q.type === 'choice' && upd(i, { correct: j });
+                return (
+                  <div key={j} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                    <button type="button" className={'letter-btn' + (on ? ' on' : '')} onClick={mark} title="Правильный ответ">{on ? '✓' : LETTERS[j]}</button>
+                    <input className="input" value={o} onChange={(e) => upd(i, { options: q.options!.map((x, k) => (k === j ? e.target.value : x)) })} placeholder={`Вариант ${LETTERS[j]}`} />
+                    {(q.options?.length ?? 0) > 2 && <button type="button" className="icon-btn" onClick={() => upd(i, { options: q.options!.filter((_, k) => k !== j), correct: q.type === 'choice' ? ((q.correct as number) > j ? (q.correct as number) - 1 : (q.correct === j ? 0 : q.correct)) : q.type === 'multi' ? (q.correct as number[]).filter((x) => x !== j).map((x) => (x > j ? x - 1 : x)) : q.correct })}>✕</button>}
+                  </div>
+                );
+              })}
+              {q.options?.some((o) => o.includes('$')) && <div className="small" style={{ background: '#F8F9FD', borderRadius: 10, padding: '8px 12px', display: 'flex', flexWrap: 'wrap', gap: '6px 18px' }}><span className="muted">Варианты у ученика:</span>{q.options.map((o, j) => <span key={j}><b>{LETTERS[j]})</b> <MathText text={o} /></span>)}</div>}
               {(q.options?.length ?? 0) < 8 && <button type="button" className="btn sm ghost" style={{ alignSelf: 'flex-start' }} onClick={() => upd(i, { options: [...(q.options ?? []), ''] })}>+ Вариант</button>}
             </div>
           )}

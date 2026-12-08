@@ -1,7 +1,25 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export type Track = 'ent' | 'g6' | 'mock';
-export type Question = { type: 'choice' | 'input'; text: string; options?: string[]; correct?: number; answer?: string };
+export type QType = 'choice' | 'input' | 'multi' | 'match';
+/** choice — один ответ; multi — несколько (до 3, 2 балла); match — соответствие (балл за строку). figure — рисунок, context — общий материал к нескольким заданиям. */
+export type QContext = { title?: string; text: string; figures?: string[] };
+export type Question = { type: QType; text: string; options?: string[]; correct?: number | number[]; answer?: string; figure?: string; context?: QContext; rows?: string[] };
+/** Вопрос, как его видит ученик (без ответов). */
+export type PublicQ = { type: QType; text: string; options: string[]; figure?: string | null; context?: QContext | null; rows?: string[] | null };
+
+export const LETTERS = 'ABCDEFGH';
+export const qPoints = (q: { type: QType; rows?: string[] | null }) => (q.type === 'multi' ? 2 : q.type === 'match' ? (q.rows?.length || 2) : 1);
+
+/** Ответ ученика в читаемом виде (буквы для заданий-картинок). */
+export function fmtGiven(q: PublicQ, given: string | null | undefined) {
+  if (given == null || given === '' || given.replace(/,/g, '') === '') return 'нет ответа';
+  const opt = (i: number) => `${LETTERS[i]}) ${q.options[i] ?? '—'}`;
+  if (q.type === 'input') return given;
+  if (q.type === 'multi') return given.split(',').filter(Boolean).map((x) => opt(Number(x))).join(';  ');
+  if (q.type === 'match') return given.split(',').map((x, k) => `${LETTERS[k]}) ${x === '' ? '—' : q.options[Number(x)]}`).join(';  ');
+  return opt(Number(given));
+}
 export type TestInfo = { id: string; unit_id: string; title: string; question_count: number; opens_at?: string | null; due_at?: string | null; created_at?: string };
 export type Best = { score: number; max: number; percent: number; tries: number };
 

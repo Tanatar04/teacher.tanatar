@@ -3,11 +3,14 @@ import { notFound } from 'next/navigation';
 import { requireTeacher, type Profile } from '@/lib/auth';
 import { fmtDate } from '@/lib/mock';
 import Shell from '@/components/Shell';
+import { setDeadline } from '@/app/actions';
+import { qPoints, type QType } from '@/lib/tests';
 
 type D = { ok: boolean };
 
-export default async function MockResults({ params }: { params: Promise<{ id: string }> }) {
+export default async function MockResults({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {
   const { id } = await params;
+  const saved = (await searchParams).saved;
   const { supabase, profile } = await requireTeacher();
   const [{ data: t }, { data: res }, { data: people }] = await Promise.all([
     supabase.from('tests').select('*').eq('id', id).maybeSingle(),
@@ -23,6 +26,11 @@ export default async function MockResults({ params }: { params: Promise<{ id: st
   const hard = pctQ.map((p, i) => ({ p, i })).filter((x) => x.p !== null && x.p < 50).sort((a, b) => a.p! - b.p!);
   const names = new Map(((people ?? []) as Profile[]).map((p) => [p.id, p]));
   const notTaken = ((people ?? []) as Profile[]).filter((p) => !rows.some((r) => r.user_id === p.id));
+  const dueMs = t.due_at ? new Date(t.due_at).getTime() : null;
+  const closed = dueMs !== null && dueMs < Date.now();
+  const left = dueMs !== null && !closed ? Math.ceil((dueMs - Date.now()) / 864e5) : null;
+  const dueLocal = t.due_at ? new Date(new Date(t.due_at).getTime() + 5 * 36e5).toISOString().slice(0, 16) : '';
+  const maxScore = (t.questions as { type: QType; rows?: string[] }[]).reduce((a, q) => a + qPoints({ type: q.type ?? 'choice', rows: q.rows }), 0);
   const avg = rows.length ? (rows.reduce((a, r) => a + r.score, 0) / rows.length).toFixed(1) : '—';
 
   return (
@@ -32,9 +40,40 @@ export default async function MockResults({ params }: { params: Promise<{ id: st
         <h1>{t.title}</h1>
         <Link className="btn white outline" href={`/teacher/tests/edit?id=${t.id}`}>Изменить вариант</Link>
       </div>
+      <div className="card deadline-card" style={{ marginBottom: 20, borderLeft: `5px solid ${closed ? 'var(--red)' : 'var(--green)'}` }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'flex-start', marginBottom: 14 }}>
+          <div>
+            <h2 style={{ fontSize: 18 }}>⏰ Срок сдачи</h2>
+            <p style={{ marginTop: 4 }}>
+              {t.due_at ? <><b>{fmtDate(t.due_at, true)}</b> <span className={'chip ' + (closed ? 'red' : 'green')} style={{ marginLeft: 6 }}>{closed ? 'Закрыт — ученики не могут сдать' : `Открыт · осталось ${left} дн.`}</span></>
+                : <><b>Без срока</b> <span className="chip green" style={{ marginLeft: 6 }}>Открыт</span></>}
+            </p>
+          </div>
+          {saved && <span className="chip green">✓ Срок сохранён</span>}
+        </div>
+        <div className="deadline-btns">
+          {[1, 3, 7].map((d) => (
+            <form key={d} action={setDeadline}><input type="hidden" name="id" value={t.id} /><input type="hidden" name="op" value="add" /><input type="hidden" name="days" value={d} />
+              <button className="btn sm ghost">+{d} {d === 1 ? 'день' : d === 3 ? 'дня' : 'дней'}</button></form>
+          ))}
+          {t.due_at && !closed && (
+            <form action={setDeadline}><input type="hidden" name="id" value={t.id} /><input type="hidden" name="op" value="add" /><input type="hidden" name="days" value={-1} />
+              <button className="btn sm ghost">−1 день</button></form>
+          )}
+          {!closed && <form action={setDeadline}><input type="hidden" name="id" value={t.id} /><input type="hidden" name="op" value="close" /><button className="btn sm danger">Закрыть сейчас</button></form>}
+          {t.due_at && <form action={setDeadline}><input type="hidden" name="id" value={t.id} /><input type="hidden" name="op" value="none" /><button className="btn sm ghost">Без срока</button></form>}
+        </div>
+        <form action={setDeadline} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 12 }}>
+          <input type="hidden" name="id" value={t.id} /><input type="hidden" name="op" value="set" />
+          <span className="muted small">Точная дата (время Казахстана):</span>
+          <input className="input" type="datetime-local" name="due" defaultValue={dueLocal} required style={{ width: 'auto', padding: '8px 12px' }} />
+          <button className="btn sm">Сохранить</button>
+        </form>
+      </div>
+
       <div className="grid kpis" style={{ marginBottom: 24 }}>
         <div className="card kpi"><p className="muted small">Сдали</p><div className="v">{rows.length} <span className="muted" style={{ fontSize: 18 }}>из {names.size}</span></div></div>
-        <div className="card kpi"><p className="muted small">Средний балл</p><div className="v">{avg} <span className="muted" style={{ fontSize: 18 }}>из {n}</span></div></div>
+        <div className="card kpi"><p className="muted small">Средний балл</p><div className="v">{avg} <span className="muted" style={{ fontSize: 18 }}>из {maxScore}</span></div></div>
         <div className="card kpi"><p className="muted small">Лучший</p><div className="v">{rows[0]?.score ?? '—'}</div></div>
         <div className="card kpi" style={hard.length ? { background: '#FEF2F2' } : undefined}><p className="muted small">Трудных заданий (&lt;50%)</p><div className="v" style={hard.length ? { color: '#B91C1C' } : undefined}>{rows.length ? hard.length : '—'}</div></div>
       </div>
@@ -47,7 +86,7 @@ export default async function MockResults({ params }: { params: Promise<{ id: st
           </div>
         </div>
         <div className="heat">
-          {pctQ.map((p, i) => { const [bg, fg] = color(p); return <div key={i} style={{ background: bg, color: fg }} title={t.questions[i]?.text}><b>{i + 1}</b><span>{p === null ? '—' : p + '%'}</span></div>; })}
+          {pctQ.map((p, i) => { const [bg, fg] = color(p); return <div key={i} style={{ background: bg, color: fg }} title={t.questions[i]?.text?.replace(/\$/g, '')}><b>{i + 1}</b><span>{p === null ? '—' : p + '%'}</span></div>; })}
         </div>
         {hard.length > 0 && <p className="small" style={{ marginTop: 14 }}><b>Стоит разобрать:</b> {hard.slice(0, 8).map((h) => `№${h.i + 1} (${h.p}%)`).join(', ')}</p>}
       </div>

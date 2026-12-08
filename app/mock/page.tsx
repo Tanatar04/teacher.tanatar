@@ -85,8 +85,8 @@ export default async function Mock() {
               <div key={t.id} className="archive-row">
                 <span className="sec-num" style={{ width: 44, height: 44 }}><Icon name="trophy" size={20} /></span>
                 <span style={{ flex: 1, minWidth: 180 }}><b style={{ display: 'block' }}>{t.title}</b><span className="muted small">{fmtDate(t.opens_at ?? t.created_at)} · {t.question_count} заданий{s ? ` · средний по классу ${s.avg_score}` : ''}</span></span>
-                {r ? <span className={'chip ' + scoreColor(p)}>{r.score} из {r.max_score}</span> : late ? <span className="chip red">Пропущен</span> : <span className="chip orange">Не сдан</span>}
-                {r ? <Link className="btn sm ghost" href={`/mock/${t.id}`}>Разбор</Link> : <Link className="btn sm" href={`/test/${t.id}`}>{late ? 'Решить' : 'Начать'}</Link>}
+                {r ? <span className={'chip ' + scoreColor(p)}>{r.score} из {r.max_score}</span> : late ? <span className="chip red">Срок истёк</span> : <span className="chip orange">до {fmtDate(t.due_at, true) || '—'}</span>}
+                {r ? <Link className="btn sm ghost" href={`/mock/${t.id}`}>Разбор</Link> : !late && <Link className="btn sm" href={`/test/${t.id}`}>Начать</Link>}
               </div>
             );
           })}

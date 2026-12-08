@@ -63,7 +63,7 @@ export default async function TeacherMock() {
                       <td>{a?.n ?? 0} <span className="muted small">из {students ?? 0}</span></td>
                       <td>{a ? <b>{(a.sum / a.n).toFixed(1)}</b> : '—'} {a && <span className="muted small">из {a.max}</span>}</td>
                       <td>{a ? a.best : '—'}</td>
-                      <td style={{ whiteSpace: 'nowrap' }}><Link className="link" href={`/teacher/mock/${t.id}`}>Результаты</Link> · <Link className="link" href={`/teacher/tests/edit?id=${t.id}`}>Изменить</Link></td>
+                      <td style={{ whiteSpace: 'nowrap' }}><Link className="link" href={`/teacher/mock/${t.id}`}>Результаты и срок</Link> · <Link className="link" href={`/teacher/tests/edit?id=${t.id}`}>Изменить</Link></td>
                     </tr>
                   );
                 })}
