@@ -33,6 +33,8 @@ export default async function Shell({ profile, active, children, badge = {} }: {
     const supabase = await createClient();
     const { count } = await supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'student').eq('status', 'pending');
     if (count) badge = { ...badge, '/teacher': count };
+    const { count: rq } = await supabase.from('retake_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending');
+    if (rq) badge = { ...badge, '/teacher/mock': rq };
   }
   if (profile.role !== 'teacher') {
     // красный счётчик неисправленных ошибок

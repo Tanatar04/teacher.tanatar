@@ -5,17 +5,20 @@ import { getMocks, fmtDate } from '@/lib/mock';
 import Shell from '@/components/Shell';
 import { Review } from '@/components/TestRunner';
 import type { PublicQ } from '@/lib/tests';
+import RetakeAsk, { type RetakeReq } from '@/components/RetakeAsk';
 
 type D = { ok: boolean; given: string | null; right: string; pts?: number; max?: number };
 
-export default async function MockReview({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ f?: string }> }) {
+export default async function MockReview({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ f?: string; retake?: string }> }) {
   const { id } = await params;
-  const onlyWrong = (await searchParams).f === 'wrong';
+  const sp = await searchParams;
+  const onlyWrong = sp.f === 'wrong';
   const { supabase, user, profile } = await requireStudent('ent');
-  const [{ data: test }, { data: res }, { stat }] = await Promise.all([
+  const [{ data: test }, { data: res }, { stat }, { data: req }] = await Promise.all([
     supabase.rpc('get_test', { p_id: id }),
     supabase.from('test_results').select('score, max_score, details, created_at').eq('user_id', user.id).eq('test_id', id).order('created_at').limit(1).maybeSingle(),
     getMocks(supabase, user.id),
+    supabase.from('retake_requests').select('status, reason, created_at, decided_at').eq('user_id', user.id).eq('test_id', id).order('created_at', { ascending: false }).limit(1).maybeSingle(),
   ]);
   if (!test) notFound();
   if (!res) redirect(`/test/${id}`);
@@ -35,6 +38,8 @@ export default async function MockReview({ params, searchParams }: { params: Pro
         <div className="card kpi"><p className="muted small">Средний по классу</p><div className="v">{s ? s.avg_score : '—'}</div></div>
         <div className="card kpi"><p className="muted small">Место</p><div className="v">{s?.my_place ?? '—'}{s && <span className="muted" style={{ fontSize: 16 }}> из {s.takers}</span>}</div></div>
       </div>
+      {sp.retake === 'sent' && <div className="alert ok" style={{ maxWidth: 860 }}>✓ Заявка отправлена учителю.</div>}
+      <RetakeAsk testId={id} back={`/mock/${id}`} last={req as RetakeReq | null} flash={sp.retake} />
       <div className="tabs">
         <Link href={`/mock/${id}`} className={!onlyWrong ? 'on' : ''}>Все задания <span>{qs.length}</span></Link>
         <Link href={`/mock/${id}?f=wrong`} className={onlyWrong ? 'on' : ''}>Только ошибки <span>{wrong}</span></Link>

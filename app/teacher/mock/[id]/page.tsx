@@ -3,14 +3,16 @@ import { notFound } from 'next/navigation';
 import { requireTeacher, type Profile } from '@/lib/auth';
 import { fmtDate } from '@/lib/mock';
 import Shell from '@/components/Shell';
-import { setDeadline } from '@/app/actions';
+import { setDeadline, resetResult, extendDue } from '@/app/actions';
+import ConfirmButton from '@/components/ConfirmButton';
 import { qPoints, type QType } from '@/lib/tests';
 
 type D = { ok: boolean };
 
-export default async function MockResults({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {
+export default async function MockResults({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; reset?: string; ext?: string; err?: string }> }) {
   const { id } = await params;
-  const saved = (await searchParams).saved;
+  const sp = await searchParams;
+  const saved = sp.saved;
   const { supabase, profile } = await requireTeacher();
   const [{ data: t }, { data: res }, { data: people }] = await Promise.all([
     supabase.from('tests').select('*').eq('id', id).maybeSingle(),
@@ -43,6 +45,9 @@ export default async function MockResults({ params, searchParams }: { params: Pr
           <Link className="btn white outline" href={`/teacher/tests/edit?id=${t.id}`}>Изменить вариант</Link>
         </div>
       </div>
+      {sp.reset && <div className="alert ok">✓ Результат обнулён — ученик может сдать вариант заново{closed ? ' (личный срок — 3 дня)' : ''}.</div>}
+      {sp.ext && <div className="alert ok">✓ Ученику дан личный срок — 3 дня.</div>}
+      {sp.err && <div className="alert err">Не получилось: {sp.err}{sp.err.includes('function') ? ' — выполните файл 012_retakes.sql в Supabase.' : ''}</div>}
       <div className="card deadline-card" style={{ marginBottom: 20, borderLeft: `5px solid ${closed ? 'var(--red)' : 'var(--green)'}` }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'flex-start', marginBottom: 14 }}>
           <div>
@@ -98,13 +103,19 @@ export default async function MockResults({ params, searchParams }: { params: Pr
         <section className="card" style={{ flex: '2 1 480px' }}>
           <h2 style={{ fontSize: 18, marginBottom: 8 }}>Рейтинг</h2>
           {rows.length === 0 ? <p className="muted">Ещё никто не сдал.</p> : (
-            <table className="table"><thead><tr><th>#</th><th>Ученик</th><th>Балл</th><th>Сдан</th></tr></thead><tbody>
+            <table className="table"><thead><tr><th>#</th><th>Ученик</th><th>Балл</th><th>Сдан</th><th></th></tr></thead><tbody>
               {rows.map((r, i) => (
                 <tr key={r.user_id}>
                   <td><b>{i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</b></td>
                   <td><Link href={`/teacher/student/${r.user_id}`} style={{ fontWeight: 600 }}>{names.get(r.user_id)?.full_name ?? 'Ученик'}</Link> <span className="muted small">{names.get(r.user_id)?.class_name}</span></td>
                   <td><b>{r.score}</b> <span className="muted small">из {r.max_score}</span></td>
                   <td className="muted small">{fmtDate(r.created_at, true)}</td>
+                  <td style={{ textAlign: 'right' }}>
+                    <form action={resetResult}>
+                      <input type="hidden" name="user_id" value={r.user_id} /><input type="hidden" name="test_id" value={t.id} />{closed && <input type="hidden" name="days" value="3" />}
+                      <ConfirmButton className="row-act" text={`Обнулить результат ${names.get(r.user_id)?.full_name ?? 'ученика'} (${r.score} б.)? Ученик сможет сдать вариант заново${closed ? ' в течение 3 дней' : ''}.`}>↺ Обнулить</ConfirmButton>
+                    </form>
+                  </td>
                 </tr>
               ))}
             </tbody></table>
@@ -112,7 +123,13 @@ export default async function MockResults({ params, searchParams }: { params: Pr
         </section>
         <section className="card" style={{ flex: '1 1 260px' }}>
           <h2 style={{ fontSize: 18, marginBottom: 8 }}>Ещё не сдали · {notTaken.length}</h2>
-          {notTaken.length === 0 ? <p className="muted small">Сдали все 🎉</p> : notTaken.map((p) => <div key={p.id} style={{ padding: '8px 0', borderTop: '1px solid #F0F1F7' }}>{p.full_name} <span className="muted small">{p.class_name}</span></div>)}
+          {notTaken.length === 0 ? <p className="muted small">Сдали все 🎉</p> : notTaken.map((p) => (
+            <div key={p.id} style={{ padding: '8px 0', borderTop: '1px solid #F0F1F7', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={{ flex: 1 }}>{p.full_name} <span className="muted small">{p.class_name}</span></span>
+              {closed && <form action={extendDue}><input type="hidden" name="user_id" value={p.id} /><input type="hidden" name="test_id" value={t.id} /><input type="hidden" name="days" value="3" />
+                <button className="row-act blue" title="Дать этому ученику ещё 3 дня">+3 дня</button></form>}
+            </div>
+          ))}
         </section>
       </div>
     </Shell>

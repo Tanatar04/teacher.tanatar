@@ -3,11 +3,26 @@ import { requireTeacher } from '@/lib/auth';
 import { fmtDate } from '@/lib/mock';
 import Shell from '@/components/Shell';
 import Icon from '@/components/Icon';
+import { resetResult, extendDue, rejectRetake } from '@/app/actions';
+
+type Req = { id: number; user_id: string; test_id: string; reason: string; created_at: string; profiles: { full_name: string; class_name: string | null } | null; tests: { title: string; due_at: string | null } | null };
+const localInput = (ms: number) => new Date(ms + 5 * 36e5).toISOString().slice(0, 16);
+/** Срок по умолчанию для пересдачи: через 3 дня в 23:59 (или общий срок, если он позже). */
+const defaultDue = (due: string | null) => {
+  const d = new Date(Date.now() + 5 * 36e5 + 3 * 864e5); d.setUTCHours(23, 59, 0, 0);
+  const ms = Math.max(d.getTime() - 5 * 36e5, due ? new Date(due).getTime() : 0);
+  return localInput(ms);
+};
 
 type Row = { id: string; title: string; questions: unknown[]; published: boolean; opens_at: string | null; due_at: string | null; created_at: string };
 
-export default async function TeacherMock() {
+export default async function TeacherMock({ searchParams }: { searchParams: Promise<{ reset?: string; ext?: string; rej?: string; err?: string }> }) {
+  const sp = await searchParams;
   const { supabase, profile } = await requireTeacher();
+  const { data: reqData } = await supabase.from('retake_requests').select('id, user_id, test_id, reason, created_at, profiles(full_name, class_name), tests(title, due_at)').eq('status', 'pending').order('created_at');
+  const reqs = (reqData ?? []) as unknown as Req[];
+  const { data: reqRes } = reqs.length ? await supabase.from('test_results').select('user_id, test_id, score, max_score').in('test_id', [...new Set(reqs.map((r) => r.test_id))]) : { data: [] };
+  const resOf = (r: Req) => (reqRes ?? []).find((x) => x.user_id === r.user_id && x.test_id === r.test_id);
   const [{ data }, { data: res }, { count: students }] = await Promise.all([
     supabase.from('tests').select('id, title, questions, published, opens_at, due_at, created_at').eq('track', 'mock'),
     supabase.from('test_results').select('test_id, score, max_score').eq('track', 'mock'),
@@ -32,6 +47,40 @@ export default async function TeacherMock() {
           <Link className="btn" href="/teacher/tests/edit?track=mock">+ Новый вариант</Link>
         </div>
       </div>
+
+ {sp.reset && <div className="alert ok">✓ Результат обнулён — ученик может сдать вариант заново.</div>}
+      {sp.ext && <div className="alert ok">✓ Ученику дан личный срок.</div>}
+      {sp.rej && <div className="alert ok">Заявка отклонена.</div>}
+      {sp.err && <div className="alert err">Не получилось: {sp.err}{sp.err.includes('function') ? ' — выполните файл 012_retakes.sql в Supabase.' : ''}</div>}
+
+      {reqs.length > 0 && (
+        <div className="card" style={{ marginBottom: 24, borderLeft: '5px solid #F59E0B' }}>
+          <h2 style={{ fontSize: 18 }}>🙋 Заявки на пересдачу <span className="badge red" style={{ verticalAlign: 'middle' }}>{reqs.length}</span></h2>
+          <p className="muted small" style={{ marginBottom: 8 }}>Ученики просят ещё один шанс. «Обнулить» — старый результат удаляется, ученик сдаёт вариант заново до указанной даты.</p>
+          {reqs.map((r) => {
+            const res = resOf(r);
+            const needDue = !!r.tests?.due_at;
+            return (
+              <div key={r.id} className="req-row">
+                <div style={{ flex: '1 1 260px', minWidth: 0 }}>
+                  <Link href={`/teacher/student/${r.user_id}`} style={{ fontWeight: 700 }}>{r.profiles?.full_name ?? 'Ученик'}</Link> <span className="muted small">{r.profiles?.class_name}</span>
+                  <div className="small"><Link className="link" href={`/teacher/mock/${r.test_id}`}>{r.tests?.title}</Link> · {res ? <>сдал(а): <b>{res.score}/{res.max_score}</b></> : <span style={{ color: 'var(--red)' }}>не успел(а) сдать</span>}</div>
+                  {r.reason && <div className="small" style={{ marginTop: 4 }}>«{r.reason}»</div>}
+                  <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>{fmtDate(r.created_at, true)}</div>
+                </div>
+                <div className="req-actions">
+                  <form action={res ? resetResult : extendDue} className="req-actions">
+                    <input type="hidden" name="user_id" value={r.user_id} /><input type="hidden" name="test_id" value={r.test_id} /><input type="hidden" name="back" value="/teacher/mock" />
+                    {needDue && <label className="muted small" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>до <input className="input" type="datetime-local" name="due" defaultValue={defaultDue(r.tests!.due_at)} required /></label>}
+                    <button className="btn sm green">{res ? 'Обнулить и разрешить' : 'Дать срок'}</button>
+                  </form>
+                  <form action={rejectRetake}><input type="hidden" name="id" value={r.id} /><button className="btn sm ghost">Отклонить</button></form>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       <div className="card navy" style={{ display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap', marginBottom: 24 }}>
         <span style={{ width: 52, height: 52, borderRadius: 16, background: 'rgba(255,255,255,.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="clock" size={26} color="#FCD34D" /></span>

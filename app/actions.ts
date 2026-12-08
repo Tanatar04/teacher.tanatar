@@ -203,3 +203,45 @@ export async function setStudentGroup(form: FormData) {
   await supabase.from('profiles').update({ class_name: str(form, 'class_name') }).eq('id', str(form, 'id'));
   revalidatePath('/', 'layout');
 }
+
+// ── Пересдача ─────────────────────────────────────────────────────
+/** Дата «через N дней, 23:59 по Казахстану». */
+function daysAhead(days: number) { return new Date(endOfToday().getTime() + days * 864e5).toISOString(); }
+const almaty = (v: string) => (v ? new Date(v + ':00+05:00').toISOString() : null);
+
+/** Ученик просит пересдачу пробного ЕНТ. */
+export async function requestRetake(form: FormData) {
+  const { supabase } = await requireStudent();
+  const id = str(form, 'test_id');
+  const { error } = await supabase.rpc('request_retake', { p_test: id, p_reason: str(form, 'reason') });
+  revalidatePath('/', 'layout');
+  redirect(`${str(form, 'back') || '/mock/' + id}?retake=${error ? 'err' : 'sent'}`);
+}
+
+/** Учитель обнуляет результат ученика (и при необходимости даёт личный срок). */
+export async function resetResult(form: FormData) {
+  const { supabase } = await requireTeacher();
+  const user = str(form, 'user_id'), test = str(form, 'test_id');
+  const days = Number(str(form, 'days')) || 0;
+  const due = almaty(str(form, 'due')) ?? (days ? daysAhead(days) : null);
+  const { error } = await supabase.rpc('reset_result', { p_user: user, p_test: test, p_due: due });
+  revalidatePath('/', 'layout');
+  redirect(`${str(form, 'back') || '/teacher/mock/' + test}${str(form, 'back').includes('?') ? '&' : '?'}${error ? 'err=' + encodeURIComponent(error.message) : 'reset=1'}`);
+}
+
+/** Учитель даёт личный срок ученику, который не успел сдать. */
+export async function extendDue(form: FormData) {
+  const { supabase } = await requireTeacher();
+  const user = str(form, 'user_id'), test = str(form, 'test_id');
+  const due = almaty(str(form, 'due')) ?? daysAhead(Number(str(form, 'days')) || 3);
+  const { error } = await supabase.rpc('extend_due', { p_user: user, p_test: test, p_due: due });
+  revalidatePath('/', 'layout');
+  redirect(`${str(form, 'back') || '/teacher/mock/' + test}${str(form, 'back').includes('?') ? '&' : '?'}${error ? 'err=' + encodeURIComponent(error.message) : 'ext=1'}`);
+}
+
+export async function rejectRetake(form: FormData) {
+  const { supabase } = await requireTeacher();
+  await supabase.rpc('reject_retake', { p_id: Number(str(form, 'id')) });
+  revalidatePath('/', 'layout');
+  redirect('/teacher/mock?rej=1');
+}

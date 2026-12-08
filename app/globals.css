@@ -359,3 +359,18 @@ p { margin: 0; }
 .qlegend i.done { background: #DCFCE7; box-shadow: inset 0 0 0 2px #22C55E; }
 .qlegend i.empty { background: #FFEDD5; box-shadow: inset 0 0 0 2px #FB923C; }
 @media (min-width: 901px) { .qlegend.sm { display: none; } }
+
+/* Пересдача */
+.retake-card { max-width: 860px; margin-bottom: 20px; border-left: 5px solid var(--accent); }
+.retake-card.pending { border-left-color: #F59E0B; background: #FFFBEB; }
+.retake-card > summary { cursor: pointer; list-style: none; }
+.retake-card > summary::-webkit-details-marker { display: none; }
+.retake-card p { margin-top: 4px; }
+.req-row { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; padding: 14px 0; border-top: 1px solid #F0F1F7; }
+.req-row:first-of-type { border-top: 0; }
+.req-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.req-actions .input { width: auto; padding: 7px 10px; font-size: 13px; }
+.row-act { border: 0; background: none; color: var(--red); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 4px 6px; border-radius: 8px; }
+.row-act:hover { background: var(--red-soft); }
+.row-act.blue { color: var(--accent); }
+.row-act.blue:hover { background: var(--accent-soft); }
