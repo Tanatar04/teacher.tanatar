@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { SECTIONS, LESSONS, TOPICS, plural } from '@/lib/course';
 import { getSession, homeFor } from '@/lib/auth';
+import { getGroups } from '@/lib/groups';
 import AuthBox from '@/components/AuthBox';
 import Icon, { Logo } from '@/components/Icon';
 
@@ -12,7 +13,8 @@ const FEATURES = [
 ];
 
 export default async function Home() {
-  const { profile } = await getSession();
+  const { supabase, profile } = await getSession();
+  const groups = profile ? [] : await getGroups(supabase);
   return (
     <div>
       <header className="site-head">
@@ -45,7 +47,7 @@ export default async function Home() {
               <p className="muted" style={{ marginBottom: 18 }}>{profile.full_name}</p>
               <Link className="btn block" href={homeFor(profile)}>Перейти в кабинет</Link>
             </div>
-          ) : <AuthBox />}
+          ) : <AuthBox groups={groups} />}
         </div>
       </section>
 

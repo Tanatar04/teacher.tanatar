@@ -255,3 +255,14 @@ p { margin: 0; }
 .heat b { font-size: 12px; opacity: .7; }
 .heat span { font-weight: 800; font-family: Manrope, sans-serif; }
 .lg { display: inline-block; width: 12px; height: 12px; border-radius: 4px; vertical-align: -1px; margin-right: 4px; }
+
+.group-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.group-pick button { min-width: 72px; padding: 10px 16px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-weight: 700; font-size: 15px; cursor: pointer; color: var(--ink); }
+.group-pick button:hover { border-color: #C7C9F2; }
+.group-pick button.on { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+.group-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -6px 0 20px; }
+.group-filter a { padding: 7px 14px; border-radius: 99px; background: #fff; border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+.group-filter a span { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.group-filter a.on { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+.group-filter a.on span { color: #C7D2FE; }

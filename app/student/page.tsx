@@ -35,7 +35,7 @@ export default async function StudentHome() {
       <div className="head" style={{ alignItems: 'center' }}>
         <div>
           <h1>Привет, {first}!</h1>
-          <p className="muted">{profile.class_name ? `Класс ${profile.class_name} · ` : ''}{s.done ? 'продолжим с того места, где вы остановились' : 'начнём подготовку к ЕНТ'}</p>
+          <p className="muted">{profile.class_name ? `${profile.class_name} · ` : ''}{s.done ? 'продолжим с того места, где вы остановились' : 'начнём подготовку к ЕНТ'}</p>
         </div>
         <div className="streak"><Icon name="fire" size={22} color="#C2410C" /><span>{st ? `${days(st)} подряд` : 'Начни серию сегодня'}</span></div>
       </div>

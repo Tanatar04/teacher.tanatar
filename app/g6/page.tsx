@@ -20,7 +20,7 @@ export default async function Grade6() {
   return (
     <Shell profile={profile} active="/g6">
       <div className="head" style={{ alignItems: 'center' }}>
-        <div><h1>Привет, {first}!</h1><p className="muted">{profile.class_name ? `Класс ${profile.class_name} · ` : ''}тесты по математике для 6 класса</p></div>
+        <div><h1>Привет, {first}!</h1><p className="muted">{profile.class_name ? `${profile.class_name} · ` : ''}тесты по математике для 6 класса</p></div>
         <div className="streak"><Icon name="fire" size={22} color="#C2410C" /><span>{st ? `${days(st)} подряд` : 'Начни серию сегодня'}</span></div>
       </div>
 

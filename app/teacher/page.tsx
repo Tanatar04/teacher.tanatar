@@ -5,6 +5,7 @@ import { pct } from '@/lib/progress';
 import { setStudentStatus } from '@/app/actions';
 import Shell from '@/components/Shell';
 import Icon from '@/components/Icon';
+import { getGroups } from '@/lib/groups';
 
 const initials = (n: string) => (n || '?').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 function ago(iso?: string) {
@@ -23,11 +24,12 @@ function Approve({ id, status }: { id: string; status: string }) {
   );
 }
 
-export default async function TeacherHome({ searchParams }: { searchParams: Promise<{ t?: string; q?: string }> }) {
+export default async function TeacherHome({ searchParams }: { searchParams: Promise<{ t?: string; q?: string; g?: string }> }) {
   const sp = await searchParams;
   const track = sp.t === 'g6' ? 'g6' : 'ent';
   const { supabase, profile } = await requireTeacher();
-  const [{ data: people }, { data: progress }, { data: results }, { count: g6Tests }] = await Promise.all([
+  const [groups, { data: people }, { data: progress }, { data: results }, { count: g6Tests }] = await Promise.all([
+    getGroups(supabase),
     supabase.from('profiles').select('*').eq('role', 'student').order('created_at', { ascending: false }),
     supabase.from('lesson_progress').select('user_id, completed_at'),
     supabase.from('test_results').select('user_id, lesson_id, test_id, score, max_score, created_at, track'),
@@ -38,7 +40,10 @@ export default async function TeacherHome({ searchParams }: { searchParams: Prom
   const rejected = all.filter((s) => s.status === 'rejected');
   const approvedAll = all.filter((s) => s.status === 'approved');
   const q = (sp.q ?? '').toLowerCase().trim();
-  const students = approvedAll.filter((s) => (s.track ?? 'ent') === track && (!q || s.full_name.toLowerCase().includes(q) || s.class_name.toLowerCase().includes(q)));
+  const g = sp.g ?? '';
+  const students = approvedAll.filter((s) => (s.track ?? 'ent') === track && (!g || s.class_name === g) && (!q || s.full_name.toLowerCase().includes(q) || s.class_name.toLowerCase().includes(q)));
+  const trackGroups = [...new Set([...groups.filter((x) => x.track === track).map((x) => x.name), ...approvedAll.filter((s) => (s.track ?? 'ent') === track && s.class_name).map((s) => s.class_name)])].sort();
+  const qs = (o: Record<string, string>) => '/teacher?' + new URLSearchParams({ t: track, ...(g ? { g } : {}), ...o }).toString();
 
   const lessonsDone = new Map<string, number>(), last = new Map<string, string>();
   const touch = (u: string, at: string) => { if (!last.has(u) || at > last.get(u)!) last.set(u, at); };
@@ -53,7 +58,7 @@ export default async function TeacherHome({ searchParams }: { searchParams: Prom
     best.set(r.user_id, m);
   }
   const avgOf = (u: string) => { const m = best.get(u); if (!m?.size) return null; return Math.round([...m.values()].reduce((a, b) => a + b, 0) / m.size); };
-  const trackStudents = approvedAll.filter((s) => (s.track ?? 'ent') === track);
+  const trackStudents = approvedAll.filter((s) => (s.track ?? 'ent') === track && (!g || s.class_name === g));
   const avgs = trackStudents.map((s) => avgOf(s.id)).filter((x): x is number => x !== null);
   const classAvg = avgs.length ? Math.round(avgs.reduce((a, b) => a + b, 0) / avgs.length) : null;
   const week = Date.now() - 7 * 864e5;
@@ -75,7 +80,7 @@ export default async function TeacherHome({ searchParams }: { searchParams: Prom
       <div className="head" style={{ alignItems: 'center' }}>
         <div><h1>Обзор учеников</h1><p className="muted">Результаты, активность и заявки на доступ</p></div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <Link className="btn white outline" href="/teacher/content">Видеоуроки</Link>
+          <Link className="btn white outline" href="/teacher/groups">Группы</Link>
           <Link className="btn" href={`/teacher/tests?t=${track}`}>+ Добавить тест</Link>
         </div>
       </div>
@@ -84,6 +89,14 @@ export default async function TeacherHome({ searchParams }: { searchParams: Prom
         <Link href="/teacher?t=ent" className={track === 'ent' ? 'on' : ''}>ЕНТ · 11 класс <span>{entN}</span></Link>
         <Link href="/teacher?t=g6" className={track === 'g6' ? 'on' : ''}>6 класс <span>{approvedAll.length - entN}</span></Link>
       </div>
+
+      {track === 'ent' && trackGroups.length > 0 && (
+        <div className="group-filter">
+          <span className="muted small">Группа:</span>
+          <Link href={'/teacher?t=' + track} className={!g ? 'on' : ''}>Все</Link>
+          {trackGroups.map((name) => <Link key={name} href={qs({ g: name })} className={g === name ? 'on' : ''}>{name} <span>{approvedAll.filter((s) => (s.track ?? 'ent') === track && s.class_name === name).length}</span></Link>)}
+        </div>
+      )}
 
       <div className="grid kpis" style={{ marginBottom: 24, gap: 16 }}>
         <div className="card kpi"><p className="muted small">Учеников</p><div className="v">{trackStudents.length}</div></div>
@@ -96,7 +109,7 @@ export default async function TeacherHome({ searchParams }: { searchParams: Prom
         <section className="card" style={{ flex: '2 1 560px', minWidth: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 10, flexWrap: 'wrap' }}>
             <h2 style={{ fontSize: 18 }}>Ученики</h2>
-            <form className="search"><input type="hidden" name="t" value={track} /><input name="q" defaultValue={sp.q} placeholder="🔍  Поиск ученика" /></form>
+            <form className="search"><input type="hidden" name="t" value={track} />{g && <input type="hidden" name="g" value={g} />}<input name="q" defaultValue={sp.q} placeholder="🔍  Поиск ученика" /></form>
           </div>
           {students.length === 0 ? <p className="muted" style={{ padding: '24px 0' }}>{q ? 'Никого не нашли.' : 'Пока нет одобренных учеников. Отправьте ученикам ссылку на сайт — заявки появятся справа.'}</p> : (
             <div style={{ overflowX: 'auto' }}>
@@ -126,7 +139,7 @@ export default async function TeacherHome({ searchParams }: { searchParams: Prom
             <h2 style={{ fontSize: 18, marginBottom: 14 }}>Заявки на доступ {pending.length > 0 && <span className="badge red" style={{ marginLeft: 6 }}>{pending.length}</span>}</h2>
             {pending.length === 0 ? <p className="muted small">Новых заявок нет.</p> : pending.map((s) => (
               <div key={s.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderTop: '1px solid #F0F1F7' }}>
-                <span style={{ flex: 1, minWidth: 0 }}><b style={{ display: 'block' }}>{s.full_name || 'Без имени'}</b><span className="muted small">{s.track === 'g6' ? '6 класс' : 'ЕНТ'}{s.class_name ? ' · ' + s.class_name : ''}</span></span>
+                <span style={{ flex: 1, minWidth: 0 }}><b style={{ display: 'block' }}>{s.full_name || 'Без имени'}</b><span className="muted small">{s.track === 'g6' ? '6 класс' : 'ЕНТ'}{s.class_name ? <> · <b style={{ color: 'var(--accent-ink)' }}>{s.class_name}</b></> : ''}</span></span>
                 <Approve id={s.id} status={s.status} />
               </div>
             ))}

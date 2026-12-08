@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import AuthForm from './AuthForm';
+import type { Group } from '@/lib/groups';
 
-export default function AuthBox({ start = 'register' }: { start?: 'login' | 'register' }) {
+export default function AuthBox({ start = 'register', groups = [] }: { start?: 'login' | 'register'; groups?: Group[] }) {
   const [mode, setMode] = useState(start);
   return (
     <div className="auth-box">
@@ -12,7 +13,7 @@ export default function AuthBox({ start = 'register' }: { start?: 'login' | 'reg
         <button type="button" style={{ flex: 1, padding: 10 }} className={mode === 'login' ? 'on' : ''} onClick={() => setMode('login')}>Вход</button>
       </div>
       <h2 style={{ fontSize: 24, fontWeight: 800, marginBottom: 16 }}>{mode === 'register' ? 'Создайте аккаунт' : 'С возвращением!'}</h2>
-      <AuthForm key={mode} mode={mode} compact />
+      <AuthForm key={mode} mode={mode} compact groups={groups} />
     </div>
   );
 }

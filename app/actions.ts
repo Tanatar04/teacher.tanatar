@@ -11,13 +11,17 @@ const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
 export async function signUp(_: unknown, form: FormData) {
   const full_name = str(form, 'full_name');
-  const class_name = str(form, 'class_name');
+  const class_name = str(form, 'track') === 'g6' ? '' : str(form, 'class_name');
   const phone = str(form, 'phone');
   const track = str(form, 'track') === 'g6' ? 'g6' : 'ent';
   const email = str(form, 'email');
   const password = str(form, 'password');
   if (!full_name || !email || password.length < 6) return { error: 'Заполните имя, почту и пароль (не короче 6 символов).' };
   const supabase = await createClient();
+  if (track === 'ent') {
+    const { data: groups } = await supabase.from('class_groups').select('name').eq('track', 'ent');
+    if (groups?.length && !groups.some((g) => g.name === class_name)) return { error: 'Выберите свою группу.' };
+  }
   const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name, class_name, phone, track } } });
   if (error) return { error: error.message.includes('registered') ? 'Эта почта уже зарегистрирована. Войдите.' : 'Не удалось зарегистрироваться: ' + error.message };
   if (!data.session) return { ok: 'Готово! Мы отправили письмо на ' + email + '. Подтвердите почту, затем войдите.' };
@@ -114,4 +118,26 @@ export async function deleteTest(form: FormData) {
   revalidatePath('/', 'layout');
   const tr = str(form, 'track');
   redirect(tr === 'mock' ? '/teacher/mock' : '/teacher/tests?t=' + (tr || 'ent'));
+}
+
+/** Учитель добавляет группу. */
+export async function addGroup(form: FormData) {
+  const { supabase } = await requireTeacher();
+  const name = str(form, 'name').toUpperCase().slice(0, 20);
+  const track = str(form, 'track') === 'g6' ? 'g6' : 'ent';
+  if (name) await supabase.from('class_groups').insert({ name, track });
+  revalidatePath('/', 'layout');
+}
+
+export async function deleteGroup(form: FormData) {
+  const { supabase } = await requireTeacher();
+  await supabase.from('class_groups').delete().eq('id', Number(str(form, 'id')));
+  revalidatePath('/', 'layout');
+}
+
+/** Учитель меняет группу ученика. */
+export async function setStudentGroup(form: FormData) {
+  const { supabase } = await requireTeacher();
+  await supabase.from('profiles').update({ class_name: str(form, 'class_name') }).eq('id', str(form, 'id'));
+  revalidatePath('/', 'layout');
 }
