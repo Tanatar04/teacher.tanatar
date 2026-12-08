@@ -204,6 +204,18 @@ export async function setStudentGroup(form: FormData) {
   revalidatePath('/', 'layout');
 }
 
+/** Учитель меняет имя, класс/группу, курс и телефон ученика. */
+export async function updateStudent(form: FormData) {
+  const { supabase } = await requireTeacher();
+  const id = str(form, 'id');
+  const full_name = str(form, 'full_name').replace(/\s+/g, ' ');
+  if (!full_name) redirect(`/teacher/student/${id}?edit=1&err=name`);
+  const track = str(form, 'track') === 'g6' ? 'g6' : 'ent';
+  const { error } = await supabase.from('profiles').update({ full_name, class_name: str(form, 'class_name'), track, phone: str(form, 'phone') }).eq('id', id).eq('role', 'student');
+  revalidatePath('/', 'layout');
+  redirect(`/teacher/student/${id}?${error ? 'edit=1&err=' + encodeURIComponent(error.message) : 'saved=1'}`);
+}
+
 // ── Пересдача ─────────────────────────────────────────────────────
 /** Дата «через N дней, 23:59 по Казахстану». */
 function daysAhead(days: number) { return new Date(endOfToday().getTime() + days * 864e5).toISOString(); }

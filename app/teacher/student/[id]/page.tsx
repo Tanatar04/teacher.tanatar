@@ -6,9 +6,9 @@ import { getResults, scoreColor, type TestInfo } from '@/lib/tests';
 import Shell from '@/components/Shell';
 import Icon from '@/components/Icon';
 import { getGroups } from '@/lib/groups';
-import { setStudentGroup } from '@/app/actions';
+import { updateStudent } from '@/app/actions';
 
-export default async function StudentProgress({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ s?: string }> }) {
+export default async function StudentProgress({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ s?: string; edit?: string; saved?: string; err?: string }> }) {
   const { id } = await params;
   const sp = await searchParams;
   const { supabase, profile } = await requireTeacher();
@@ -25,7 +25,8 @@ export default async function StudentProgress({ params, searchParams }: { params
     : { data: [] as never[] };
   const { data: ms } = await supabase.rpc('mistakes_stat', { p_user: id });
   const mist = ms as { open: number; fixed: number } | null;
-  const groups = (await getGroups(supabase)).filter((x) => x.track === track);
+  const allGroups = await getGroups(supabase);
+  const groups = allGroups.filter((x) => x.track === track);
   const tests: TestInfo[] = (testRows ?? []).map((t) => ({ id: t.id, unit_id: t.unit_id, title: t.title, question_count: t.questions.length }));
   const testsByUnit = new Map<string, TestInfo[]>();
   for (const t of tests) testsByUnit.set(t.unit_id, [...(testsByUnit.get(t.unit_id) ?? []), t]);
@@ -53,18 +54,36 @@ export default async function StudentProgress({ params, searchParams }: { params
           <span className="avatar" style={{ width: 60, height: 60, fontSize: 20 }}>{(st.full_name || '?').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase()}</span>
           <div><h1>{st.full_name || 'Без имени'}</h1><p className="muted">{track === 'g6' ? '6 класс' : 'ЕНТ · 11 класс'}{st.class_name ? ' · ' + st.class_name : ''}</p></div>
         </div>
-        {groups.length > 0 && (
-          <form action={setStudentGroup} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <input type="hidden" name="id" value={st.id} />
-            <span className="muted small">Группа:</span>
-            <select name="class_name" defaultValue={st.class_name} className="input" style={{ width: 'auto', padding: '9px 12px' }}>
-              {!groups.some((x) => x.name === st.class_name) && <option value={st.class_name}>{st.class_name || '—'}</option>}
-              {groups.map((x) => <option key={x.id} value={x.name}>{x.name}</option>)}
-            </select>
-            <button className="btn sm ghost">Сохранить</button>
-          </form>
-        )}
+        <a className="btn white outline" href={`/teacher/student/${id}?edit=1`}>✏️ Изменить данные</a>
       </div>
+
+      {sp.saved && <div className="alert ok">✓ Данные ученика сохранены.</div>}
+      {sp.edit && (
+        <form action={updateStudent} className="card edit-student">
+          <input type="hidden" name="id" value={st.id} />
+          <h2 style={{ fontSize: 18, marginBottom: 14 }}>✏️ Данные ученика</h2>
+          {sp.err && <div className="alert err">{sp.err === 'name' ? 'Введите имя ученика.' : 'Не удалось сохранить: ' + sp.err}</div>}
+          <div className="edit-grid">
+            <div className="field"><label>Имя и фамилия</label><input className="input" name="full_name" defaultValue={st.full_name} required maxLength={80} /></div>
+            <div className="field"><label>Курс</label>
+              <select className="input" name="track" defaultValue={track}>
+                <option value="ent">ЕНТ · 11 класс</option><option value="g6">6 класс</option>
+              </select>
+            </div>
+            <div className="field"><label>Группа / класс</label>
+              <input className="input" name="class_name" defaultValue={st.class_name ?? ''} list="group-list" maxLength={40} placeholder="Например: МГР или 6А" />
+              <datalist id="group-list">{allGroups.map((g) => <option key={g.id} value={g.name}>{g.track === 'g6' ? '6 класс' : 'ЕНТ'}</option>)}</datalist>
+              <span className="muted" style={{ fontSize: 12 }}>Выберите из списка или впишите свой вариант</span>
+            </div>
+            <div className="field"><label>Телефон</label><input className="input" name="phone" defaultValue={st.phone ?? ''} inputMode="tel" maxLength={30} /></div>
+          </div>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <button className="btn">Сохранить</button>
+            <Link className="btn ghost" href={`/teacher/student/${id}`}>Отмена</Link>
+          </div>
+          <p className="muted small" style={{ marginTop: 10 }}>Если сменить курс, ученик увидит другой кабинет (ЕНТ или 6 класс). Его прошлые результаты сохранятся.</p>
+        </form>
+      )}
 
       <div className="grid kpis" style={{ marginBottom: 24 }}>
         <div className="card kpi"><p className="muted small">Общий балл по тестам</p><div className="v" style={avg !== null ? { color: avg >= 80 ? '#15803D' : avg >= 50 ? '#B45309' : '#B91C1C' } : undefined}>{avg === null ? '—' : avg + '%'}</div></div>

@@ -19,6 +19,7 @@ const badge = (p: number) => (p >= 80 ? 'green' : p >= 50 ? 'orange' : 'red');
 function Approve({ id, status }: { id: string; status: string }) {
   return (
     <div style={{ display: 'flex', gap: 8 }}>
+      <Link className="sq-btn edit" href={`/teacher/student/${id}?edit=1`} title="Изменить имя и класс">✏️</Link>
       {status !== 'rejected' && <form action={setStudentStatus}><input type="hidden" name="id" value={id} /><input type="hidden" name="status" value="rejected" /><button className="sq-btn no" title={status === 'approved' ? 'Закрыть доступ' : 'Отклонить'}>✕</button></form>}
       {status !== 'approved' && <form action={setStudentStatus}><input type="hidden" name="id" value={id} /><input type="hidden" name="status" value="approved" /><button className="sq-btn yes" title="Одобрить"><Icon name="check" size={16} width={3} /></button></form>}
     </div>

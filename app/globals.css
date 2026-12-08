@@ -374,3 +374,7 @@ p { margin: 0; }
 .row-act:hover { background: var(--red-soft); }
 .row-act.blue { color: var(--accent); }
 .row-act.blue:hover { background: var(--accent-soft); }
+
+/* Редактирование ученика */
+.edit-student { margin-bottom: 24px; border-left: 5px solid var(--accent); }
+.edit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
