@@ -109,10 +109,15 @@ p { margin: 0; }
 /* Тест */
 .hero-card { background: linear-gradient(135deg, #1E1B4B, #4F46E5); color: #fff; }
 .option { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--line); background: #fff; text-align: left; cursor: pointer; font-size: 16px; color: var(--ink); transition: all .15s; }
-.option:hover { border-color: #C7C9F2; background: #FAFAFF; }
-.option.on { border-color: var(--accent); background: var(--accent-soft); }
+@media (hover: hover) { .option:hover { border-color: #C7C9F2; background: #FAFAFF; } }
+/* выбранный ответ: яркая рамка, заливка и галочка — сразу видно, что отмечено */
+.option.on, .option.on:hover { border-color: var(--accent); background: #E3E6FF; box-shadow: 0 0 0 3px rgba(79, 70, 229, .2); font-weight: 600; }
+/* в самом тесте отмеченный ответ — зелёный, как «Белгіленді» в полоске номеров */
+.runner .option.on, .runner .option.on:hover { border-color: #16A34A; background: #DCFCE7; box-shadow: 0 0 0 3px rgba(34, 197, 94, .25); font-weight: 600; color: #14532D; }
+.option.on::after { content: '✓'; margin-left: auto; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
 .option .letter { width: 34px; height: 34px; flex: none; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; font-weight: 700; }
 .option.on .letter { background: var(--accent); color: #fff; }
+.runner .option.on .letter, .runner .option.on::after { background: #16A34A; }
 .qnum { aspect-ratio: 1; border-radius: 10px; border: 0; background: #F1F2F8; color: var(--muted); font-weight: 700; cursor: pointer; }
 .qnum.done { background: var(--accent-soft); color: var(--accent-ink); }
 .qnum.cur { background: var(--accent); color: #fff; }
@@ -510,3 +515,7 @@ span.pf-av { cursor: default; }
 .gate { width: 100%; max-width: 420px; padding: 24px 20px; }
 .gate h3 { font-size: 21px; }
 .gate-num { font-family: Manrope, sans-serif; font-size: 44px; font-weight: 800; letter-spacing: 6px; text-align: center; margin: 6px 0 12px; color: var(--accent-ink); }
+/* дроби внутри текста задания не налезают на соседние строки */
+.q-text .katex .mfrac, .q-ctx .katex .mfrac { margin: 0 1px; }
+.q-text .katex-html > .base:has(.mfrac) { margin: 6px 0; }
+.q-text .katex:has(.mfrac) { display: inline-block; vertical-align: middle; margin: 4px 0; }

@@ -187,7 +187,7 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
 
         <div className="card q-card">
           <QuestionBody q={q} lang={lang} />
-          <Answer q={q} value={answers[cur]} onChange={(v) => set(cur, v)} onEnter={() => !last && go(cur + 1)} lang={lang} />
+          <Answer key={cur} q={q} value={answers[cur]} onChange={(v) => set(cur, v)} onEnter={() => !last && go(cur + 1)} lang={lang} />
           {error && <div className="alert err" style={{ marginTop: 16 }}>{error}</div>}
         </div>
 
