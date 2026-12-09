@@ -476,7 +476,7 @@ span.pf-av { cursor: default; }
 .fx-sub { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .fx-row { padding: 10px 0; border-top: 1px solid #F1F2F8; }
 .fx-row:first-of-type { border-top: 0; }
-.fx-label { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.fx-label { font-size: 14.5px; color: var(--text, #0f172a); font-weight: 700; margin-bottom: 4px; }
 .fx-f { overflow-x: auto; overflow-y: hidden; font-size: 17px; -webkit-overflow-scrolling: touch; }
 .fx-f .katex-display { margin: 6px 0; text-align: left; }
 .fx-f .katex-display > .katex { text-align: left; }

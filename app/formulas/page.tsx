@@ -1,6 +1,6 @@
 import katex from 'katex';
 import { requireStudent } from '@/lib/auth';
-import { ENT_SHEETS, G6_SHEETS, type FSheet } from '@/lib/formulas';
+import { ENT_SHEETS, G6_SHEETS, texFix, type FSheet } from '@/lib/formulas';
 import { mathHtml } from '@/components/MathText';
 import Shell from '@/components/Shell';
 import FormulaBrowser, { type FSheetH } from '@/components/FormulaBrowser';
@@ -9,11 +9,11 @@ const render = (sheets: FSheet[]): FSheetH[] => sheets.map((s) => ({
   ...s,
   groups: s.groups.map((g) => ({
     title: g.title,
-    tip: g.tip ? mathHtml(g.tip) : undefined,
+    tip: g.tip ? mathHtml(texFix(g.tip)) : undefined,
     rows: g.rows.map(([label, f]) => ({
-      label: label ? mathHtml(label) : '',
+      label: label ? mathHtml(texFix(label)) : '',
       // «A,\qquad B» — две формулы: на телефоне ставим их друг под другом
-      html: (f.includes('\\begin') ? [f] : f.split(/[,;]\s*\\q?quad\s*/)).map((part) => katex.renderToString(part, { displayMode: true, throwOnError: false, strict: false })).join(''),
+      html: (f.includes('\\begin') ? [texFix(f)] : texFix(f).split(/[,;]\s*\\q?quad\s*/)).map((part) => katex.renderToString(part, { displayMode: true, throwOnError: false, strict: false })).join(''),
       text: (g.title + ' ' + label.replace(/\$[^$]*\$/g, '')).trim(),
     })),
   })),
