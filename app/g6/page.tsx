@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { requireStudent } from '@/lib/auth';
 import { listTests, getResults, scoreColor } from '@/lib/tests';
 import { streak } from '@/lib/progress';
-import { langOf, tr, inARow } from '@/lib/i18n';
+import { langOf, tr, inARow, fmtDateL } from '@/lib/i18n';
 import Shell from '@/components/Shell';
 import InstallApp from '@/components/InstallApp';
 import Icon from '@/components/Icon';
@@ -41,7 +41,7 @@ export default async function Grade6() {
           <div className="card kpi"><p className="muted small">{t('Средний балл', 'Орташа балл')}</p><div className="v" style={avg !== null ? { color: avg >= 80 ? '#15803D' : avg >= 50 ? '#B45309' : '#B91C1C' } : undefined}>{avg === null ? '—' : avg + '%'}</div></div>
           <div className="card kpi" style={{ gridColumn: 'span 2', display: 'flex', alignItems: 'center', gap: 14 }}>
             <span style={{ fontSize: 34 }}>{avg === null ? '🚀' : avg >= 90 ? '🏆' : avg >= 70 ? '⭐' : '💪'}</span>
-            <span className="muted">{avg === null ? t('Реши первый тест — и здесь появится твой результат.', 'Алғашқы тестті шеш — нәтижең осында шығады.') : avg >= 90 ? t('Ты в топе! Так держать.', 'Сен үздіктердің қатарындасың! Осылай жалғастыр.') : avg >= 70 ? t('Хороший уровень. Ещё немного — и будет отлично!', 'Жақсы деңгей. Тағы аздап — өте жақсы болады!') : t('Пересдай тесты, где были ошибки, — баллы вырастут.', 'Қате жіберген тесттерді қайта тапсыр — балың өседі.')}</span>
+            <span className="muted">{avg === null ? t('Реши первый тест — и здесь появится твой результат.', 'Алғашқы тестті шеш — нәтижең осында шығады.') : avg >= 90 ? t('Ты в топе! Так держать.', 'Сен үздіктердің қатарындасың! Осылай жалғастыр.') : avg >= 70 ? t('Хороший уровень. Ещё немного — и будет отлично!', 'Жақсы деңгей. Тағы аздап — өте жақсы болады!') : t('Разбери ошибки в «Работе над ошибками» — так баллы вырастут.', 'Қателерді «Қатемен жұмыс» бөлімінде талда — балың өседі.')}</span>
           </div>
         </section>
       </div>
@@ -57,6 +57,9 @@ export default async function Grade6() {
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}>
           {tests.map((t, i) => {
             const b = results.byTest.get(t.id);
+            const dueMs = t.due_at ? new Date(t.due_at).getTime() : null;
+            const late = !b && dueMs !== null && dueMs < Date.now();
+            const soon = !b && dueMs !== null && !late && dueMs - Date.now() < 2 * 864e5;
             const [bg, fg] = TINTS[i % TINTS.length];
             return (
               <Link key={t.id} href={`/test/${t.id}`} className="card test-tile">
@@ -65,7 +68,8 @@ export default async function Grade6() {
                   {b ? <span className={'chip ' + scoreColor(b.percent)}>{b.score}/{b.max} · {b.percent}%</span> : <span className="chip orange">{L('Не решён', 'Шешілмеген')}</span>}
                 </div>
                 <h3 style={{ fontSize: 18, margin: '16px 0 4px' }}>{t.title}</h3>
-                <p className="muted small">{t.question_count} {L('вопросов', 'сұрақ')}{b ? ` · ${L('попыток', 'талпыныс')}: ${b.tries}` : ''}</p>
+                <p className="muted small">{t.question_count} {L('вопросов', 'сұрақ')}</p>
+                {t.due_at && <p className={'small deadline' + (late ? ' late' : soon ? ' soon' : '')}>📅 {late ? L('Срок истёк', 'Мерзімі өтті') : L('Сдать до', 'Тапсыру мерзімі')}: <b>{fmtDateL(lang, t.due_at, true)}</b></p>}
                 <span className="tile-cta">{b ? L('Посмотреть результат', 'Нәтижені көру') : L('Начать тест', 'Тестті бастау')} →</span>
               </Link>
             );

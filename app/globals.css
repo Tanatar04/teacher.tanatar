@@ -519,3 +519,6 @@ span.pf-av { cursor: default; }
 .q-text .katex .mfrac, .q-ctx .katex .mfrac { margin: 0 1px; }
 .q-text .katex-html > .base:has(.mfrac) { margin: 6px 0; }
 .q-text .katex:has(.mfrac) { display: inline-block; vertical-align: middle; margin: 4px 0; }
+.deadline { margin-top: 6px; color: #475569; }
+.deadline.soon { color: #B45309; }
+.deadline.late { color: #B91C1C; }

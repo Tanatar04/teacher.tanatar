@@ -19,7 +19,9 @@ D) 35
 Ответ: 6`;
 
 // ISO → значение для <input type="datetime-local"> во времени браузера
-const toLocal = (iso?: string | null) => { if (!iso) return ''; const d = new Date(iso); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
+// Даты — всегда по времени Казахстана (UTC+5), где бы ни был телефон учителя
+const toLocal = (iso?: string | null) => (iso ? new Date(new Date(iso).getTime() + 5 * 36e5).toISOString().slice(0, 16) : '');
+const fromLocal = (v: string) => (v ? new Date(v + ':00+05:00').toISOString() : null);
 
 export default function TestEditor({ init, track, unitId, backHref }: {
   init: { id?: string; title: string; questions: Question[]; published: boolean; opens_at?: string | null; due_at?: string | null; time_limit?: number | null };
@@ -51,7 +53,7 @@ export default function TestEditor({ init, track, unitId, backHref }: {
   const save = () => start(async () => {
     setMsg({});
     const r = await saveTest({ id: init.id, track, unit_id: unitId, title, questions: qs, published,
-      opens_at: opens ? new Date(opens).toISOString() : null, due_at: due ? new Date(due).toISOString() : null, time_limit: limit ? Number(limit) : null });
+      opens_at: fromLocal(opens), due_at: fromLocal(due), time_limit: limit ? Number(limit) : null });
     if ('error' in r && r.error) { setMsg({ err: r.error }); return; }
     router.push(backHref);
     router.refresh();
@@ -70,10 +72,10 @@ export default function TestEditor({ init, track, unitId, backHref }: {
           <input className="input" type="number" inputMode="numeric" min={1} max={600} value={limit} onChange={(e) => setLimit(e.target.value.replace(/\D/g, ''))} placeholder="Без ограничения" />
           <span className="muted" style={{ fontSize: 12 }}>Пусто — без таймера. Например, 40. Когда время выйдет, тест сдастся сам.</span>
         </div>
-        {track === 'mock' && (
+        {track !== 'ent' && (
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginTop: 16 }}>
             <div className="field" style={{ margin: 0 }}><label>Откроется у учеников</label><input className="input" type="datetime-local" value={opens} onChange={(e) => setOpens(e.target.value)} /><span className="muted" style={{ fontSize: 12 }}>Пусто — сразу после сохранения</span></div>
-            <div className="field" style={{ margin: 0 }}><label>Сдать до</label><input className="input" type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} /><span className="muted" style={{ fontSize: 12 }}>Пусто — без срока</span></div>
+            <div className="field" style={{ margin: 0 }}><label>📅 Дедлайн — сдать до</label><input className="input" type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} /><span className="muted" style={{ fontSize: 12 }}>Пусто — без срока. После дедлайна сдать нельзя (можно дать личный срок по заявке).</span></div>
           </div>
         )}
       </div>

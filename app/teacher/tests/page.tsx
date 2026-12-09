@@ -2,17 +2,18 @@ import Link from 'next/link';
 import { requireTeacher } from '@/lib/auth';
 import { SECTIONS } from '@/lib/course';
 import Shell from '@/components/Shell';
+import { fmtDate } from '@/lib/mock';
 import RenameTest from '@/components/RenameTest';
 import RetakeRequests, { RetakeFlash } from '@/components/RetakeRequests';
 
-type Row = { id: string; track: string; unit_id: string; title: string; questions: unknown[]; published: boolean; created_at: string };
+type Row = { id: string; track: string; unit_id: string; title: string; questions: unknown[]; published: boolean; created_at: string; due_at: string | null; opens_at: string | null };
 
 export default async function TeacherTests({ searchParams }: { searchParams: Promise<{ t?: string; s?: string; reset?: string; ext?: string; rej?: string; err?: string }> }) {
   const sp = await searchParams;
   const track = sp.t === 'g6' ? 'g6' : 'ent';
   const { supabase, profile } = await requireTeacher();
   const [{ data }, { data: res }] = await Promise.all([
-    supabase.from('tests').select('id, track, unit_id, title, questions, published, created_at').order('created_at'),
+    supabase.from('tests').select('id, track, unit_id, title, questions, published, created_at, due_at, opens_at').order('created_at'),
     supabase.from('test_results').select('test_id, score, max_score'),
   ]);
   const all = (data ?? []) as Row[];
@@ -37,6 +38,8 @@ export default async function TeacherTests({ searchParams }: { searchParams: Pro
         <span style={{ flex: 1, fontWeight: 600 }}>{t.title}</span>
         <span className="muted small">{t.questions.length} вопр.</span>
         {st ? <span className="chip">{st.n} {st.n === 1 ? 'попытка' : 'попыток'} · ср. {Math.round(st.sum / st.n)}%</span> : <span className="muted small">ещё не решали</span>}
+        {t.opens_at && new Date(t.opens_at).getTime() > Date.now() && <span className="chip orange">откроется {fmtDate(t.opens_at, true)}</span>}
+        {t.due_at && <span className={'chip' + (new Date(t.due_at).getTime() < Date.now() ? ' dashed' : '')}>📅 {new Date(t.due_at).getTime() < Date.now() ? 'срок истёк' : 'до'} {fmtDate(t.due_at, true)}</span>}
         {t.published ? <span className="chip green">Опубликован</span> : <span className="chip dashed">Черновик</span>}
         <span className="link">Изменить</span>
       </Link>

@@ -131,7 +131,7 @@ export async function saveTest(input: { id?: string; track: 'ent' | 'g6' | 'mock
   const tl = Math.round(Number(input.time_limit) || 0);
   if (tl < 0 || tl > 600) return { error: 'Время на тест — от 1 до 600 минут (или оставьте пустым).' };
   row.time_limit = tl || null;
-  if (input.track === 'mock') { row.opens_at = input.opens_at || null; row.due_at = input.due_at || null; }
+  if (input.track !== 'ent') { row.opens_at = input.opens_at || null; row.due_at = input.due_at || null; } // дедлайн — тесты 6 класса и пробные ЕНТ
   const write = (r: Record<string, unknown>) => input.id
     ? supabase.from('tests').update(r).eq('id', input.id).select('id').single()
     : supabase.from('tests').insert(r).select('id').single();
