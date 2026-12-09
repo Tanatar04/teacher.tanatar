@@ -4,6 +4,7 @@ import type { Profile } from '@/lib/auth';
 import Icon, { Logo } from './Icon';
 import Avatar from './Avatar';
 import { createClient } from '@/lib/supabase/server';
+import { langOf, tr } from '@/lib/i18n';
 
 type Item = { href: string; icon: string; label: string; soon?: boolean };
 
@@ -22,6 +23,13 @@ const G6: Item[] = [
   { href: '/mistakes', icon: 'redo', label: 'Работа над ошибками' },
   { href: '/formulas', icon: 'sigma', label: 'Шпаргалки' },
   { href: '/profile', icon: 'user', label: 'Мой профиль' },
+];
+const G6_KK: Item[] = [
+  { href: '/g6', icon: 'home', label: 'Менің тесттерім' },
+  { href: '/results', icon: 'trophy', label: 'Менің нәтижелерім' },
+  { href: '/mistakes', icon: 'redo', label: 'Қатемен жұмыс' },
+  { href: '/formulas', icon: 'sigma', label: 'Формулалар' },
+  { href: '/profile', icon: 'user', label: 'Менің профилім' },
 ];
 const TEACHER: Item[] = [
   { href: '/teacher', icon: 'users', label: 'Ученики и заявки' },
@@ -64,9 +72,10 @@ export default async function Shell({ profile, active, children, badge = {} }: {
     const fresh = ((mocks ?? []) as { id: string; due_at: string | null }[]).some((t) => !done.has(t.id) && (!t.due_at || new Date(t.due_at).getTime() > Date.now()));
     if (fresh) badge = { ...badge, '/mock': 'NEW' };
   }
-  const items = profile.role === 'teacher' ? TEACHER : profile.track === 'g6' ? G6 : ENT;
+  const lang = langOf(profile), t = tr(lang);
+  const items = profile.role === 'teacher' ? TEACHER : profile.track === 'g6' ? (lang === 'kk' ? G6_KK : G6) : ENT;
   const initials = (profile.full_name || '?').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
-  const sub = profile.role === 'teacher' ? 'Учитель' : [profile.track === 'g6' ? '6 класс' : 'ЕНТ', profile.class_name].filter(Boolean).join(' · ');
+  const sub = profile.role === 'teacher' ? 'Учитель' : [profile.track === 'g6' ? t('6 класс', '6-сынып') : 'ЕНТ', profile.class_name].filter(Boolean).join(' · ');
   return (
     <div className="shell">
       <aside className={'side' + (profile.role === 'teacher' ? ' dark' : '')}>
@@ -86,12 +95,12 @@ export default async function Shell({ profile, active, children, badge = {} }: {
             <span className="avatar">{initials}</span>
             <span style={{ flex: 1, minWidth: 0 }}><b>{profile.full_name || 'Без имени'}</b><span className="muted small">{sub}</span></span>
           </> : (
-            <Link href="/profile" className="me-link" title="Мой профиль">
+            <Link href="/profile" className="me-link" title={t('Мой профиль', 'Менің профилім')}>
               <Avatar avatar={profile.avatar} name={profile.full_name} size={38} />
-              <span className="me-name"><b>{profile.full_name || 'Без имени'}</b><span className="muted small">{sub}</span></span>
+              <span className="me-name"><b>{profile.full_name || t('Без имени', 'Аты жоқ')}</b><span className="muted small">{sub}</span></span>
             </Link>
           )}
-          <form action={signOut}><button title="Выйти" aria-label="Выйти"><Icon name="logout" size={18} /></button></form>
+          <form action={signOut}><button title={t('Выйти', 'Шығу')} aria-label={t('Выйти', 'Шығу')}><Icon name="logout" size={18} /></button></form>
         </div>
       </aside>
       <main className="main">{children}</main>

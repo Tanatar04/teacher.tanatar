@@ -6,7 +6,8 @@ export type FGroupH = { title: string; tip?: string; rows: { label: string; html
 export type FSheetH = { num: string; name: string; icon: string; groups: FGroupH[] };
 
 /** Шпаргалки: разделы, поиск по названию формулы, формулы уже отрисованы KaTeX на сервере. */
-export default function FormulaBrowser({ sheets, start }: { sheets: FSheetH[]; start: string }) {
+export default function FormulaBrowser({ sheets, start, lang = 'ru' }: { sheets: FSheetH[]; start: string; lang?: 'ru' | 'kk' }) {
+  const kk = lang === 'kk';
   const [sec, setSec] = useState(sheets.some((s) => s.num === start) ? start : sheets[0].num);
   const [q, setQ] = useState('');
   useEffect(() => { const u = new URL(location.href); u.searchParams.set('s', sec); history.replaceState(null, '', u); }, [sec]);
@@ -37,7 +38,7 @@ export default function FormulaBrowser({ sheets, start }: { sheets: FSheetH[]; s
   return (
     <>
       <div className="fx-top">
-        <input className="input fx-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="🔍  Найти формулу: дискриминант, конус, логарифм…" />
+        <input className="input fx-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={kk ? '🔍  Формуланы іздеу: бөлшек, пайыз, шеңбер…' : '🔍  Найти формулу: дискриминант, конус, логарифм…'} />
         {!query && (
           <div className="fx-tabs">
             {sheets.map((s) => (
@@ -50,7 +51,7 @@ export default function FormulaBrowser({ sheets, start }: { sheets: FSheetH[]; s
       </div>
 
       {query ? (
-        found!.length === 0 ? <div className="card" style={{ textAlign: 'center', padding: 40 }}><div style={{ fontSize: 40 }}>🔎</div><p className="muted">Ничего не нашлось по запросу «{q}».</p></div> : (
+        found!.length === 0 ? <div className="card" style={{ textAlign: 'center', padding: 40 }}><div style={{ fontSize: 40 }}>🔎</div><p className="muted">{kk ? `«${q}» бойынша ештеңе табылмады.` : `Ничего не нашлось по запросу «${q}».`}</p></div> : (
           <div className="fx-grid">{found!.map(({ sheet, group }) => <Group key={sheet.num + group.title} g={group} sub={sheet.name} />)}</div>
         )
       ) : (

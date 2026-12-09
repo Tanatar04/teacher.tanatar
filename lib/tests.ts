@@ -12,8 +12,8 @@ export const LETTERS = 'ABCDEFGH';
 export const qPoints = (q: { type: QType; rows?: string[] | null }) => (q.type === 'multi' ? 2 : q.type === 'match' ? (q.rows?.length || 2) : 1);
 
 /** Ответ ученика в читаемом виде (буквы для заданий-картинок). */
-export function fmtGiven(q: PublicQ, given: string | null | undefined) {
-  if (given == null || given === '' || given.replace(/,/g, '') === '') return 'нет ответа';
+export function fmtGiven(q: PublicQ, given: string | null | undefined, lang: 'ru' | 'kk' = 'ru') {
+  if (given == null || given === '' || given.replace(/,/g, '') === '') return lang === 'kk' ? 'жауап жоқ' : 'нет ответа';
   const opt = (i: number) => `${LETTERS[i]}) ${q.options[i] ?? '—'}`;
   if (q.type === 'input') return given;
   if (q.type === 'multi') return given.split(',').filter(Boolean).map((x) => opt(Number(x))).join(';  ');

@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { LESSONS, SECTIONS, getLesson } from './course';
 import { streak } from './progress';
+import { tr, type Lang } from './i18n';
 
 type Row = { test_id: string; lesson_id: string | null; track: string | null; score: number; max_score: number; created_at: string };
 type T = { id: string; unit_id: string; title: string; track: string; created_at: string; opens_at: string | null };
@@ -18,10 +19,12 @@ function bestBy(rows: Row[], until = Infinity) {
 }
 
 export const LEVELS = ['Новичок', 'Ученик', 'Старатель', 'Практик', 'Знаток', 'Умник', 'Мастер', 'Эксперт', 'Профи', 'Гений', 'Легенда'];
+export const LEVELS_KK = ['Жаңа бастаушы', 'Оқушы', 'Талпынушы', 'Тәжірибелі', 'Білгір', 'Зерек', 'Шебер', 'Сарапшы', 'Кәсіпқой', 'Данышпан', 'Аңыз'];
 
 export type Achievement = { icon: string; title: string; hint: string; done: boolean };
 
-export async function getProfileStats(supabase: SupabaseClient, userId: string, track: 'ent' | 'g6') {
+export async function getProfileStats(supabase: SupabaseClient, userId: string, track: 'ent' | 'g6', lang: Lang = 'ru') {
+  const L = tr(lang);
   const tracks = track === 'ent' ? ['ent', 'mock'] : ['g6'];
   const [{ data: res }, { data: lp }, { data: ts }, { count: fixes }] = await Promise.all([
     supabase.from('test_results').select('test_id, lesson_id, track, score, max_score, created_at').eq('user_id', userId).not('test_id', 'is', null).order('created_at'),
@@ -98,7 +101,7 @@ export async function getProfileStats(supabase: SupabaseClient, userId: string, 
   const xp = passed * 10 + lessons * 5 + fixed * 2 + mocks.length * 25 + [...bestNow.values()].filter((v) => v === 100).length * 5;
   let level = 0, need = 50, acc = 0;
   while (xp >= acc + need && level < LEVELS.length - 1) { acc += need; level++; need = 50 + level * 30; }
-  const levelInfo = { n: level + 1, name: LEVELS[level], xp, into: xp - acc, need, max: level === LEVELS.length - 1 };
+  const levelInfo = { n: level + 1, name: (lang === 'kk' ? LEVELS_KK : LEVELS)[level], xp, into: xp - acc, need, max: level === LEVELS.length - 1 };
 
   // достижения
   const bestMock = Math.max(0, ...mocks.map((m) => m.percent));
@@ -120,18 +123,18 @@ export async function getProfileStats(supabase: SupabaseClient, userId: string, 
     A('🔁', '30 исправлений', 'Исправь 30 ошибок', fixed >= 30),
     A('👑', 'Раздел пройден', 'Пройди все уроки одного раздела', !!fullSection),
   ] : [
-    A('🎯', 'Первый тест', 'Сдай любой тест', rows.length > 0),
-    A('📝', '5 тестов', 'Реши 5 разных тестов', passed >= 5),
-    A('🧠', '15 тестов', 'Реши 15 разных тестов', passed >= 15),
-    A('💯', '100% в тесте', 'Реши тест без единой ошибки', [...bestNow.values()].some((v) => v === 100)),
-    A('🌟', 'Отличник', 'Средний балл 85% и выше', passed >= 3 && (overall ?? 0) >= 85),
-    A('🔥', '3 дня подряд', 'Занимайся 3 дня подряд', maxStreak >= 3),
-    A('⚡', '7 дней подряд', 'Занимайся 7 дней подряд', maxStreak >= 7),
-    A('💪', 'Упорство', 'Пересдай тест и улучши результат', courseRows.some((r, i) => courseRows.slice(0, i).some((q) => q.test_id === r.test_id && p(q.score, q.max_score) < p(r.score, r.max_score)))),
-    A('🔁', '10 исправлений', 'Исправь 10 ошибок', fixed >= 10),
-    A('🛠️', '30 исправлений', 'Исправь 30 ошибок', fixed >= 30),
-    A('📅', '30 дней занятий', 'Занимайся 30 разных дней', activity.size >= 30),
-    A('👑', 'Все тесты', 'Реши все тесты 6 класса', g6All),
+    A('🎯', L('Первый тест', 'Алғашқы тест'), L('Сдай любой тест', 'Кез келген тестті тапсыр'), rows.length > 0),
+    A('📝', L('5 тестов', '5 тест'), L('Реши 5 разных тестов', '5 түрлі тест шеш'), passed >= 5),
+    A('🧠', L('15 тестов', '15 тест'), L('Реши 15 разных тестов', '15 түрлі тест шеш'), passed >= 15),
+    A('💯', L('100% в тесте', 'Тестте 100%'), L('Реши тест без единой ошибки', 'Тестті бір де қатесіз шеш'), [...bestNow.values()].some((v) => v === 100)),
+    A('🌟', L('Отличник', 'Үздік'), L('Средний балл 85% и выше', 'Орташа балл 85% және одан жоғары'), passed >= 3 && (overall ?? 0) >= 85),
+    A('🔥', L('3 дня подряд', 'Қатарынан 3 күн'), L('Занимайся 3 дня подряд', '3 күн қатарынан шұғылдан'), maxStreak >= 3),
+    A('⚡', L('7 дней подряд', 'Қатарынан 7 күн'), L('Занимайся 7 дней подряд', '7 күн қатарынан шұғылдан'), maxStreak >= 7),
+    A('💪', L('Упорство', 'Табандылық'), L('Пересдай тест и улучши результат', 'Тестті қайта тапсырып, нәтижеңді жақсарт'), courseRows.some((r, i) => courseRows.slice(0, i).some((q) => q.test_id === r.test_id && p(q.score, q.max_score) < p(r.score, r.max_score)))),
+    A('🔁', L('10 исправлений', '10 түзету'), L('Исправь 10 ошибок', '10 қатені түзет'), fixed >= 10),
+    A('🛠️', L('30 исправлений', '30 түзету'), L('Исправь 30 ошибок', '30 қатені түзет'), fixed >= 30),
+    A('📅', L('30 дней занятий', '30 күн сабақ'), L('Занимайся 30 разных дней', '30 түрлі күн шұғылдан'), activity.size >= 30),
+    A('👑', L('Все тесты', 'Барлық тест'), L('Реши все тесты 6 класса', '6-сыныптың барлық тестін шеш'), g6All),
   ];
 
   return {

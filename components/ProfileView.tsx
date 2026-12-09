@@ -4,6 +4,7 @@ import type { Profile } from '@/lib/auth';
 import type { ProfileStats } from '@/lib/profile';
 import { days } from '@/lib/progress';
 import { fmtDate } from '@/lib/mock';
+import { tr, daysL, inARow, fmtDateL, locale, type Lang } from '@/lib/i18n';
 
 const Delta = ({ v, suffix = '' }: { v: number | null; suffix?: string }) =>
   v === null ? null : v > 0 ? <span className="d u">▲ +{v}{suffix}</span> : v < 0 ? <span className="d n">▼ −{-v}{suffix}</span> : <span className="d z">= 0{suffix}</span>;
@@ -41,27 +42,28 @@ function MockChart({ mocks }: { mocks: ProfileStats['mocks'] }) {
   );
 }
 
-export default function ProfileView({ p, s, own }: { p: Profile & { avatar?: string | null }; s: ProfileStats; own: boolean }) {
+export default function ProfileView({ p, s, own, lang = 'ru' }: { p: Profile & { avatar?: string | null }; s: ProfileStats; own: boolean; lang?: Lang }) {
+  const t = tr(lang);
   const ent = (p.track ?? 'ent') !== 'g6';
   const got = s.achievements.filter((a) => a.done).length;
   const ringC = 2 * Math.PI * 48, ov = s.overall ?? 0;
-  const mood = s.overall === null ? 'Начни с первого теста 🚀' : s.monthDelta !== null && s.monthDelta > 0 ? 'Растёшь! 📈' : s.overall >= 85 ? 'Отличный уровень! 🏆' : s.overall >= 65 ? 'Хороший уровень 💪' : 'Есть куда расти 🎯';
+  const mood = s.overall === null ? t('Начни с первого теста 🚀', 'Алғашқы тесттен баста 🚀') : s.monthDelta !== null && s.monthDelta > 0 ? t('Растёшь! 📈', 'Өсіп келесің! 📈') : s.overall >= 85 ? t('Отличный уровень! 🏆', 'Керемет деңгей! 🏆') : s.overall >= 65 ? t('Хороший уровень 💪', 'Жақсы деңгей 💪') : t('Есть куда расти 🎯', 'Әлі өсуге болады 🎯');
   return (
     <div className="pf">
       <div className="pf-cover"><span className="pf-deco">Σ</span></div>
       <section className="pf-me">
-        {own ? <AvatarPicker avatar={p.avatar ?? null} name={p.full_name} /> : <span className="pf-av"><Avatar avatar={p.avatar} name={p.full_name} size={112} ring /></span>}
-        <h1>{p.full_name || 'Без имени'}</h1>
-        <div className="muted">{ent ? 'ЕНТ · 11 класс' : '6 класс'}{p.class_name ? ` · ${ent ? 'группа ' : ''}${p.class_name}` : ''}</div>
+        {own ? <AvatarPicker avatar={p.avatar ?? null} name={p.full_name} lang={lang} /> : <span className="pf-av"><Avatar avatar={p.avatar} name={p.full_name} size={112} ring /></span>}
+        <h1>{p.full_name || t('Без имени', 'Аты жоқ')}</h1>
+        <div className="muted">{ent ? 'ЕНТ · 11 класс' : t('6 класс', '6-сынып')}{p.class_name ? ` · ${ent ? 'группа ' : ''}${p.class_name}` : ''}</div>
         <div className="pf-chips">
-          <span className="pf-chip fire">🔥 {s.streak ? `${days(s.streak)} подряд` : 'Начни серию сегодня'}</span>
-          <span className="pf-chip gold">⭐ Уровень {s.level.n} · {s.level.name}</span>
-          <span className="pf-chip">с {fmtDate(p.created_at)}</span>
+          <span className="pf-chip fire">🔥 {s.streak ? inARow(lang, s.streak) : t('Начни серию сегодня', 'Серияны бүгін баста')}</span>
+          <span className="pf-chip gold">⭐ {t('Уровень', 'Деңгей')} {s.level.n} · {s.level.name}</span>
+          <span className="pf-chip">{lang === 'kk' ? `Тіркелген: ${fmtDateL(lang, p.created_at)}` : `с ${fmtDate(p.created_at)}`}</span>
         </div>
-        <div className="pf-lock">🔒 {own ? 'Твой профиль видишь только ты и учитель' : 'Профиль ученика — видят только он и вы'}</div>
+        <div className="pf-lock">🔒 {own ? t('Твой профиль видишь только ты и учитель', 'Профиліңді тек сен және мұғалім көреді') : 'Профиль ученика — видят только он и вы'}</div>
         <div className="pf-level">
           <div className="bar" style={{ height: 8 }}><span style={{ width: (s.level.max ? 100 : Math.round((s.level.into / s.level.need) * 100)) + '%' }} /></div>
-          <span className="muted" style={{ fontSize: 12 }}>{s.level.max ? `${s.level.xp} очков опыта — максимальный уровень!` : `${s.level.into} / ${s.level.need} очков до уровня ${s.level.n + 1}`}</span>
+          <span className="muted" style={{ fontSize: 12 }}>{s.level.max ? t(`${s.level.xp} очков опыта — максимальный уровень!`, `${s.level.xp} тәжірибе ұпайы — ең жоғары деңгей!`) : t(`${s.level.into} / ${s.level.need} очков до уровня ${s.level.n + 1}`, `${s.level.n + 1}-деңгейге дейін: ${s.level.into} / ${s.level.need} ұпай`)}</span>
         </div>
       </section>
 
@@ -71,23 +73,23 @@ export default function ProfileView({ p, s, own }: { p: Profile & { avatar?: str
             <div className="pf-ring">
               <svg viewBox="0 0 112 112" width="112" height="112" aria-hidden="true"><circle cx="56" cy="56" r="48" fill="none" stroke="#EEF0F7" strokeWidth="11" />
                 {s.overall !== null && <circle cx="56" cy="56" r="48" fill="none" stroke="#4F46E5" strokeWidth="11" strokeLinecap="round" strokeDasharray={`${(ov / 100) * ringC} ${ringC}`} transform="rotate(-90 56 56)" />}</svg>
-              <b>{s.overall === null ? '—' : s.overall + '%'}<small>общий балл</small></b>
+              <b>{s.overall === null ? '—' : s.overall + '%'}<small>{t('общий балл', 'жалпы балл')}</small></b>
             </div>
             <div>
-              <span className="pf-tag">{own ? 'Мой общий результат' : 'Общий результат'}</span>
+              <span className="pf-tag">{own ? t('Мой общий результат', 'Менің жалпы нәтижем') : 'Общий результат'}</span>
               <h2>{mood}</h2>
-              {s.monthDelta !== null && s.monthDelta !== 0 ? <Delta v={s.monthDelta} suffix="% за месяц" /> : null}
-              <p className="muted small" style={{ marginTop: 8 }}>Средний лучший процент по всем тестам{ent ? ' и пробным ЕНТ' : ''}.{s.overallMonth !== null && s.monthDelta ? ` Месяц назад было ${s.overallMonth}%.` : ''}</p>
+              {s.monthDelta !== null && s.monthDelta !== 0 ? <Delta v={s.monthDelta} suffix={t('% за месяц', '% бір айда')} /> : null}
+              <p className="muted small" style={{ marginTop: 8 }}>{t('Средний лучший процент по всем тестам', 'Барлық тест бойынша орташа ең жақсы пайыз')}{ent ? ' и пробным ЕНТ' : ''}.{s.overallMonth !== null && s.monthDelta ? t(` Месяц назад было ${s.overallMonth}%.`, ` Бір ай бұрын ${s.overallMonth}% болды.`) : ''}</p>
             </div>
           </section>
 
           <div className="pf-kpis">
-            <div className="card"><span>📝</span><b>{s.passed}</b><small>тестов решено</small></div>
+            <div className="card"><span>📝</span><b>{s.passed}</b><small>{t('тестов решено', 'тест шешілді')}</small></div>
             {ent ? <div className="card"><span>🎬</span><b>{s.lessons}<i> / {s.totalLessons}</i></b><small>уроков пройдено</small></div>
-              : <div className="card"><span>📅</span><b>{s.activeDays}</b><small>дней занятий за 12 недель</small></div>}
+              : <div className="card"><span>📅</span><b>{s.activeDays}</b><small>{t('дней занятий за 12 недель', '12 аптадағы сабақ күні')}</small></div>}
             {ent ? <div className="card"><span>🏆</span><b>{s.bestMock ? <>{s.bestMock.score}<i> / {s.bestMock.max}</i></> : '—'}</b><small>лучший пробный ЕНТ</small></div>
-              : <div className="card"><span>🏅</span><b>{got}<i> / {s.achievements.length}</i></b><small>достижений</small></div>}
-            <div className="card"><span>🔁</span><b>{s.fixed}</b><small>ошибок исправлено</small></div>
+              : <div className="card"><span>🏅</span><b>{got}<i> / {s.achievements.length}</i></b><small>{t('достижений', 'жетістік')}</small></div>}
+            <div className="card"><span>🔁</span><b>{s.fixed}</b><small>{t('ошибок исправлено', 'қате түзетілді')}</small></div>
           </div>
 
           {ent && (
@@ -108,43 +110,43 @@ export default function ProfileView({ p, s, own }: { p: Profile & { avatar?: str
 
         <div className="pf-col">
           <section className="card">
-            <h2 className="pf-h">{ent ? 'По разделам' : 'По тестам'}</h2>
-            <p className="muted small">Средний % и изменение за последние 2 недели</p>
-            {s.parts.length === 0 ? <p className="muted small" style={{ marginTop: 10 }}>Реши первый тест — и здесь появится прогресс.</p> : (
+            <h2 className="pf-h">{ent ? 'По разделам' : t('По тестам', 'Тесттер бойынша')}</h2>
+            <p className="muted small">{t('Средний % и изменение за последние 2 недели', 'Орташа % және соңғы 2 аптадағы өзгеріс')}</p>
+            {s.parts.length === 0 ? <p className="muted small" style={{ marginTop: 10 }}>{t('Реши первый тест — и здесь появится прогресс.', 'Алғашқы тестті шеш — прогресің осында шығады.')}</p> : (
               <div style={{ marginTop: 6 }}>
                 {s.parts.map((x) => (
                   <div key={x.name} className="pf-sec">
                     <span className="pf-sec-n" title={x.name}>{x.name}</span>
                     <span className="bar" style={{ height: 8 }}><span style={{ width: x.percent + '%' }} /></span>
                     <b>{x.percent}%</b>
-                    <span>{x.delta === null ? <span className="d z">новое</span> : <Delta v={x.delta} />}</span>
+                    <span>{x.delta === null ? <span className="d z">{t('новое', 'жаңа')}</span> : <Delta v={x.delta} />}</span>
                   </div>
                 ))}
               </div>
             )}
             {(s.strong.length > 0 || s.weak.length > 0) && (
               <div className="pf-two">
-                <div className="pf-box s"><b>💪 Сильные темы</b>{s.strong.length ? s.strong.map((t) => <div key={t.name}>{t.name} · {t.percent}%</div>) : <div className="muted">Появятся, когда наберёшь 75%+</div>}</div>
-                <div className="pf-box w"><b>🎯 Подтянуть</b>{s.weak.length ? s.weak.map((t) => <div key={t.name}>{t.name} · {t.percent}%</div>) : <div className="muted">Слабых тем нет 🎉</div>}</div>
+                <div className="pf-box s"><b>{t('💪 Сильные темы', '💪 Мықты тақырыптар')}</b>{s.strong.length ? s.strong.map((t) => <div key={t.name}>{t.name} · {t.percent}%</div>) : <div className="muted">{t('Появятся, когда наберёшь 75%+', '75%+ жинағанда шығады')}</div>}</div>
+                <div className="pf-box w"><b>{t('🎯 Подтянуть', '🎯 Жақсарту керек')}</b>{s.weak.length ? s.weak.map((t) => <div key={t.name}>{t.name} · {t.percent}%</div>) : <div className="muted">{t('Слабых тем нет 🎉', 'Әлсіз тақырып жоқ 🎉')}</div>}</div>
               </div>
             )}
           </section>
 
           <section className="card">
-            <h2 className="pf-h">Активность</h2>
-            <p className="muted small">Последние 12 недель · {days(s.activeDays)} с занятиями</p>
+            <h2 className="pf-h">{t('Активность', 'Белсенділік')}</h2>
+            <p className="muted small">{t(`Последние 12 недель · ${days(s.activeDays)} с занятиями`, `Соңғы 12 апта · сабақ болған ${daysL(lang, s.activeDays)}`)}</p>
             <div className="pf-heat">
-              {s.grid.map((g) => <i key={g.key} style={{ background: g.future ? 'transparent' : heat(g.n) }} title={g.future ? '' : `${new Date(g.key).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}: ${g.n ? g.n + ' (тесты и уроки)' : 'нет занятий'}`} />)}
+              {s.grid.map((g) => <i key={g.key} style={{ background: g.future ? 'transparent' : heat(g.n) }} title={g.future ? '' : `${new Date(g.key).toLocaleDateString(locale(lang), { day: 'numeric', month: 'long' })}: ${g.n ? g.n + t(' (тесты и уроки)', ' (тест)') : t('нет занятий', 'сабақ жоқ')}`} />)}
             </div>
-            <div className="pf-legend">меньше {HEAT.map((c) => <i key={c} style={{ background: c }} />)} больше</div>
+            <div className="pf-legend">{t('меньше', 'аз')} {HEAT.map((c) => <i key={c} style={{ background: c }} />)} {t('больше', 'көп')}</div>
           </section>
 
           <section className="card">
-            <h2 className="pf-h">Достижения <span className="muted" style={{ fontWeight: 500, fontSize: 14 }}>· {got} из {s.achievements.length}</span></h2>
+            <h2 className="pf-h">{t('Достижения', 'Жетістіктер')} <span className="muted" style={{ fontWeight: 500, fontSize: 14 }}>· {got} {t('из', '/')} {s.achievements.length}</span></h2>
             <div className="pf-ach">
               {s.achievements.map((a) => (
                 <div key={a.title} className={a.done ? '' : 'off'} title={a.hint}>
-                  <span>{a.icon}</span><b>{a.title}</b><small>{a.done ? 'получено' : a.hint}</small>
+                  <span>{a.icon}</span><b>{a.title}</b><small>{a.done ? t('получено', 'алынды') : a.hint}</small>
                 </div>
               ))}
             </div>

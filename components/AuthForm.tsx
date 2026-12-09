@@ -24,7 +24,7 @@ export default function AuthForm({ mode, compact = false, groups = [] }: { mode:
             <input type="hidden" name="track" value={track} />
             <div className="track-pick">
               <button type="button" className={track === 'ent' ? 'on' : ''} onClick={() => { setTrack('ent'); setGroup(''); }}><b>11 класс</b><span>Подготовка к ЕНТ</span></button>
-              <button type="button" className={track === 'g6' ? 'on' : ''} onClick={() => { setTrack('g6'); setGroup(''); }}><b>6 класс</b><span>Тесты</span></button>
+              <button type="button" className={track === 'g6' ? 'on' : ''} onClick={() => { setTrack('g6'); setGroup(''); }}><b>6 класс</b><span>Тесттер · қазақша</span></button>
             </div>
           </div>
           {list.length ? (

@@ -7,6 +7,7 @@ import TestRunner from '@/components/TestRunner';
 import { getMyFlags, flagsOf, type PublicQ } from '@/lib/tests';
 import { fmtDate } from '@/lib/mock';
 import RetakeAsk, { type RetakeReq } from '@/components/RetakeAsk';
+import { langOf, tr, fmtDateL } from '@/lib/i18n';
 
 export default async function TestPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ retake?: string }> }) {
   const { id } = await params;
@@ -24,28 +25,29 @@ export default async function TestPage({ params, searchParams }: { params: Promi
   const late = profile.role !== 'teacher' && !!t.due_at && new Date(t.due_at).getTime() < Date.now() && !t.started_at;
   const { data: req } = late ? await supabase.from('retake_requests').select('status, reason, created_at, decided_at').eq('user_id', profile.id).eq('test_id', id).order('created_at', { ascending: false }).limit(1).maybeSingle() : { data: null };
   const myFlags = late ? {} : flagsOf(await getMyFlags(supabase, profile.id, id), id);
+  const lang = langOf(profile), L = tr(lang);
   const lesson = t.track === 'ent' ? getLesson(t.unit_id) : null;
   const backHref = lesson ? `/lesson/${lesson.id}` : t.track === 'mock' ? '/mock' : '/g6';
-  const crumb = lesson ? `Тема ${lesson.topicNum} · ${lesson.name}` : t.track === 'mock' ? 'Пробный ЕНТ' + (t.due_at ? ' · сдать до ' + new Date(t.due_at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Almaty' }) : '') : '6 класс';
+  const crumb = lesson ? `Тема ${lesson.topicNum} · ${lesson.name}` : t.track === 'mock' ? 'Пробный ЕНТ' + (t.due_at ? ' · сдать до ' + new Date(t.due_at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Almaty' }) : '') : L('6 класс', '6-сынып');
 
   return (
     <Shell profile={profile} active={t.track === 'g6' ? '/g6' : t.track === 'mock' ? '/mock' : '/course'}>
-      <p className="muted small" style={{ marginBottom: 8 }}><Link href={backHref}>← {lesson ? 'К уроку' : t.track === 'mock' ? 'К пробным ЕНТ' : 'Ко всем тестам'}</Link> · {crumb}</p>
+      <p className="muted small" style={{ marginBottom: 8 }}><Link href={backHref}>← {lesson ? 'К уроку' : t.track === 'mock' ? 'К пробным ЕНТ' : L('Ко всем тестам', 'Барлық тесттерге')}</Link> · {crumb}</p>
       <h1 style={{ fontSize: 28, marginBottom: 22 }}>{t.title}</h1>
       {late ? (<>
         <div className="card" style={{ textAlign: 'center', padding: 40, maxWidth: 620 }}>
           <div style={{ fontSize: 48 }}>⏰</div>
-          <h2 style={{ fontSize: 22, margin: '8px 0 6px' }}>Срок сдачи истёк</h2>
-          <p className="muted" style={{ marginBottom: 18 }}>Вариант нужно было сдать до {fmtDate(t.due_at, true)}. Если нужно больше времени — попросите учителя ниже, он может дать вам личный срок.</p>
-          <Link className="btn" href={backHref}>Назад</Link>
+          <h2 style={{ fontSize: 22, margin: '8px 0 6px' }}>{L('Срок сдачи истёк', 'Тапсыру мерзімі өтіп кетті')}</h2>
+          <p className="muted" style={{ marginBottom: 18 }}>{lang === 'kk' ? `Тестті ${fmtDateL(lang, t.due_at, true)} дейін тапсыру керек еді. Қосымша уақыт керек болса, төменде мұғалімнен сұра — ол саған жеке мерзім бере алады.` : <>Вариант нужно было сдать до {fmtDate(t.due_at, true)}. Если нужно больше времени — попросите учителя ниже, он может дать вам личный срок.</>}</p>
+          <Link className="btn" href={backHref}>{L('Назад', 'Артқа')}</Link>
         </div>
-        {flash === 'sent' && <div className="alert ok" style={{ maxWidth: 620, marginTop: 16 }}>✓ Заявка отправлена учителю.</div>}
-        <div style={{ marginTop: 16, maxWidth: 620 }}><RetakeAsk testId={id} back={`/test/${id}`} last={req as RetakeReq | null} flash={flash} late /></div>
+        {flash === 'sent' && <div className="alert ok" style={{ maxWidth: 620, marginTop: 16 }}>{L('✓ Заявка отправлена учителю.', '✓ Өтінім мұғалімге жіберілді.')}</div>}
+        <div style={{ marginTop: 16, maxWidth: 620 }}><RetakeAsk testId={id} back={`/test/${id}`} last={req as RetakeReq | null} flash={flash} late lang={lang} /></div>
       </>) : <>
       {t.track === 'mock' && <div className="alert" style={{ background: '#FFF7E6', color: '#9A3412', maxWidth: 900 }}>⚠️ Пробный ЕНТ сдаётся <b>один раз</b>, как настоящий экзамен. Отвечайте внимательно и нажмите «Завершить тест» в конце.{t.due_at ? <> Сдать до <b>{fmtDate(t.due_at, true)}</b>.</> : null}</div>}
-      {t.questions.length === 0 ? <div className="card">В этом тесте пока нет вопросов.</div>
-        : <TestRunner id={t.id} title={t.title} questions={t.questions} backHref={backHref} backLabel={lesson ? 'Вернуться к уроку' : t.track === 'mock' ? 'К пробным ЕНТ' : 'Ко всем тестам'} once={t.track === 'mock'}
-            timeLimit={profile.role === 'teacher' ? null : t.time_limit ?? null} startedAt={t.started_at ?? null} serverNow={t.now} flags={myFlags} />}
+      {t.questions.length === 0 ? <div className="card">{L('В этом тесте пока нет вопросов.', 'Бұл тестте әзірге сұрақ жоқ.')}</div>
+        : <TestRunner id={t.id} title={t.title} questions={t.questions} backHref={backHref} backLabel={lesson ? 'Вернуться к уроку' : t.track === 'mock' ? 'К пробным ЕНТ' : L('Ко всем тестам', 'Барлық тесттерге')} once={t.track === 'mock'}
+            timeLimit={profile.role === 'teacher' ? null : t.time_limit ?? null} startedAt={t.started_at ?? null} serverNow={t.now} flags={myFlags} lang={lang} />}
       </>}
     </Shell>
   );
