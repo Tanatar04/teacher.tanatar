@@ -40,12 +40,16 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState('');
   const [pending, start] = useTransition();
+  // «Начать тест?» — для тестов без таймера (с таймером спрашивает экран запуска)
+  const [ready, setReady] = useState(false);
+  // окно завершения: пример «сумма цифр», без правильного ответа тест не сдаётся
+  const [gate, setGate] = useState<{ num: number; val: string; wrong: boolean } | null>(null);
   const strip = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLDivElement>(null);
 
   // Ответы сохраняются в телефоне: случайно закрыли страницу — ничего не потерялось
   useEffect(() => {
-    try { const s = JSON.parse(localStorage.getItem(key) ?? 'null'); if (Array.isArray(s) && s.length === questions.length) setAnswers(s); } catch {}
+    try { const s = JSON.parse(localStorage.getItem(key) ?? 'null'); if (Array.isArray(s) && s.length === questions.length) { setAnswers(s); if (s.some((x) => x !== null)) setReady(true); } } catch {}
   }, [key, questions.length]);
   useEffect(() => { if (!result) try { localStorage.setItem(key, JSON.stringify(answers)); } catch {} }, [answers, key, result]);
   useEffect(() => {
@@ -79,11 +83,15 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
     setOffset(new Date(r.now).getTime() - Date.now()); setNow(Date.now()); setStarted(r.started_at);
     autoSent.current = false;
   });
-  const finish = () => {
-    const missed = questions.map((q, i) => (isAnswered(q, answers[i]) ? 0 : i + 1)).filter(Boolean);
-    if (missed.length && !confirm(t(`Не отмечены задания: ${missed.join(', ')}.\nВы ответили на ${answered} из ${questions.length}. Всё равно завершить тест?`, `Жауап берілмеген тапсырмалар: ${missed.join(', ')}.\nЖауап берілгені: ${answered} / ${questions.length}. Тестті бәрібір аяқтайсың ба?`))) return;
-    send();
+  const newNum = () => 100 + Math.floor(Math.random() * 900);
+  const finish = () => setGate({ num: newNum(), val: '', wrong: false });
+  const digitSum = (n: number) => String(n).split('').reduce((a, d) => a + Number(d), 0);
+  const confirmGate = () => {
+    if (!gate) return;
+    if (Number(gate.val.trim()) === digitSum(gate.num)) { setGate(null); send(); }
+    else setGate({ num: newNum(), val: '', wrong: true });
   };
+  const missed = questions.map((q, i) => (isAnswered(q, answers[i]) ? 0 : i + 1)).filter(Boolean);
 
   if (result) {
     const p = result.max ? Math.round((result.score / result.max) * 100) : 0;
@@ -112,13 +120,33 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
       <div className="card start-card">
         <div className="start-clock">⏱</div>
         <h2>{t(`На этот тест даётся ${timeLimit} мин.`, `Бұл тестке ${timeLimit} минут беріледі.`)}</h2>
+        <p style={{ fontWeight: 700, marginBottom: 8 }}>{t('Вы точно готовы начать тест?', 'Тестті бастауға дайынсың ба?')}</p>
         <p className="muted">{lang === 'kk' ? `${questions.length} тапсырма. «Тестті бастау» батырмасын басқанда таймер қосылады. Уақыт біткенде тест үлгерген жауаптарыңмен өзі тапсырылады.` : <>{questions.length} {questions.length % 10 === 1 && questions.length % 100 !== 11 ? 'задание' : [2, 3, 4].includes(questions.length % 10) && ![12, 13, 14].includes(questions.length % 100) ? 'задания' : 'заданий'}. Таймер запустится, когда вы нажмёте «Начать». Когда время закончится, тест сдастся автоматически — с теми ответами, которые вы успели отметить.</>}</p>
         <ul className="start-rules">
           <li>{t('Отвечать можно в любом порядке, ответы сохраняются сами.', 'Кез келген ретпен жауап беруге болады, жауаптар өзі сақталады.')}</li>
           <li>{t('Если закроете страницу, таймер не остановится.', 'Бетті жапсаң да, таймер тоқтамайды.')}</li>
         </ul>
-        <button className="btn green" style={{ padding: '14px 30px', fontSize: 16 }} disabled={starting} onClick={begin}>{starting ? t('Запускаем…', 'Қосылуда…') : t('Начать тест', 'Тестті бастау')}</button>
+        <button className="btn green" style={{ padding: '14px 30px', fontSize: 16 }} disabled={starting} onClick={begin}>{starting ? t('Запускаем…', 'Қосылуда…') : t('Да, начать тест', 'Иә, тестті бастау')}</button>
+        <div style={{ marginTop: 12 }}><Link className="btn ghost" href={backHref}>{t('Нет, позже', 'Жоқ, кейінірек')}</Link></div>
         {error && <div className="alert err" style={{ marginTop: 16 }}>{error}</div>}
+      </div>
+    );
+  }
+
+  if (!timeLimit && !ready) {
+    return (
+      <div className="card start-card">
+        <div className="start-clock">📝</div>
+        <h2>{t('Начать тест?', 'Тестті бастайсың ба?')}</h2>
+        <p className="muted">{t(`${title} · заданий: ${questions.length}`, `${title} · тапсырма саны: ${questions.length}`)}</p>
+        <ul className="start-rules">
+          <li>{t('Отвечать можно в любом порядке, ответы сохраняются сами.', 'Кез келген ретпен жауап беруге болады, жауаптар өзі сақталады.')}</li>
+          <li>{t('Чтобы завершить тест, нужно будет решить маленький пример.', 'Тестті аяқтау үшін кішкентай мысал шешу керек болады.')}</li>
+        </ul>
+        <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+          <button className="btn green" style={{ padding: '14px 30px', fontSize: 16 }} onClick={() => setReady(true)}>{t('Да, начать', 'Иә, бастау')}</button>
+          <Link className="btn ghost" style={{ padding: '14px 24px', fontSize: 16 }} href={backHref}>{t('Нет, позже', 'Жоқ, кейінірек')}</Link>
+        </div>
       </div>
     );
   }
@@ -169,6 +197,26 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
             : <button className="btn" style={{ flex: 1 }} onClick={() => go(cur + 1)}>{t('Дальше →', 'Келесі →')}</button>}
         </div>
       </div>
+
+      {gate && (
+        <div className="gate-bg" onClick={() => setGate(null)}>
+          <div className="card gate" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+            <h3>{t('Завершить тест?', 'Тестті аяқтайсың ба?')}</h3>
+            {missed.length > 0
+              ? <div className="alert err" style={{ margin: '10px 0' }}>{t(`Не отмечены задания: ${missed.join(', ')}. Отвечено ${answered} из ${questions.length}.`, `Жауап берілмеген тапсырмалар: ${missed.join(', ')}. Жауап берілгені: ${answered} / ${questions.length}.`)}</div>
+              : <p className="muted" style={{ margin: '8px 0' }}>{t('Все задания отмечены. После завершения ответы изменить нельзя.', 'Барлық тапсырмаға жауап берілді. Аяқтаған соң жауаптарды өзгерту мүмкін емес.')}</p>}
+            <p style={{ marginTop: 8 }}>{t('Чтобы подтвердить, найдите сумму цифр числа', 'Растау үшін санның цифрларының қосындысын тап')}:</p>
+            <div className="gate-num">{gate.num}</div>
+            <input className="input" style={{ fontSize: 20, textAlign: 'center' }} inputMode="numeric" autoFocus placeholder={t('Сумма цифр', 'Цифрлар қосындысы')} value={gate.val}
+              onChange={(e) => setGate({ ...gate, val: e.target.value.replace(/[^0-9]/g, '') })} onKeyDown={(e) => { if (e.key === 'Enter') confirmGate(); }} />
+            {gate.wrong && <div className="small" style={{ color: 'var(--red)', marginTop: 8 }}>{t('Неверно. Вот новое число — попробуйте ещё раз.', 'Қате. Міне, жаңа сан — қайта байқап көр.')}</div>}
+            <div style={{ display: 'flex', gap: 10, marginTop: 16, flexWrap: 'wrap' }}>
+              <button className="btn ghost" style={{ flex: '1 1 120px' }} onClick={() => setGate(null)}>{t('Нет, вернуться', 'Жоқ, қайту')}</button>
+              <button className="btn green" style={{ flex: '1 1 160px' }} disabled={!gate.val || pending} onClick={confirmGate}>{t('Да, завершить', 'Иә, аяқтау')}</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <aside className="card runner-side">
         {timer && <div style={{ marginBottom: 14 }}>{timer}<span className="muted small" style={{ marginLeft: 8 }}>{t('Отвечено', 'Жауап берілді')}: {answered}/{questions.length}</span></div>}
