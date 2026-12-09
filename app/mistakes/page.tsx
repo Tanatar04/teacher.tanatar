@@ -2,12 +2,13 @@ import Link from 'next/link';
 import { requireStudent } from '@/lib/auth';
 import Shell from '@/components/Shell';
 import MistakeCard, { type Mistake } from '@/components/MistakeCard';
+import { getMyFlags } from '@/lib/tests';
 
 export default async function Mistakes({ searchParams }: { searchParams: Promise<{ t?: string; f?: string }> }) {
   const sp = await searchParams;
   const { supabase, profile } = await requireStudent();
   const g6 = profile.role !== 'teacher' && profile.track === 'g6';
-  const { data, error } = await supabase.rpc('my_mistakes');
+  const [{ data, error }, flags] = await Promise.all([supabase.rpc('my_mistakes'), getMyFlags(supabase, profile.id)]);
   const all = ((data ?? []) as Mistake[]);
   const tab = g6 ? 'all' : sp.t === 'mock' ? 'mock' : sp.t === 'ent' ? 'ent' : 'all';
   const list = all.filter((m) => tab === 'all' || (tab === 'mock' ? m.track === 'mock' : m.track !== 'mock'));
@@ -59,7 +60,7 @@ export default async function Mistakes({ searchParams }: { searchParams: Promise
               <details key={id} className="mist-group" open={k === 0}>
                 <summary><span style={{ flex: 1 }}>{g.title}</span><span className={'chip ' + (showFixed ? 'green' : 'red')}>{g.items.length}</span></summary>
                 <div className="grid" style={{ gap: 12, marginTop: 12 }}>
-                  {g.items.map((m) => <MistakeCard key={m.test_id + m.idx} m={m} />)}
+                  {g.items.map((m) => <MistakeCard key={m.test_id + m.idx} m={m} flag={flags[`${m.test_id}:${m.idx}`] ?? null} />)}
                   <Link className="link small" href={`/test/${id}`}>Открыть весь тест →</Link>
                 </div>
               </details>

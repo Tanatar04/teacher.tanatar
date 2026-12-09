@@ -63,6 +63,12 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
             </div>
           </div>
 
+          <Link href={`/formulas?s=${lesson.sectionNum}`} className="card fx-link">
+            <span className="fx-ic big">Σ</span>
+            <span style={{ flex: 1 }}><b>Шпаргалка по разделу «{lesson.sectionName}»</b><span className="muted small" style={{ display: 'block' }}>Все формулы раздела на одной странице</span></span>
+            <span className="link">Открыть →</span>
+          </Link>
+
           {content?.notes && (
             <div className="card">
               <h2 style={{ fontSize: 20, marginBottom: 14 }}>Конспект урока</h2>

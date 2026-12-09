@@ -5,11 +5,12 @@ import { checkMistake } from '@/app/actions';
 import MathText from './MathText';
 import QuestionBody from './QuestionBody';
 import { Answer } from './TestRunner';
+import FlagButton, { type FlagState } from './FlagButton';
 import { fmtGiven, type PublicQ } from '@/lib/tests';
 
 export type Mistake = { test_id: string; title: string; track: string; idx: number; q: PublicQ; given: string | null; pts: number; max: number; at: string; fixed: boolean };
 
-export default function MistakeCard({ m }: { m: Mistake }) {
+export default function MistakeCard({ m, flag = null }: { m: Mistake; flag?: FlagState }) {
   const [value, setValue] = useState<string | null>(null);
   const [res, setRes] = useState<{ ok: boolean; right: string; pts: number; max: number } | null>(null);
   const [show, setShow] = useState(false);
@@ -50,6 +51,7 @@ export default function MistakeCard({ m }: { m: Mistake }) {
           </div>
         </>
       )}
+      <FlagButton testId={m.test_id} idx={m.idx} initial={flag} />
     </div>
   );
 }

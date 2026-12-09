@@ -4,7 +4,7 @@ import { requireStudent } from '@/lib/auth';
 import { getMocks, fmtDate } from '@/lib/mock';
 import Shell from '@/components/Shell';
 import { Review } from '@/components/TestRunner';
-import type { PublicQ } from '@/lib/tests';
+import { getMyFlags, flagsOf, type PublicQ } from '@/lib/tests';
 import RetakeAsk, { type RetakeReq } from '@/components/RetakeAsk';
 
 type D = { ok: boolean; given: string | null; right: string; pts?: number; max?: number };
@@ -23,6 +23,7 @@ export default async function MockReview({ params, searchParams }: { params: Pro
   if (!test) notFound();
   if (!res) redirect(`/test/${id}`);
   const qs = (test.questions ?? []) as PublicQ[];
+  const fl = flagsOf(await getMyFlags(supabase, user.id, id), id);
   const det = (res.details ?? []) as D[];
   const s = stat.get(id);
   const wrong = det.filter((d) => !d.ok).length;
@@ -48,7 +49,7 @@ export default async function MockReview({ params, searchParams }: { params: Pro
         {qs.map((q, i) => {
           const d = det[i];
           if (onlyWrong && d?.ok) return null;
-          return <Review key={i} n={i + 1} q={q} d={d} />;
+          return <Review key={i} n={i + 1} q={q} d={d} testId={id} flag={fl[i] ?? null} />;
         })}
       </div>
     </Shell>

@@ -295,3 +295,19 @@ async function removeOldPhotos(supabase: Awaited<ReturnType<typeof createClient>
     if (old.length) await supabase.storage.from('avatars').remove(old);
   } catch {}
 }
+
+// ── «Не понял задачу» ─────────────────────────────────────────────
+export async function flagQuestion(testId: string, idx: number, note: string, on: boolean) {
+  const { supabase } = await requireStudent();
+  const { error } = await supabase.rpc('flag_question', { p_test: testId, p_idx: idx, p_note: note, p_on: on });
+  if (error) return { error: error.message.includes('function') ? 'Кнопка ещё не включена: учителю нужно выполнить 014_flags.sql' : error.message };
+  revalidatePath('/teacher/questions');
+  return { ok: true };
+}
+
+export async function resolveFlags(form: FormData) {
+  const { supabase } = await requireTeacher();
+  await supabase.rpc('resolve_flags', { p_test: str(form, 'test_id'), p_idx: Number(str(form, 'idx')) });
+  revalidatePath('/', 'layout');
+  redirect('/teacher/questions?done=1');
+}

@@ -13,12 +13,14 @@ const ENT: Item[] = [
   { href: '/results', icon: 'test', label: 'Мои тесты' },
   { href: '/mock', icon: 'trophy', label: 'Пробные ЕНТ' },
   { href: '/mistakes', icon: 'redo', label: 'Работа над ошибками' },
+  { href: '/formulas', icon: 'sigma', label: 'Шпаргалки' },
   { href: '/profile', icon: 'user', label: 'Мой профиль' },
 ];
 const G6: Item[] = [
   { href: '/g6', icon: 'home', label: 'Мои тесты' },
   { href: '/results', icon: 'trophy', label: 'Мои результаты' },
   { href: '/mistakes', icon: 'redo', label: 'Работа над ошибками' },
+  { href: '/formulas', icon: 'sigma', label: 'Шпаргалки' },
   { href: '/profile', icon: 'user', label: 'Мой профиль' },
 ];
 const TEACHER: Item[] = [
@@ -26,7 +28,9 @@ const TEACHER: Item[] = [
   { href: '/teacher/content', icon: 'video', label: 'Видеоуроки' },
   { href: '/teacher/tests', icon: 'test', label: 'Тесты' },
   { href: '/teacher/mock', icon: 'trophy', label: 'Пробные ЕНТ' },
+  { href: '/teacher/questions', icon: 'help', label: 'Вопросы учеников' },
   { href: '/course', icon: 'eye', label: 'Курс ЕНТ' },
+  { href: '/formulas', icon: 'sigma', label: 'Шпаргалки' },
   { href: '/g6', icon: 'six', label: 'Кабинет 6 класса' },
 ];
 
@@ -38,6 +42,9 @@ export default async function Shell({ profile, active, children, badge = {} }: {
     if (count) badge = { ...badge, '/teacher': count };
     const { count: rq } = await supabase.from('retake_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending');
     if (rq) badge = { ...badge, '/teacher/mock': rq };
+    const { data: fl } = await supabase.from('question_flags').select('test_id, q_index').is('resolved_at', null);
+    const nq = new Set((fl ?? []).map((f) => f.test_id + ':' + f.q_index)).size;
+    if (nq) badge = { ...badge, '/teacher/questions': nq };
   }
   if (profile.role !== 'teacher') {
     // красный счётчик неисправленных ошибок

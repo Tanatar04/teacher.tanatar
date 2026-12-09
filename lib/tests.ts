@@ -53,3 +53,16 @@ export function avgPercent(tests: TestInfo[], byTest: Map<string, Best>) {
 }
 
 export const scoreColor = (p: number) => (p >= 80 ? 'green' : p >= 50 ? 'orange' : 'red');
+
+/** Отметки «Не понял задачу» ученика: ключ `${test_id}:${номер задания}`. */
+export async function getMyFlags(supabase: SupabaseClient, userId: string, testId?: string) {
+  let q = supabase.from('question_flags').select('test_id, q_index, note, resolved_at').eq('user_id', userId);
+  if (testId) q = q.eq('test_id', testId);
+  const { data } = await q;
+  const m: Record<string, { resolved: boolean; note: string }> = {};
+  for (const r of data ?? []) m[`${r.test_id}:${r.q_index}`] = { resolved: !!r.resolved_at, note: r.note ?? '' };
+  return m;
+}
+/** Отметки одного теста: номер задания → состояние. */
+export const flagsOf = (all: Record<string, { resolved: boolean; note: string }>, testId: string) =>
+  Object.fromEntries(Object.entries(all).filter(([k]) => k.startsWith(testId + ':')).map(([k, v]) => [Number(k.split(':')[1]), v]));

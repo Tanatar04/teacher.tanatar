@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { startTest, submitTest } from '@/app/actions';
 import MathText from './MathText';
+import FlagButton, { type FlagState } from './FlagButton';
 import QuestionBody from './QuestionBody';
 import { LETTERS, fmtGiven, qPoints, type PublicQ } from '@/lib/tests';
 
@@ -21,9 +22,9 @@ const fmtLeft = (ms: number) => {
   return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(s).padStart(2, '0');
 };
 
-export default function TestRunner({ id, title, questions, backHref, backLabel, once = false, timeLimit = null, startedAt = null, serverNow }: {
+export default function TestRunner({ id, title, questions, backHref, backLabel, once = false, timeLimit = null, startedAt = null, serverNow, flags = {} }: {
   id: string; title: string; questions: PublicQ[]; backHref: string; backLabel: string; once?: boolean;
-  timeLimit?: number | null; startedAt?: string | null; serverNow?: string;
+  timeLimit?: number | null; startedAt?: string | null; serverNow?: string; flags?: Record<number, FlagState>;
 }) {
   const key = 'test-answers:' + id;
   // разница часов телефона и сервера, чтобы таймер был точным
@@ -99,7 +100,7 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
           </div>
         </div>
         <h3 style={{ fontSize: 20, marginTop: 8 }}>Разбор ответов</h3>
-        {questions.map((q, i) => <Review key={i} n={i + 1} q={q} d={result.details[i]} />)}
+        {questions.map((q, i) => <Review key={i} n={i + 1} q={q} d={result.details[i]} testId={id} flag={flags[i] ?? null} />)}
       </div>
     );
   }
@@ -236,7 +237,7 @@ export function Answer({ q, value, onChange, onEnter }: { q: PublicQ; value: str
   );
 }
 
-export function Review({ n, q, d }: { n: number; q: PublicQ; d?: D }) {
+export function Review({ n, q, d, testId, flag = null }: { n: number; q: PublicQ; d?: D; testId?: string; flag?: FlagState }) {
   const max = d?.max ?? qPoints(q), pts = d?.pts ?? (d?.ok ? max : 0);
   const cls = d?.ok ? 'green' : pts > 0 ? 'orange' : 'red';
   return (
@@ -252,6 +253,7 @@ export function Review({ n, q, d }: { n: number; q: PublicQ; d?: D }) {
           <div>Правильный ответ: <MathText className="right" text={d?.right ?? ''} /></div>
         </div>
       )}
+      {testId && <FlagButton testId={testId} idx={n - 1} initial={flag} />}
     </div>
   );
 }
