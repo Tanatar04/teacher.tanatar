@@ -66,7 +66,7 @@ export default async function Grade6() {
                 </div>
                 <h3 style={{ fontSize: 18, margin: '16px 0 4px' }}>{t.title}</h3>
                 <p className="muted small">{t.question_count} {L('вопросов', 'сұрақ')}{b ? ` · ${L('попыток', 'талпыныс')}: ${b.tries}` : ''}</p>
-                <span className="tile-cta">{b ? L('Пройти ещё раз', 'Қайта тапсыру') : L('Начать тест', 'Тестті бастау')} →</span>
+                <span className="tile-cta">{b ? L('Посмотреть результат', 'Нәтижені көру') : L('Начать тест', 'Тестті бастау')} →</span>
               </Link>
             );
           })}

@@ -3,10 +3,11 @@ import { requireTeacher } from '@/lib/auth';
 import { SECTIONS } from '@/lib/course';
 import Shell from '@/components/Shell';
 import RenameTest from '@/components/RenameTest';
+import RetakeRequests, { RetakeFlash } from '@/components/RetakeRequests';
 
 type Row = { id: string; track: string; unit_id: string; title: string; questions: unknown[]; published: boolean; created_at: string };
 
-export default async function TeacherTests({ searchParams }: { searchParams: Promise<{ t?: string; s?: string }> }) {
+export default async function TeacherTests({ searchParams }: { searchParams: Promise<{ t?: string; s?: string; reset?: string; ext?: string; rej?: string; err?: string }> }) {
   const sp = await searchParams;
   const track = sp.t === 'g6' ? 'g6' : 'ent';
   const { supabase, profile } = await requireTeacher();
@@ -54,6 +55,8 @@ export default async function TeacherTests({ searchParams }: { searchParams: Pro
           {track === 'g6' && <Link className="btn" href="/teacher/tests/edit?track=g6">+ Новый тест для 6 класса</Link>}
         </div>
       </div>
+      <RetakeFlash sp={sp} />
+      <RetakeRequests supabase={supabase} back={`/teacher/tests?t=${track}`} />
       <div className="tabs">
         <Link href="/teacher/tests?t=ent" className={track === 'ent' ? 'on' : ''}>ЕНТ · 11 класс <span>{entCount}</span></Link>
         <Link href="/teacher/tests?t=g6" className={track === 'g6' ? 'on' : ''}>6 класс <span>{g6.length}</span></Link>

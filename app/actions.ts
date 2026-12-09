@@ -255,7 +255,8 @@ export async function rejectRetake(form: FormData) {
   const { supabase } = await requireTeacher();
   await supabase.rpc('reject_retake', { p_id: Number(str(form, 'id')) });
   revalidatePath('/', 'layout');
-  redirect('/teacher/mock?rej=1');
+  const back = str(form, 'back') || '/teacher/mock';
+  redirect(`${back}${back.includes('?') ? '&' : '?'}rej=1`);
 }
 
 // ── Профиль ───────────────────────────────────────────────────────

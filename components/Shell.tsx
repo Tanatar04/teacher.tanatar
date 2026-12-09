@@ -48,8 +48,11 @@ export default async function Shell({ profile, active, children, badge = {} }: {
     const supabase = await createClient();
     const { count } = await supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'student').eq('status', 'pending');
     if (count) badge = { ...badge, '/teacher': count };
-    const { count: rq } = await supabase.from('retake_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending');
-    if (rq) badge = { ...badge, '/teacher/mock': rq };
+    const { data: rqs } = await supabase.from('retake_requests').select('id, tests(track)').eq('status', 'pending');
+    const rqMock = (rqs ?? []).filter((r) => (r.tests as unknown as { track: string } | null)?.track === 'mock').length;
+    const rqTests = (rqs ?? []).length - rqMock;
+    if (rqMock) badge = { ...badge, '/teacher/mock': rqMock };
+    if (rqTests) badge = { ...badge, '/teacher/tests': rqTests };
     const { data: fl } = await supabase.from('question_flags').select('test_id, q_index').is('resolved_at', null);
     const nq = new Set((fl ?? []).map((f) => f.test_id + ':' + f.q_index)).size;
     if (nq) badge = { ...badge, '/teacher/questions': nq };

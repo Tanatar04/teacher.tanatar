@@ -17,7 +17,7 @@ export default function RetakeAsk({ testId, back, last, flash, late = false, lan
   }
   return (
     <details className="card retake-card" open={flash === 'err'}>
-      <summary><b>{late ? t('🙋 Не успели? Попросите учителя дать ещё время', '🙋 Үлгермедің бе? Мұғалімнен қосымша уақыт сұра') : t('🙋 Хотите пересдать этот вариант?', '🙋 Бұл нұсқаны қайта тапсырғың келе ме?')}</b></summary>
+      <summary><b>{late ? t('🙋 Не успели? Попросите учителя дать ещё время', '🙋 Үлгермедің бе? Мұғалімнен қосымша уақыт сұра') : t('🙋 Хотите пересдать этот тест?', '🙋 Бұл тестті қайта тапсырғың келе ме?')}</b></summary>
       {last?.status === 'rejected' && <p className="small" style={{ color: 'var(--red)', marginTop: 8 }}>{t('Прошлую заявку учитель отклонил', 'Мұғалім алдыңғы өтінімді қабылдамады')} ({fmtDate(last.decided_at, true)}). {t('Можно написать ещё раз.', 'Қайта жазуға болады.')}</p>}
       <form action={requestRetake} style={{ marginTop: 12 }}>
         <input type="hidden" name="test_id" value={testId} /><input type="hidden" name="back" value={back} />

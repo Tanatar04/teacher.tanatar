@@ -108,6 +108,7 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
             {!once && <button className="btn white" onClick={() => { setResult(null); setAnswers(questions.map(() => null)); setCur(0); setError(''); if (timeLimit) setStarted(null); }}>↻ {t('Пройти ещё раз', 'Қайта тапсыру')}</button>}
             <Link className="btn" style={{ background: 'rgba(255,255,255,.15)' }} href={backHref}>{backLabel}</Link>
           </div>
+          {once && <p style={{ opacity: .85, marginTop: 16, fontSize: 14 }}>{t('Тест сдаётся один раз. Хотите пересдать — ', 'Тест бір рет тапсырылады. Қайта тапсырғың келсе — ')}<a href={`/test/${id}`} style={{ color: '#fff', textDecoration: 'underline' }}>{t('отправьте заявку учителю', 'мұғалімге өтінім жібер')}</a>.</p>}
         </div>
         <h3 style={{ fontSize: 20, marginTop: 8 }}>{t('Разбор ответов', 'Жауаптарды талдау')}</h3>
         {questions.map((q, i) => <Review key={i} n={i + 1} q={q} d={result.details[i]} testId={id} flag={flags[i] ?? null} lang={lang} />)}

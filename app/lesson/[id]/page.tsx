@@ -86,7 +86,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
                 const b = results.byTest.get(t.id);
                 return (
                   <div key={t.id} style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                    <Link className="btn white" href={`/test/${t.id}`}>{b ? 'Пройти ещё раз' : 'Начать тест'}{lessonTests.length > 1 ? ` · ${t.title}` : ''}</Link>
+                    <Link className="btn white" href={`/test/${t.id}`}>{b ? 'Мой результат' : 'Начать тест'}{lessonTests.length > 1 ? ` · ${t.title}` : ''}</Link>
                     {b && <span className={'chip ' + scoreColor(b.percent)}>Лучший: {b.score}/{b.max}</span>}
                   </div>
                 );
