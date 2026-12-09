@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { requireTeacher } from '@/lib/auth';
 import { SECTIONS } from '@/lib/course';
 import Shell from '@/components/Shell';
+import RenameTest from '@/components/RenameTest';
 
 type Row = { id: string; track: string; unit_id: string; title: string; questions: unknown[]; published: boolean; created_at: string };
 
@@ -38,6 +39,7 @@ export default async function TeacherTests({ searchParams }: { searchParams: Pro
         {t.published ? <span className="chip green">Опубликован</span> : <span className="chip dashed">Черновик</span>}
         <span className="link">Изменить</span>
       </Link>
+      <RenameTest id={t.id} title={t.title} />
       {st && <a className="xl-btn" href={`/teacher/export?test=${t.id}`} title="Скачать результаты в Excel" download>📊<span className="hide-xs"> Excel</span></a>}
       </div>
     );

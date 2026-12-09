@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { requireTeacher } from '@/lib/auth';
 import { fmtDate } from '@/lib/mock';
 import Shell from '@/components/Shell';
+import RenameTest from '@/components/RenameTest';
 import Icon from '@/components/Icon';
 import { resetResult, extendDue, rejectRetake } from '@/app/actions';
 
@@ -109,7 +110,7 @@ export default async function TeacherMock({ searchParams }: { searchParams: Prom
                   const a = agg.get(t.id), [st, cls] = status(t);
                   return (
                     <tr key={t.id}>
-                      <td><Link href={`/teacher/mock/${t.id}`} style={{ fontWeight: 600, color: 'var(--accent-ink)' }}>{t.title}</Link><span className="muted small" style={{ display: 'block' }}>{t.questions.length} заданий</span></td>
+                      <td><Link href={`/teacher/mock/${t.id}`} style={{ fontWeight: 600, color: 'var(--accent-ink)' }}>{t.title}</Link> <RenameTest id={t.id} title={t.title} /><span className="muted small" style={{ display: 'block' }}>{t.questions.length} заданий</span></td>
                       <td className="muted small">{fmtDate(t.opens_at ?? t.created_at)}{t.due_at ? ` — ${fmtDate(t.due_at)}` : ''}</td>
                       <td><span className={'chip ' + cls}>{st}</span></td>
                       <td>{a?.n ?? 0} <span className="muted small">из {students ?? 0}</span></td>

@@ -311,3 +311,14 @@ export async function resolveFlags(form: FormData) {
   revalidatePath('/', 'layout');
   redirect('/teacher/questions?done=1');
 }
+
+/** Переименовать тест (учитель): меняется только название. */
+export async function renameTest(id: string, title: string) {
+  const { supabase } = await requireTeacher();
+  const t = title.trim().slice(0, 200);
+  if (!t) return { error: 'Название не может быть пустым.' };
+  const { error } = await supabase.from('tests').update({ title: t, updated_at: new Date().toISOString() }).eq('id', id);
+  if (error) return { error: 'Не удалось сохранить: ' + error.message };
+  revalidatePath('/', 'layout');
+  return { ok: true };
+}

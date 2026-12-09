@@ -328,8 +328,9 @@ p { margin: 0; }
 .mist-res.bad { background: var(--red-soft); color: var(--red); }
 
 /* Excel */
-.test-line-row { display: flex; gap: 8px; align-items: stretch; }
-.test-line-row .test-line { flex: 1; min-width: 0; }
+.test-line-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.test-line-row > .icon-btn { align-self: center; }
+.test-line-row .test-line { flex: 1 1 0; min-width: 0; }
 .xl-btn { display: flex; align-items: center; padding: 0 14px; border-radius: 14px; background: #E7F6EC; color: #166534; font-weight: 600; font-size: 14px; white-space: nowrap; }
 .xl-btn:hover { background: #D1F0DC; }
 
@@ -503,3 +504,5 @@ span.pf-av { cursor: default; }
 .qf-people { margin-top: 14px; display: grid; gap: 10px; }
 .qf-person { display: flex; gap: 10px; align-items: flex-start; }
 .qf-note { margin-top: 3px; background: #FFF7ED; color: #9A3412; padding: 6px 10px; border-radius: 10px; font-size: 13.5px; }
+.rename-box { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; padding: 8px 0; }
+.rename-box .input { flex: 1 1 220px; min-width: 0; }
