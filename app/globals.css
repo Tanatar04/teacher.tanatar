@@ -526,3 +526,12 @@ span.pf-av { cursor: default; }
 .deadline { margin-top: 6px; color: #475569; }
 .deadline.soon { color: #B45309; }
 .deadline.late { color: #B91C1C; }
+
+/* уведомления учителю о сдаче тестов */
+.pulse-toasts { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: flex; flex-direction: column; gap: 10px; max-width: min(360px, calc(100vw - 36px)); }
+.pulse-toast { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; color: var(--ink); border-radius: 14px; box-shadow: 0 10px 30px rgba(30,27,75,.18); border: 1px solid #ECEDF5; animation: pulse-in .25s ease-out; }
+.pulse-toast b { font-size: 14px; }
+@keyframes pulse-in { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+.feed-row { display: flex; align-items: center; gap: 12px; padding: 12px 10px; border-top: 1px solid #F0F1F7; border-radius: 10px; }
+.feed-row.new { background: #FFF7E6; }
+.feed-day { margin: 18px 0 4px; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }

@@ -5,6 +5,8 @@ import Icon, { Logo } from './Icon';
 import Avatar from './Avatar';
 import { createClient } from '@/lib/supabase/server';
 import { langOf, tr } from '@/lib/i18n';
+import { newCount, seenAt } from '@/lib/feed';
+import TeacherPulse from './TeacherPulse';
 
 type Item = { href: string; icon: string; label: string; soon?: boolean };
 
@@ -33,6 +35,7 @@ const G6_KK: Item[] = [
 ];
 const TEACHER: Item[] = [
   { href: '/teacher', icon: 'users', label: 'Ученики и заявки' },
+  { href: '/teacher/feed', icon: 'bell', label: 'Сдачи тестов' },
   { href: '/teacher/content', icon: 'video', label: 'Видеоуроки' },
   { href: '/teacher/tests', icon: 'test', label: 'Тесты' },
   { href: '/teacher/mock', icon: 'trophy', label: 'Пробные ЕНТ' },
@@ -56,6 +59,11 @@ export default async function Shell({ profile, active, children, badge = {} }: {
     const { data: fl } = await supabase.from('question_flags').select('test_id, q_index').is('resolved_at', null);
     const nq = new Set((fl ?? []).map((f) => f.test_id + ':' + f.q_index)).size;
     if (nq) badge = { ...badge, '/teacher/questions': nq };
+    // красный счётчик новых сдач тестов (с последнего просмотра «Сдачи тестов»)
+    if (active !== '/teacher/feed') {
+      const nr = await newCount(supabase, profile.id, await seenAt(profile));
+      if (nr) badge = { ...badge, '/teacher/feed': Math.min(nr, 99) };
+    }
   }
   if (profile.role !== 'teacher') {
     // красный счётчик неисправленных ошибок
@@ -107,6 +115,7 @@ export default async function Shell({ profile, active, children, badge = {} }: {
         </div>
       </aside>
       <main className="main">{children}</main>
+      {profile.role === 'teacher' && <TeacherPulse />}
     </div>
   );
 }

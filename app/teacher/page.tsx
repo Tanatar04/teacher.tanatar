@@ -8,6 +8,7 @@ import InstallApp from '@/components/InstallApp';
 import Avatar from '@/components/Avatar';
 import Icon from '@/components/Icon';
 import { getGroups } from '@/lib/groups';
+import { getFeed, seenAt } from '@/lib/feed';
 
 const initials = (n: string) => (n || '?').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 function ago(iso?: string) {
@@ -38,6 +39,7 @@ export default async function TeacherHome({ searchParams }: { searchParams: Prom
     supabase.from('test_results').select('user_id, lesson_id, test_id, score, max_score, created_at, track'),
     supabase.from('tests').select('id', { count: 'exact', head: true }).eq('track', 'g6').eq('published', true),
   ]);
+  const [feed, seen] = await Promise.all([getFeed(supabase, profile.id, { limit: 6 }), seenAt(profile)]);
   const all = (people ?? []) as Profile[];
   const pending = all.filter((s) => s.status === 'pending');
   const rejected = all.filter((s) => s.status === 'rejected');
@@ -146,6 +148,18 @@ export default async function TeacherHome({ searchParams }: { searchParams: Prom
               <div key={s.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderTop: '1px solid #F0F1F7' }}>
                 <span style={{ flex: 1, minWidth: 0 }}><b style={{ display: 'block' }}>{s.full_name || 'Без имени'}</b><span className="muted small">{s.track === 'g6' ? '6 класс' : 'ЕНТ'}{s.class_name ? <> · <b style={{ color: 'var(--accent-ink)' }}>{s.class_name}</b></> : ''}</span></span>
                 <Approve id={s.id} status={s.status} />
+              </div>
+            ))}
+          </div>
+          <div className="card">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+              <h2 style={{ fontSize: 18 }}>Последние сдачи {feed.filter((i) => i.created_at > seen).length > 0 && <span className="badge red" style={{ marginLeft: 6 }}>{feed.filter((i) => i.created_at > seen).length}</span>}</h2>
+              <Link href="/teacher/feed" className="small" style={{ color: 'var(--accent-ink)', fontWeight: 600 }}>Все →</Link>
+            </div>
+            {feed.length === 0 ? <p className="muted small">Пока никто не сдавал тесты.</p> : feed.map((i) => (
+              <div key={i.id} className={'feed-row' + (i.created_at > seen ? ' new' : '')} style={{ padding: '9px 8px' }}>
+                <span style={{ flex: 1, minWidth: 0 }}><b style={{ display: 'block', fontSize: 14 }}>{i.name}</b><span className="muted small" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{i.title}</span></span>
+                <span className={'chip ' + badge(i.pct)}>{i.pct}%</span>
               </div>
             ))}
           </div>

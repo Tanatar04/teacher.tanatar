@@ -339,3 +339,20 @@ export async function renameTest(id: string, title: string) {
   revalidatePath('/', 'layout');
   return { ok: true };
 }
+
+/** Учитель открыл «Сдачи тестов» — всё, что сдано до этого момента, больше не новое. */
+export async function markResultsSeen() {
+  const { supabase, profile } = await requireTeacher();
+  const now = new Date().toISOString();
+  await supabase.from('profiles').update({ results_seen_at: now }).eq('id', profile.id);
+  const { cookies } = await import('next/headers');
+  (await cookies()).set('results_seen', now, { maxAge: 60 * 60 * 24 * 365, path: '/' });
+}
+
+/** Новые сдачи после момента since — для всплывающих уведомлений учителю. */
+export async function pollResults(since: string) {
+  const { supabase, profile } = await requireTeacher();
+  const { getFeed } = await import('@/lib/feed');
+  const items = await getFeed(supabase, profile.id, { since, limit: 20 });
+  return items.map((i) => ({ id: i.id, name: i.name, group: i.group, title: i.title, pct: i.pct, score: i.score, max: i.max, created_at: i.created_at }));
+}
