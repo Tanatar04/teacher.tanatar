@@ -4,6 +4,7 @@ import { LESSONS } from '@/lib/course';
 import { getDoneSet, summarize, streak, days } from '@/lib/progress';
 import { listTests, getResults, scoreColor } from '@/lib/tests';
 import Shell from '@/components/Shell';
+import StartTestLink from '@/components/StartTestLink';
 import InstallApp from '@/components/InstallApp';
 import Icon from '@/components/Icon';
 
@@ -95,7 +96,7 @@ export default async function StudentHome() {
             {nextTest ? <>
               <b style={{ fontFamily: 'Manrope', fontSize: 20 }}>{nextTest.title}</b>
               <span style={{ fontSize: 14, color: '#C7CAE8' }}>{nextTest.question_count} вопросов · можно пересдавать</span>
-              <Link className="btn white" href={`/test/${nextTest.id}`} style={{ alignSelf: 'flex-start', marginTop: 6, color: 'var(--navy)' }}>Начать тест</Link>
+              <StartTestLink className="btn white" href={`/test/${nextTest.id}`} title={nextTest.title} count={nextTest.question_count} style={{ alignSelf: 'flex-start', marginTop: 6, color: 'var(--navy)' }}>Начать тест</StartTestLink>
             </> : <>
               <b style={{ fontFamily: 'Manrope', fontSize: 20 }}>{allTests.length ? 'Все тесты решены ✓' : 'Тесты скоро появятся'}</b>
               <span style={{ fontSize: 14, color: '#C7CAE8' }}>{allTests.length ? 'Отличная работа! Новые тесты появятся здесь.' : 'Учитель добавит тесты к урокам'}</span>

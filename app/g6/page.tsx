@@ -4,6 +4,7 @@ import { listTests, getResults, scoreColor } from '@/lib/tests';
 import { streak } from '@/lib/progress';
 import { langOf, tr, inARow, fmtDateL } from '@/lib/i18n';
 import Shell from '@/components/Shell';
+import StartTestLink from '@/components/StartTestLink';
 import InstallApp from '@/components/InstallApp';
 import Icon from '@/components/Icon';
 
@@ -34,7 +35,7 @@ export default async function Grade6() {
           <span className="eyebrow" style={{ color: '#C7D2FE' }}>{next ? t('Следующий тест', 'Келесі тест') : t('Тесты 6 класса', '6-сынып тесттері')}</span>
           <h2 style={{ fontSize: 28, fontWeight: 800, maxWidth: 460 }}>{next ? next.title : tests.length ? t('Все тесты решены! 🎉', 'Барлық тест шешілді! 🎉') : t('Тесты скоро появятся', 'Тесттер жақында шығады')}</h2>
           <p style={{ opacity: .8, maxWidth: 440 }}>{next ? `${next.question_count} ${t('вопросов · результат сразу после ответа', 'сұрақ · нәтиже бірден көрінеді')}` : tests.length ? t('Отличная работа! Можно пересдать любой тест и улучшить результат.', 'Керемет! Кез келген тестті қайта тапсырып, нәтижеңді жақсарта аласың.') : t('Учитель скоро опубликует первые тесты. Загляни сюда позже!', 'Мұғалім жақында алғашқы тесттерді жариялайды. Кейінірек қайта кіріп көр!')}</p>
-          {next && <Link className="btn white" href={`/test/${next.id}`} style={{ alignSelf: 'flex-start', marginTop: 8 }}>{t('Начать тест', 'Тестті бастау')} →</Link>}
+          {next && <StartTestLink className="btn white" href={`/test/${next.id}`} title={next.title} count={next.question_count} lang={lang} style={{ alignSelf: 'flex-start', marginTop: 8 }}>{t('Начать тест', 'Тестті бастау')} →</StartTestLink>}
         </section>
         <section style={{ flex: '1 1 260px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
           <div className="card kpi"><p className="muted small">{t('Решено тестов', 'Шешілген тест')}</p><div className="v">{solved.length}<span className="muted" style={{ fontSize: 18 }}> / {tests.length}</span></div></div>
@@ -61,8 +62,11 @@ export default async function Grade6() {
             const late = !b && dueMs !== null && dueMs < Date.now();
             const soon = !b && dueMs !== null && !late && dueMs - Date.now() < 2 * 864e5;
             const [bg, fg] = TINTS[i % TINTS.length];
+            const Tile = ({ children }: { children: React.ReactNode }) => b || late
+              ? <Link href={`/test/${t.id}`} className="card test-tile">{children}</Link>
+              : <StartTestLink href={`/test/${t.id}`} className="card test-tile" title={t.title} count={t.question_count} lang={lang}>{children}</StartTestLink>;
             return (
-              <Link key={t.id} href={`/test/${t.id}`} className="card test-tile">
+              <Tile key={t.id}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   <span style={{ width: 46, height: 46, borderRadius: 14, background: bg, color: fg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="test" size={22} /></span>
                   {b ? <span className={'chip ' + scoreColor(b.percent)}>{b.score}/{b.max} · {b.percent}%</span> : <span className="chip orange">{L('Не решён', 'Шешілмеген')}</span>}
@@ -71,7 +75,7 @@ export default async function Grade6() {
                 <p className="muted small">{t.question_count} {L('вопросов', 'сұрақ')}</p>
                 {t.due_at && <p className={'small deadline' + (late ? ' late' : soon ? ' soon' : '')}>📅 {late ? L('Срок истёк', 'Мерзімі өтті') : L('Сдать до', 'Тапсыру мерзімі')}: <b>{fmtDateL(lang, t.due_at, true)}</b></p>}
                 <span className="tile-cta">{b ? L('Посмотреть результат', 'Нәтижені көру') : L('Начать тест', 'Тестті бастау')} →</span>
-              </Link>
+              </Tile>
             );
           })}
         </div>

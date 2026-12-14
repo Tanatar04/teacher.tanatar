@@ -7,6 +7,7 @@ import { listTests, getResults, scoreColor } from '@/lib/tests';
 import { embedUrl } from '@/lib/video';
 import { toggleLessonDone } from '@/app/actions';
 import Shell from '@/components/Shell';
+import StartTestLink from '@/components/StartTestLink';
 import Icon from '@/components/Icon';
 
 export default async function LessonPage({ params }: { params: Promise<{ id: string }> }) {
@@ -86,7 +87,8 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
                 const b = results.byTest.get(t.id);
                 return (
                   <div key={t.id} style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                    <Link className="btn white" href={`/test/${t.id}`}>{b ? 'Мой результат' : 'Начать тест'}{lessonTests.length > 1 ? ` · ${t.title}` : ''}</Link>
+                    {b ? <Link className="btn white" href={`/test/${t.id}`}>Мой результат{lessonTests.length > 1 ? ` · ${t.title}` : ''}</Link>
+                      : <StartTestLink className="btn white" href={`/test/${t.id}`} title={t.title} count={t.question_count}>Начать тест{lessonTests.length > 1 ? ` · ${t.title}` : ''}</StartTestLink>}
                     {b && <span className={'chip ' + scoreColor(b.percent)}>Лучший: {b.score}/{b.max}</span>}
                   </div>
                 );

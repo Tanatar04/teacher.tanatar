@@ -3,6 +3,7 @@ import { requireStudent } from '@/lib/auth';
 import { getMocks, fmtDate } from '@/lib/mock';
 import { scoreColor } from '@/lib/tests';
 import Shell from '@/components/Shell';
+import StartTestLink from '@/components/StartTestLink';
 import Icon from '@/components/Icon';
 
 export default async function Mock() {
@@ -43,7 +44,7 @@ export default async function Mock() {
             </p>
             {my.has(hero.id)
               ? <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}><span className="chip green" style={{ fontSize: 14, padding: '8px 12px' }}>Сдан: {my.get(hero.id)!.score} из {my.get(hero.id)!.max_score}</span><Link className="btn white" href={`/mock/${hero.id}`}>Смотреть разбор</Link></div>
-              : <Link className="btn white" href={`/test/${hero.id}`} style={{ padding: '14px 26px' }}>Начать вариант →</Link>}
+              : <StartTestLink className="btn white" href={`/test/${hero.id}`} title={hero.title} count={hero.question_count} style={{ padding: '14px 26px' }}>Начать вариант →</StartTestLink>}
           </div>
           <div className="mock-hero-side">
             <Icon name="clock" size={22} color="#FCD34D" />
@@ -86,7 +87,7 @@ export default async function Mock() {
                 <span className="sec-num" style={{ width: 44, height: 44 }}><Icon name="trophy" size={20} /></span>
                 <span style={{ flex: 1, minWidth: 180 }}><b style={{ display: 'block' }}>{t.title}</b><span className="muted small">{fmtDate(t.opens_at ?? t.created_at)} · {t.question_count} заданий{s ? ` · средний по классу ${s.avg_score}` : ''}</span></span>
                 {r ? <span className={'chip ' + scoreColor(p)}>{r.score} из {r.max_score}</span> : late ? <span className="chip red">Срок истёк</span> : <span className="chip orange">до {fmtDate(t.due_at, true) || '—'}</span>}
-                {r ? <Link className="btn sm ghost" href={`/mock/${t.id}`}>Разбор</Link> : !late && <Link className="btn sm" href={`/test/${t.id}`}>Начать</Link>}
+                {r ? <Link className="btn sm ghost" href={`/mock/${t.id}`}>Разбор</Link> : !late && <StartTestLink className="btn sm" href={`/test/${t.id}`} title={t.title} count={t.question_count}>Начать</StartTestLink>}
               </div>
             );
           })}

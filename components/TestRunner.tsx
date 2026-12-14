@@ -23,8 +23,8 @@ const fmtLeft = (ms: number) => {
   return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(s).padStart(2, '0');
 };
 
-export default function TestRunner({ id, title, questions, backHref, backLabel, once = false, timeLimit = null, startedAt = null, serverNow, flags = {}, lang = 'ru' }: {
-  id: string; title: string; questions: PublicQ[]; backHref: string; backLabel: string; once?: boolean;
+export default function TestRunner({ id, title, questions, backHref, backLabel, once = false, timeLimit = null, startedAt = null, serverNow, flags = {}, lang = 'ru', confirmed = false }: {
+  id: string; title: string; questions: PublicQ[]; backHref: string; backLabel: string; once?: boolean; confirmed?: boolean;
   timeLimit?: number | null; startedAt?: string | null; serverNow?: string; flags?: Record<number, FlagState>; lang?: Lang;
 }) {
   const t = tr(lang);
@@ -41,7 +41,11 @@ export default function TestRunner({ id, title, questions, backHref, backLabel, 
   const [error, setError] = useState('');
   const [pending, start] = useTransition();
   // «Начать тест?» — для тестов без таймера (с таймером спрашивает экран запуска)
-  const [ready, setReady] = useState(false);
+  // confirmed — ученик уже ответил «Да, начать» в окне на кнопке «Начать тест»
+  const [ready, setReady] = useState(confirmed);
+  useEffect(() => {
+    if (confirmed) try { window.history.replaceState(null, '', window.location.pathname); } catch {}
+  }, [confirmed]);
   // окно завершения: пример «сумма цифр», без правильного ответа тест не сдаётся
   const [gate, setGate] = useState<{ num: number; val: string; wrong: boolean } | null>(null);
   const strip = useRef<HTMLDivElement>(null);

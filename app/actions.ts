@@ -241,6 +241,22 @@ export async function resetResult(form: FormData) {
   redirect(`${str(form, 'back') || '/teacher/mock/' + test}${str(form, 'back').includes('?') ? '&' : '?'}${error ? 'err=' + encodeURIComponent(error.message) : 'reset=1'}`);
 }
 
+/** Учитель обнуляет результаты теста у всех учеников сразу — все смогут сдать заново. */
+export async function resetAllResults(form: FormData) {
+  const { supabase } = await requireTeacher();
+  const test = str(form, 'test_id');
+  const back = str(form, 'back') || '/teacher/tests';
+  const { data } = await supabase.from('test_results').select('user_id').eq('test_id', test);
+  const users = [...new Set((data ?? []).map((r) => r.user_id as string))];
+  let err = '';
+  for (const u of users) {
+    const { error } = await supabase.rpc('reset_result', { p_user: u, p_test: test, p_due: null });
+    if (error) { err = error.message; break; }
+  }
+  revalidatePath('/', 'layout');
+  redirect(`${back}${back.includes('?') ? '&' : '?'}${err ? 'err=' + encodeURIComponent(err) : 'resetall=' + users.length}`);
+}
+
 /** Учитель даёт личный срок ученику, который не успел сдать. */
 export async function extendDue(form: FormData) {
   const { supabase } = await requireTeacher();

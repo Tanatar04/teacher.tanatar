@@ -44,6 +44,7 @@ export default async function TeacherTests({ searchParams }: { searchParams: Pro
         <span className="link">Изменить</span>
       </Link>
       <RenameTest id={t.id} title={t.title} />
+      <Link className="xl-btn" href={`/teacher/tests/results/${t.id}`} title="Кто сдал, баллы, обнулить результаты">👥<span className="hide-xs"> Результаты</span></Link>
       {st && <a className="xl-btn" href={`/teacher/export?test=${t.id}`} title="Скачать результаты в Excel" download>📊<span className="hide-xs"> Excel</span></a>}
       </div>
     );

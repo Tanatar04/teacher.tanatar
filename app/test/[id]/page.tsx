@@ -9,9 +9,10 @@ import { fmtDate } from '@/lib/mock';
 import RetakeAsk, { type RetakeReq } from '@/components/RetakeAsk';
 import { langOf, tr, fmtDateL } from '@/lib/i18n';
 
-export default async function TestPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ retake?: string }> }) {
+export default async function TestPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ retake?: string; go?: string }> }) {
   const { id } = await params;
-  const flash = (await searchParams).retake;
+  const sp = await searchParams;
+  const flash = sp.retake;
   const { supabase, profile } = await requireStudent();
   const { data } = await supabase.rpc('get_test', { p_id: id });
   if (!data) notFound();
@@ -65,7 +66,7 @@ export default async function TestPage({ params, searchParams }: { params: Promi
       {t.track === 'mock' && <div className="alert" style={{ background: '#FFF7E6', color: '#9A3412', maxWidth: 900 }}>⚠️ Пробный ЕНТ сдаётся <b>один раз</b>, как настоящий экзамен. Отвечайте внимательно и нажмите «Завершить тест» в конце.{t.due_at ? <> Сдать до <b>{fmtDate(t.due_at, true)}</b>.</> : null}</div>}
       {t.questions.length === 0 ? <div className="card">{L('В этом тесте пока нет вопросов.', 'Бұл тестте әзірге сұрақ жоқ.')}</div>
         : <TestRunner id={t.id} title={t.title} questions={t.questions} backHref={backHref} backLabel={lesson ? 'Вернуться к уроку' : t.track === 'mock' ? 'К пробным ЕНТ' : L('Ко всем тестам', 'Барлық тесттерге')} once={profile.role !== 'teacher' || t.track === 'mock'}
-            timeLimit={profile.role === 'teacher' ? null : t.time_limit ?? null} startedAt={t.started_at ?? null} serverNow={t.now} flags={myFlags} lang={lang} />}
+            timeLimit={profile.role === 'teacher' ? null : t.time_limit ?? null} startedAt={t.started_at ?? null} serverNow={t.now} flags={myFlags} lang={lang} confirmed={sp.go === '1'} />}
       </>}
     </Shell>
   );

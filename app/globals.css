@@ -514,6 +514,10 @@ span.pf-av { cursor: default; }
 .gate-bg { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, .55); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .gate { width: 100%; max-width: 420px; padding: 24px 20px; }
 .gate h3 { font-size: 21px; }
+/* окно внутри цветных карточек (кнопка «Начать тест») — свой тёмный текст */
+.gate-bg .gate { color: var(--ink); }
+.gate-bg .gate p { color: var(--ink); }
+.gate-bg .gate p.muted { color: var(--muted); }
 .gate-num { font-family: Manrope, sans-serif; font-size: 44px; font-weight: 800; letter-spacing: 6px; text-align: center; margin: 6px 0 12px; color: var(--accent-ink); }
 /* дроби внутри текста задания не налезают на соседние строки */
 .q-text .katex .mfrac, .q-ctx .katex .mfrac { margin: 0 1px; }
