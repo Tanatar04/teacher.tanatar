@@ -1,0 +1,1655 @@
+=== Тригонометрические выражения · Уровень A (базовый) ===
+
+1. Вычислите: $\sin 30^\circ + \cos 60^\circ$
+ A) $\frac{1}{2}$
+ B) $\sqrt{3}$
+*C) $1$
+ D) $0$
+
+2. Вычислите: $2\sin\frac{\pi}{6}\cos\frac{\pi}{3}$
+ A) $1$
+ B) $\frac{\sqrt{3}}{2}$
+*C) $\frac{1}{2}$
+ D) $\frac{1}{4}$
+
+3. Вычислите: $\operatorname{tg} 45^\circ + \operatorname{ctg} 45^\circ$
+*A) $2$
+ B) $1$
+ C) $0$
+ D) $\sqrt{2}$
+
+4. Вычислите: $\sin^2\frac{\pi}{3} + \cos^2\frac{\pi}{6}$
+ A) $1$
+ B) $\frac{3}{4}$
+ C) $\frac{1}{2}$
+*D) $\frac{3}{2}$
+
+5. Вычислите: $\cos 180^\circ - \sin 270^\circ$
+*A) $0$
+ B) $-2$
+ C) $2$
+ D) $1$
+
+6. Найдите $\cos\alpha$, если $\sin\alpha = \frac{3}{5}$ и $\alpha \in \left(\frac{\pi}{2};\ \pi\right)$
+ A) $\frac{4}{5}$
+ B) $-\frac{3}{5}$
+ C) $\frac{3}{4}$
+*D) $-\frac{4}{5}$
+
+7. Найдите $\operatorname{tg}\alpha$, если $\cos\alpha = \frac{5}{13}$ и $\alpha \in \left(0;\ \frac{\pi}{2}\right)$
+ A) $\frac{5}{12}$
+*B) $\frac{12}{5}$
+ C) $\frac{12}{13}$
+ D) $-\frac{12}{5}$
+
+8. Упростите выражение $3\sin^2\alpha + 3\cos^2\alpha$
+ A) $6$
+ B) $3\sin 2\alpha$
+*C) $3$
+ D) $1$
+
+9. Переведите в радианы: $150^\circ$
+*A) $\frac{5 \pi}{6}$
+ B) $\frac{3\pi}{5}$
+ C) $\frac{5\pi}{3}$
+ D) $\frac{2\pi}{3}$
+
+10. Переведите в градусы: $\frac{3\pi}{4}$
+ A) $120^\circ$
+ B) $150^\circ$
+*C) $135^\circ$
+ D) $270^\circ$
+
+11. Упростите выражение $\sin(\pi - \alpha)$
+ A) $-\sin\alpha$
+*B) $\sin\alpha$
+ C) $\cos\alpha$
+ D) $-\cos\alpha$
+
+12. Упростите выражение $\cos\left(\frac{\pi}{2} + \alpha\right)$
+*A) $-\sin\alpha$
+ B) $\sin\alpha$
+ C) $\cos\alpha$
+ D) $-\cos\alpha$
+
+13. Упростите выражение $\operatorname{tg}\alpha \cdot \operatorname{ctg}\alpha + 1$
+ A) $1$
+ B) $0$
+ C) $\operatorname{tg}^2\alpha$
+*D) $2$
+
+14. Найдите $\sin 2\alpha$, если $\sin\alpha = 0{,}6,\ \cos\alpha = 0{,}8$
+ A) $1{,}2$
+ B) $0{,}48$
+*C) $0{,}96$
+ D) $0{,}28$
+
+15. Найдите $\cos 2\alpha$, если $\cos\alpha = \frac{1}{3}$
+ A) $\frac{2}{3}$
+ B) $\frac{7}{9}$
+ C) $-\frac{1}{3}$
+*D) $-\frac{7}{9}$
+
+=== Тригонометрические выражения · Уровень B (средний) ===
+
+1. Вычислите: $\sin 75^\circ$
+ A) $\frac{\sqrt{6}-\sqrt{2}}{4}$
+*B) $\frac{\sqrt{6}+\sqrt{2}}{4}$
+ C) $\frac{\sqrt{3}+1}{2}$
+ D) $\frac{\sqrt{3}}{2}$
+
+2. Вычислите: $\sin 15^\circ \cdot \cos 15^\circ$
+ A) $\frac{1}{2}$
+*B) $\frac{1}{4}$
+ C) $\frac{\sqrt{3}}{4}$
+ D) $\frac{1}{8}$
+
+3. Вычислите: $\cos^2 15^\circ - \sin^2 15^\circ$
+ A) $\frac{1}{2}$
+ B) $1$
+*C) $\frac{\sqrt{3}}{2}$
+ D) $\frac{\sqrt{2}}{2}$
+
+4. Вычислите: $\sin 210^\circ + \cos 300^\circ + \operatorname{tg} 225^\circ$
+*A) $1$
+ B) $0$
+ C) $2$
+ D) $-1$
+
+5. Упростите выражение $\dfrac{1-\cos^2\alpha}{\sin\alpha\cos\alpha}$
+ A) $\operatorname{ctg}\alpha$
+ B) $\sin\alpha$
+*C) $\operatorname{tg}\alpha$
+ D) $1$
+
+6. Найдите $\dfrac{\sin\alpha+\cos\alpha}{\sin\alpha-\cos\alpha}$, если $\operatorname{tg}\alpha = 2$
+*A) $3$
+ B) $-3$
+ C) $\frac{1}{3}$
+ D) $2$
+
+7. Найдите $\sin 2\alpha$, если $\sin\alpha + \cos\alpha = \frac{1}{2}$
+*A) $-\frac{3}{4}$
+ B) $\frac{3}{4}$
+ C) $-\frac{1}{2}$
+ D) $\frac{1}{4}$
+
+8. Вычислите: $\cos 105^\circ + \cos 15^\circ$
+*A) $\frac{\sqrt{2}}{2}$
+ B) $\frac{\sqrt{3}}{2}$
+ C) $\frac{\sqrt{6}}{4}$
+ D) $0$
+
+9. Найдите $\sin(\alpha+\beta)$, если $\sin\alpha = \frac{3}{5}$, $\cos\beta = \frac{5}{13}$, $\alpha, \beta \in \left(0;\ \frac{\pi}{2}\right)$
+*A) $\frac{63}{65}$
+ B) $\frac{33}{65}$
+ C) $\frac{16}{65}$
+ D) $\frac{56}{65}$
+
+10. Вычислите: $1 - 2\sin^2 22{,}5^\circ$
+*A) $\frac{\sqrt{2}}{2}$
+ B) $\frac{1}{2}$
+ C) $\frac{\sqrt{3}}{2}$
+ D) $\frac{\sqrt{2}}{4}$
+
+11. Упростите выражение $\dfrac{\sin 3\alpha}{\sin\alpha} - \dfrac{\cos 3\alpha}{\cos\alpha}$
+ A) $1$
+ B) $2\cos 2\alpha$
+ C) $4\sin\alpha$
+*D) $2$
+
+12. Упростите выражение $\sin(\pi + \alpha) + \cos\left(\frac{3\pi}{2} - \alpha\right)$
+*A) $-2\sin\alpha$
+ B) $0$
+ C) $2\sin\alpha$
+ D) $-2\cos\alpha$
+
+13. Вычислите: $\cos 36^\circ \cdot \cos 72^\circ$
+ A) $\frac{1}{2}$
+ B) $\frac{\sqrt{5}}{4}$
+ C) $\frac{1}{8}$
+*D) $\frac{1}{4}$
+
+14. Вычислите: $\operatorname{tg} 15^\circ$
+ A) $2+\sqrt{3}$
+ B) $\frac{\sqrt{3}}{3}$
+*C) $2-\sqrt{3}$
+ D) $\sqrt{3}-1$
+
+15. Упростите выражение $\dfrac{\sin\alpha + \sin 3\alpha}{\cos\alpha + \cos 3\alpha}$
+ A) $\operatorname{ctg} 2\alpha$
+ B) $\operatorname{tg}\alpha$
+*C) $\operatorname{tg} 2\alpha$
+ D) $\operatorname{tg} 4\alpha$
+
+=== Тригонометрические выражения · Уровень C (сложный) ===
+
+1. Вычислите: $\sin 10^\circ \cdot \sin 50^\circ \cdot \sin 70^\circ$
+ A) $\frac{1}{4}$
+*B) $\frac{1}{8}$
+ C) $\frac{\sqrt{3}}{8}$
+ D) $\frac{1}{16}$
+
+2. Вычислите: $\cos\frac{\pi}{7} \cdot \cos\frac{2\pi}{7} \cdot \cos\frac{4\pi}{7}$
+ A) $\frac{1}{8}$
+ B) $-\frac{1}{4}$
+ C) $\frac{1}{4}$
+*D) $-\frac{1}{8}$
+
+3. Вычислите: $\operatorname{tg} 20^\circ \cdot \operatorname{tg} 40^\circ \cdot \operatorname{tg} 80^\circ$
+*A) $\sqrt{3}$
+ B) $1$
+ C) $\frac{\sqrt{3}}{3}$
+ D) $3$
+
+4. Найдите $\sin^4\alpha + \cos^4\alpha$, если $\sin 2\alpha = \frac{2}{3}$
+*A) $\frac{7}{9}$
+ B) $\frac{5}{9}$
+ C) $\frac{1}{3}$
+ D) $\frac{8}{9}$
+
+5. Найдите $\sin^6\alpha + \cos^6\alpha$, если $\sin 2\alpha = \frac{2}{3}$
+ A) $\frac{7}{9}$
+*B) $\frac{2}{3}$
+ C) $\frac{1}{3}$
+ D) $\frac{5}{9}$
+
+6. Найдите $\operatorname{tg}^2\alpha + \operatorname{ctg}^2\alpha$, если $\operatorname{tg}\alpha + \operatorname{ctg}\alpha = 3$
+ A) $9$
+*B) $7$
+ C) $11$
+ D) $5$
+
+7. Вычислите: $\cos 20^\circ + \cos 100^\circ + \cos 140^\circ$
+ A) $\frac{1}{2}$
+ B) $1$
+*C) $0$
+ D) $-\frac{1}{2}$
+
+8. Вычислите: $\sin^2 1^\circ + \sin^2 2^\circ + \ldots + \sin^2 89^\circ$
+*A) $44{,}5$
+ B) $45$
+ C) $44$
+ D) $89$
+
+9. Упростите выражение $\dfrac{\sin 2\alpha - 2\sin\alpha}{\cos\alpha - 1}$
+*A) $2\sin\alpha$
+ B) $-2\sin\alpha$
+ C) $2\cos\alpha$
+ D) $\sin 2\alpha$
+
+10. Найдите $\operatorname{tg}\dfrac{\alpha}{2}$, если $\sin\alpha = \frac{4}{5}$, $\alpha \in \left(\frac{\pi}{2};\ \pi\right)$
+ A) $\frac{1}{2}$
+ B) $-2$
+ C) $\frac{4}{3}$
+*D) $2$
+
+11. Вычислите: $16\cos 20^\circ \cos 40^\circ \cos 60^\circ \cos 80^\circ$
+*A) $1$
+ B) $2$
+ C) $\frac{1}{2}$
+ D) $16$
+
+12. Представьте в виде одной тригонометрической функции: $\sqrt{3}\cos\alpha - \sin\alpha$
+ A) $2\sin(\alpha+\frac{\pi}{6})$
+ B) $2\cos(\alpha-\frac{\pi}{6})$
+ C) $\sqrt{3}\cos(\alpha+\frac{\pi}{3})$
+*D) $2\cos(\alpha+\frac{\pi}{6})$
+
+13. Найдите $\sin 2\alpha$, если $\operatorname{tg}\alpha = 3$
+ A) $\frac{3}{10}$
+ B) $\frac{4}{5}$
+ C) $-\frac{4}{5}$
+*D) $\frac{3}{5}$
+
+14. Найдите $\cos(\alpha-\beta)$, если $\sin\alpha + \sin\beta = 1,\ \cos\alpha + \cos\beta = \frac{1}{2}$
+ A) $\frac{3}{8}$
+ B) $-\frac{5}{8}$
+ C) $\frac{1}{4}$
+*D) $-\frac{3}{8}$
+
+15. Вычислите: $\sin 18^\circ$
+*A) $\frac{\sqrt{5}-1}{4}$
+ B) $\frac{\sqrt{5}+1}{4}$
+ C) $\frac{1}{4}$
+ D) $\frac{\sqrt{3}-1}{2}$
+
+=== Тригонометрические функции и аркфункции · Уровень A (базовый) ===
+
+1. Вычислите: $\arcsin\frac{1}{2}$
+*A) $\frac{\pi}{6}$
+ B) $\frac{\pi}{3}$
+ C) $30$
+ D) $\frac{5\pi}{6}$
+
+2. Вычислите: $\arccos\left(-\frac{1}{2}\right)$
+ A) $-\frac{\pi}{3}$
+ B) $\frac{\pi}{3}$
+ C) $\frac{4\pi}{3}$
+*D) $\frac{2 \pi}{3}$
+
+3. Вычислите: $\operatorname{arctg}\sqrt{3} + \operatorname{arcctg} 1$
+*A) $\frac{7 \pi}{12}$
+ B) $\frac{\pi}{2}$
+ C) $\frac{5\pi}{12}$
+ D) $\frac{7\pi}{6}$
+
+4. Вычислите: $\arcsin\left(-\frac{\sqrt{2}}{2}\right)$
+*A) $- \frac{\pi}{4}$
+ B) $\frac{\pi}{4}$
+ C) $\frac{3\pi}{4}$
+ D) $-\frac{3\pi}{4}$
+
+5. Найдите наименьший положительный период функции $y = \sin 2x$
+*A) $\pi$
+ B) $2\pi$
+ C) $\frac{\pi}{2}$
+ D) $4\pi$
+
+6. Найдите наименьший положительный период функции $y = \operatorname{tg}\frac{x}{3}$
+ A) $\pi$
+ B) $\frac{\pi}{3}$
+*C) $3 \pi$
+ D) $6\pi$
+
+7. Найдите область значений функции $y = 2\sin x + 1$
+ A) $[-2;\ 2]$
+ B) $[1;\ 3]$
+*C) $[-1;\ 3]$
+ D) $[-3;\ 3]$
+
+8. Найдите наибольшее значение функции $y = 3 - \cos x$
+ A) $3$
+*B) $4$
+ C) $2$
+ D) $1$
+
+9. Найдите наименьшее значение функции $y = 5\sin x - 2$
+ A) $-2$
+*B) $-7$
+ C) $-3$
+ D) $-5$
+
+10. Какая из функций чётная?
+ A) $y = \sin x$
+*B) $y = \cos x$
+ C) $y = \operatorname{tg} x$
+ D) $y = x + \cos x$
+
+11. Какая из функций нечётная?
+ A) $y = x\sin x$
+ B) $y = \cos x + 1$
+ C) $y = \sin x + 1$
+*D) $y = x^2\sin x$
+
+12. Вычислите: $\cos\left(\arcsin\frac{3}{5}\right)$
+ A) $\frac{3}{5}$
+ B) $-\frac{4}{5}$
+*C) $\frac{4}{5}$
+ D) $\frac{3}{4}$
+
+13. Вычислите: $\operatorname{tg}\left(\operatorname{arcctg} 2\right)$
+*A) $\frac{1}{2}$
+ B) $2$
+ C) $-\frac{1}{2}$
+ D) $\frac{\sqrt{5}}{5}$
+
+14. Найдите область значений функции $y = \cos^2 x$
+ A) $[-1;\ 1]$
+ B) $(0;\ 1)$
+ C) $[0;\ 2]$
+*D) $[0;\ 1]$
+
+15. Найдите наименьший положительный период функции $y = \cos(4x - 1)$
+ A) $\pi$
+*B) $\frac{\pi}{2}$
+ C) $4\pi$
+ D) $\frac{\pi}{4}$
+
+=== Тригонометрические функции и аркфункции · Уровень B (средний) ===
+
+1. Вычислите: $\arcsin\left(\sin\frac{5\pi}{6}\right)$
+ A) $\frac{5\pi}{6}$
+ B) $-\frac{\pi}{6}$
+*C) $\frac{\pi}{6}$
+ D) $\frac{\pi}{3}$
+
+2. Вычислите: $\arccos\left(\cos\frac{4\pi}{3}\right)$
+ A) $\frac{4\pi}{3}$
+*B) $\frac{2 \pi}{3}$
+ C) $-\frac{2\pi}{3}$
+ D) $\frac{\pi}{3}$
+
+3. Вычислите: $\sin\left(2\arcsin\frac{3}{5}\right)$
+ A) $\frac{6}{5}$
+ B) $\frac{12}{25}$
+*C) $\frac{24}{25}$
+ D) $\frac{7}{25}$
+
+4. Вычислите: $\operatorname{tg}\left(\arcsin\left(-\frac{1}{3}\right)\right)$
+ A) $-\frac{1}{3}$
+ B) $-\frac{2\sqrt{2}}{3}$
+*C) $-\frac{\sqrt{2}}{4}$
+ D) $\frac{\sqrt{2}}{4}$
+
+5. Найдите наименьший положительный период функции $y = \sin x + \cos 2x$
+*A) $2 \pi$
+ B) $\pi$
+ C) $\frac{2\pi}{3}$
+ D) $4\pi$
+
+6. Найдите наименьший положительный период функции $y = \sin^2 x$
+ A) $2\pi$
+ B) $\frac{\pi}{2}$
+*C) $\pi$
+ D) $4\pi$
+
+7. Найдите наибольшее значение функции $y = 3\sin x + 4\cos x$
+ A) $7$
+*B) $5$
+ C) $4$
+ D) $\sqrt{7}$
+
+8. Найдите область значений функции $y = \sin x\cos x$
+ A) $[-1;\ 1]$
+ B) $[0;\ \frac{1}{2}]$
+ C) $[-2;\ 2]$
+*D) $[-\frac{1}{2};\ \frac{1}{2}]$
+
+9. Найдите наименьшее значение функции $y = \cos 2x + 2\sin x$
+ A) $-1$
+ B) $-\frac{3}{2}$
+*C) $-3$
+ D) $0$
+
+10. Найдите область значений функции $y = 2 - 3\cos^2 x$
+ A) $[-1;\ 5]$
+ B) $[2;\ 5]$
+ C) $[-3;\ 2]$
+*D) $[-1;\ 2]$
+
+11. Сколько целых чисел входит в область значений функции $y = 4\sin x - 3$?
+ A) $8$
+ B) $7$
+ C) $10$
+*D) $9$
+
+12. Вычислите: $\arcsin 0{,}3 + \arccos 0{,}3$
+ A) $0{,}6$
+*B) $\frac{\pi}{2}$
+ C) $\pi$
+ D) $0$
+
+13. Найдите область определения функции $y = \arcsin(2x-1)$
+*A) $[0;\ 1]$
+ B) $[-1;\ 1]$
+ C) $[0;\ 2]$
+ D) $(0;\ 1)$
+
+14. Функция $y = x^3 - \sin x$ является:
+ A) чётная
+*B) нечётная
+ C) ни чётная, ни нечётная
+ D) и чётная, и нечётная
+
+15. Найдите наименьшее значение функции $y = \sin^4 x + \cos^4 x$
+ A) $0$
+*B) $\frac{1}{2}$
+ C) $\frac{1}{4}$
+ D) $1$
+
+=== Тригонометрические функции и аркфункции · Уровень C (сложный) ===
+
+1. Вычислите: $\arcsin(\sin 10)$
+ A) $10$
+*B) $3\pi-10$
+ C) $10-3\pi$
+ D) $\pi-10$
+
+2. Вычислите: $\arccos(\cos 7)$
+ A) $7$
+ B) $2\pi-7$
+ C) $7-\pi$
+*D) $7-2\pi$
+
+3. Вычислите: $\operatorname{arctg} 2 + \operatorname{arctg} 3$
+ A) $\frac{\pi}{4}$
+*B) $\frac{3 \pi}{4}$
+ C) $\frac{\pi}{2}$
+ D) $\frac{5\pi}{4}$
+
+4. Вычислите: $\operatorname{arctg}\frac{1}{2} + \operatorname{arctg}\frac{1}{3}$
+ A) $\frac{\pi}{6}$
+*B) $\frac{\pi}{4}$
+ C) $\frac{\pi}{3}$
+ D) $\frac{5\pi}{12}$
+
+5. Вычислите: $\cos\left(2\operatorname{arcctg} 3\right)$
+ A) $\frac{3}{5}$
+ B) $-\frac{4}{5}$
+ C) $\frac{9}{10}$
+*D) $\frac{4}{5}$
+
+6. Найдите наименьший положительный период функции $y = \sin 3x + \cos 2x$
+*A) $2 \pi$
+ B) $\frac{2\pi}{3}$
+ C) $\pi$
+ D) $6\pi$
+
+7. Найдите наименьший положительный период функции $y = \operatorname{tg} 2x + \operatorname{ctg} 3x$
+ A) $\frac{\pi}{6}$
+ B) $\frac{\pi}{2}$
+*C) $\pi$
+ D) $2\pi$
+
+8. Найдите наибольшее значение функции $y = \sin x + \sqrt{3}\cos x + 1$
+ A) $\sqrt{3}+2$
+*B) $3$
+ C) $2$
+ D) $4$
+
+9. Найдите область значений функции $y = \cos 2x - 4\sin x$
+*A) $[-5;\ 3]$
+ B) $[-5;\ 1]$
+ C) $[-3;\ 5]$
+ D) $[-1;\ 3]$
+
+10. Найдите наименьшее значение функции $y = \sin^2 x - 4\sin x + 5$
+*A) $2$
+ B) $1$
+ C) $5$
+ D) $10$
+
+11. Сколько целых значений принимает функция $y = 6\sin x\cos x + 1$?
+ A) $6$
+ B) $8$
+ C) $5$
+*D) $7$
+
+12. Найдите область определения функции $y = \arccos\dfrac{x-1}{2}$
+ A) $[0;\ 2]$
+ B) $[-1;\ 1]$
+ C) $[1;\ 3]$
+*D) $[-1;\ 3]$
+
+13. Функция $y = x\sin x + \cos x$ является:
+*A) чётная
+ B) нечётная
+ C) ни чётная, ни нечётная
+ D) и чётная, и нечётная
+
+14. Найдите наименьшее значение функции $y = \sin^6 x + \cos^6 x$
+*A) $\frac{1}{4}$
+ B) $\frac{1}{2}$
+ C) $0$
+ D) $\frac{3}{4}$
+
+15. Вычислите: $\sin\left(\operatorname{arctg}\left(-\frac{3}{4}\right)\right)$
+ A) $\frac{3}{5}$
+ B) $-\frac{4}{5}$
+ C) $-\frac{3}{4}$
+*D) $-\frac{3}{5}$
+
+=== Тригонометрические уравнения · Уровень A (базовый) ===
+
+1. Решите уравнение $\sin x = \frac{1}{2}$
+ A) $\pm\frac{\pi}{6}+2\pi n$
+ B) $(-1)^n\frac{\pi}{3}+\pi n$
+ C) $\pm\frac{\pi}{3}+2\pi n$
+*D) $(-1)^n\frac{\pi}{6}+\pi n$
+
+2. Решите уравнение $\cos x = \frac{\sqrt{2}}{2}$
+ A) $(-1)^n\frac{\pi}{4}+\pi n$
+ B) $\pm\frac{\pi}{4}+\pi n$
+ C) $\frac{\pi}{4}+2\pi n$
+*D) $\pm\frac{\pi}{4}+2\pi n$
+
+3. Решите уравнение $\operatorname{tg} x = \sqrt{3}$
+ A) $\frac{\pi}{6}+\pi n$
+ B) $\pm\frac{\pi}{3}+2\pi n$
+ C) $\frac{\pi}{3}+2\pi n$
+*D) $\frac{\pi}{3}+\pi n$
+
+4. Решите уравнение $\sin x = 0$
+ A) $\frac{\pi}{2}+\pi n$
+*B) $\pi n$
+ C) $2\pi n$
+ D) $\frac{\pi}{2}+2\pi n$
+
+5. Решите уравнение $\cos x = -1$
+ A) $\pi n$
+ B) $-\frac{\pi}{2}+2\pi n$
+*C) $\pi+2\pi n$
+ D) $2\pi n$
+
+6. Найдите наименьший положительный корень уравнения $2\cos x - 1 = 0$
+*A) $\frac{\pi}{3}$
+ B) $\frac{\pi}{6}$
+ C) $\frac{5\pi}{3}$
+ D) $\frac{2\pi}{3}$
+
+7. Решите уравнение $\sin 2x = 1$
+*A) $\frac{\pi}{4}+\pi n$
+ B) $\frac{\pi}{2}+2\pi n$
+ C) $\frac{\pi}{4}+2\pi n$
+ D) $\frac{\pi}{2}+\pi n$
+
+8. Решите уравнение $\cos\frac{x}{2} = 0$
+*A) $\pi+2\pi n$
+ B) $\frac{\pi}{2}+\pi n$
+ C) $\pi n$
+ D) $\frac{\pi}{4}+\pi n$
+
+9. Решите уравнение $\operatorname{tg}\left(x - \frac{\pi}{4}\right) = 0$
+ A) $-\frac{\pi}{4}+\pi n$
+ B) $\frac{\pi}{4}+2\pi n$
+*C) $\frac{\pi}{4}+\pi n$
+ D) $\pi n$
+
+10. Решите уравнение $2\sin x + \sqrt{3} = 0$
+ A) $(-1)^n\frac{\pi}{3}+\pi n$
+*B) $(-1)^{n+1}\frac{\pi}{3}+\pi n$
+ C) $\pm\frac{\pi}{3}+2\pi n$
+ D) $(-1)^{n+1}\frac{\pi}{6}+\pi n$
+
+11. Решите уравнение $\sin x = 2$
+ A) $\frac{\pi}{2}+2\pi n$
+*B) нет решений
+ C) $(-1)^n\frac{\pi}{3}+\pi n$
+ D) $2\pi n$
+
+12. Сколько корней имеет уравнение $\cos x = \frac{1}{2}$ на отрезке $[0;\ 2\pi]$?
+*A) $2$
+ B) $1$
+ C) $3$
+ D) $4$
+
+13. Решите уравнение $\operatorname{ctg} x = 1$
+ A) $\frac{\pi}{4}+2\pi n$
+ B) $-\frac{\pi}{4}+\pi n$
+ C) $\frac{\pi}{2}+\pi n$
+*D) $\frac{\pi}{4}+\pi n$
+
+14. Найдите сумму корней уравнения $\sin x = \frac{\sqrt{3}}{2}$ на отрезке $[0;\ 2\pi]$
+ A) $2\pi$
+ B) $\frac{\pi}{3}$
+*C) $\pi$
+ D) $\frac{4\pi}{3}$
+
+15. Решите уравнение $\sin x \cos x = 0$
+ A) $\pi n$
+ B) $\frac{\pi}{2}+\pi n$
+ C) $\frac{\pi}{4}+\frac{\pi n}{2}$
+*D) $\frac{\pi n}{2}$
+
+=== Тригонометрические уравнения · Уровень B (средний) ===
+
+1. Решите уравнение $2\sin^2 x - \sin x - 1 = 0$
+ A) $-\frac{\pi}{2}+2\pi n;\ (-1)^n\frac{\pi}{6}+\pi n$
+ B) $\frac{\pi}{2}+2\pi n;\ (-1)^n\frac{\pi}{6}+\pi n$
+ C) $\frac{\pi}{2}+\pi n$
+*D) $\frac{\pi}{2}+2\pi n;\ (-1)^{n+1}\frac{\pi}{6}+\pi n$
+
+2. Решите уравнение $2\cos^2 x + 3\cos x - 2 = 0$
+ A) $\pm\frac{\pi}{6}+2\pi n$
+ B) $\pm\frac{2\pi}{3}+2\pi n$
+ C) $(-1)^n\frac{\pi}{3}+\pi n$
+*D) $\pm\frac{\pi}{3}+2\pi n$
+
+3. Решите уравнение $\operatorname{tg} x - 3\operatorname{ctg} x + 2 = 0$
+ A) $-\frac{\pi}{4}+\pi n;\ \operatorname{arctg} 3+\pi n$
+*B) $\frac{\pi}{4}+\pi n;\ -\operatorname{arctg} 3+\pi n$
+ C) $\frac{\pi}{4}+\pi n$
+ D) $\frac{\pi}{4}+2\pi n;\ -\operatorname{arctg} 3+2\pi n$
+
+4. Решите уравнение $2\sin^2 x + 3\cos x = 0$
+ A) $\pm\frac{\pi}{3}+2\pi n$
+ B) $\pm\frac{2\pi}{3}+\pi n$
+*C) $\pm\frac{2\pi}{3}+2\pi n$
+ D) $\pm\frac{5\pi}{6}+2\pi n$
+
+5. Решите уравнение $\sin 2x = \cos x$
+ A) $(-1)^n\frac{\pi}{6}+\pi n$
+ B) $\frac{\pi}{2}+\pi n;\ (-1)^n\frac{\pi}{3}+\pi n$
+*C) $\frac{\pi}{2}+\pi n;\ (-1)^n\frac{\pi}{6}+\pi n$
+ D) $\frac{\pi}{2}+2\pi n;\ (-1)^n\frac{\pi}{6}+\pi n$
+
+6. Решите уравнение $\sin x + \sqrt{3}\cos x = 0$
+ A) $\frac{\pi}{3}+\pi n$
+*B) $-\frac{\pi}{3}+\pi n$
+ C) $-\frac{\pi}{6}+\pi n$
+ D) $-\frac{\pi}{3}+2\pi n$
+
+7. Решите уравнение $\cos 2x = 3\sin x - 1$
+ A) $(-1)^{n+1}\frac{\pi}{6}+\pi n$
+*B) $(-1)^n\frac{\pi}{6}+\pi n$
+ C) $(-1)^n\frac{\pi}{6}+\pi n;\ \frac{\pi}{2}+2\pi n$
+ D) $\pm\frac{\pi}{3}+2\pi n$
+
+8. Решите уравнение $\sin^2 x - 4\sin x\cos x + 3\cos^2 x = 0$
+ A) $-\frac{\pi}{4}+\pi n;\ -\operatorname{arctg} 3+\pi n$
+ B) $\frac{\pi}{4}+\pi n;\ \operatorname{arcctg} 3+\pi n$
+ C) $\frac{\pi}{4}+\pi n$
+*D) $\frac{\pi}{4}+\pi n;\ \operatorname{arctg} 3+\pi n$
+
+9. Сколько корней имеет уравнение $\sin 3x = 0$ на отрезке $[0;\ \pi]$?
+*A) $4$
+ B) $3$
+ C) $2$
+ D) $6$
+
+10. Решите уравнение $\sin 3x + \sin x = 0$
+*A) $\frac{\pi n}{2}$
+ B) $\frac{\pi n}{4}$
+ C) $\pi n$
+ D) $\frac{\pi}{2}+\pi n$
+
+11. Решите уравнение $\operatorname{tg} x + \operatorname{ctg} x = 2$
+ A) $\frac{\pi}{4}+\frac{\pi n}{2}$
+*B) $\frac{\pi}{4}+\pi n$
+ C) $\frac{\pi}{4}+2\pi n$
+ D) $\frac{\pi}{2}+\pi n$
+
+12. Решите уравнение $4\sin x\cos x\cos 2x = 1$
+ A) $\frac{\pi}{8}+\pi n$
+ B) $\frac{\pi}{4}+\frac{\pi n}{2}$
+*C) $\frac{\pi}{8}+\frac{\pi n}{2}$
+ D) $\frac{\pi}{8}+\frac{\pi n}{4}$
+
+13. Найдите наибольший отрицательный корень уравнения $\sin x + \cos x = 1$
+ A) $-\frac{\pi}{2}$
+ B) $-2\pi$
+ C) $-\frac{\pi}{4}$
+*D) $-\frac{3\pi}{2}$
+
+14. Найдите сумму корней уравнения $2\cos^2 x - \cos x = 0$ на отрезке $[0;\ 2\pi]$
+ A) $2\pi$
+ B) $3\pi$
+*C) $4 \pi$
+ D) $\frac{7\pi}{3}$
+
+15. Решите уравнение $\cos^2 x - \sin^2 x = \frac{1}{2}$
+*A) $\pm\frac{\pi}{6}+\pi n$
+ B) $\pm\frac{\pi}{3}+2\pi n$
+ C) $\pm\frac{\pi}{6}+2\pi n$
+ D) $\pm\frac{\pi}{3}+\pi n$
+
+=== Тригонометрические уравнения · Уровень C (сложный) ===
+
+1. Решите уравнение $\sin x + \cos x = \sqrt{2}$
+ A) $\frac{\pi}{4}+\pi n$
+*B) $\frac{\pi}{4}+2\pi n$
+ C) $\pm\frac{\pi}{4}+2\pi n$
+ D) $\frac{\pi}{2}+2\pi n$
+
+2. Решите уравнение $\sqrt{3}\sin x - \cos x = 1$
+*A) $\frac{\pi}{3}+2\pi n;\ \pi+2\pi n$
+ B) $\frac{\pi}{6}+2\pi n;\ \pi+2\pi n$
+ C) $\frac{\pi}{3}+\pi n$
+ D) $-\frac{\pi}{3}+2\pi n;\ \pi+2\pi n$
+
+3. Решите уравнение $\sin x + \sin 2x + \sin 3x = 0$
+*A) $\frac{\pi n}{2};\ \pm\frac{2\pi}{3}+2\pi n$
+ B) $\frac{\pi n}{2}$
+ C) $\pi n;\ \pm\frac{2\pi}{3}+2\pi n$
+ D) $\frac{\pi n}{2};\ \pm\frac{\pi}{3}+2\pi n$
+
+4. Решите уравнение $\sin^4 x + \cos^4 x = \frac{5}{8}$
+ A) $\pm\frac{\pi}{12}+\frac{\pi n}{2}$
+ B) $\pm\frac{\pi}{6}+\pi n$
+*C) $\pm\frac{\pi}{6}+\frac{\pi n}{2}$
+ D) $\pm\frac{\pi}{8}+\frac{\pi n}{2}$
+
+5. Решите уравнение $\dfrac{\cos 2x}{\sin x - \cos x} = 0$
+ A) $\frac{\pi}{4}+\frac{\pi n}{2}$
+ B) $\frac{\pi}{4}+\pi n$
+ C) $-\frac{\pi}{4}+2\pi n$
+*D) $-\frac{\pi}{4}+\pi n$
+
+6. Сколько корней имеет уравнение $\sin x = \frac{x}{10}$?
+ A) $5$
+ B) $6$
+*C) $7$
+ D) $9$
+
+7. Решите уравнение $2\sin^2 x + \sin^2 2x = 2$
+ A) $\frac{\pi}{2}+\pi n$
+ B) $\frac{\pi}{4}+\frac{\pi n}{2}$
+ C) $\frac{\pi}{2}+\pi n;\ \pm\frac{\pi}{4}+2\pi n$
+*D) $\frac{\pi}{2}+\pi n;\ \frac{\pi}{4}+\frac{\pi n}{2}$
+
+8. Решите уравнение $\cos 2x + \cos 6x = 0$
+ A) $\frac{\pi}{8}+\frac{\pi n}{4}$
+ B) $\frac{\pi}{4}+\frac{\pi n}{2}$
+ C) $\frac{\pi n}{4}$
+*D) $\frac{\pi}{8}+\frac{\pi n}{4};\ \frac{\pi}{4}+\frac{\pi n}{2}$
+
+9. Найдите наименьший положительный корень уравнения $\operatorname{tg} 3x = \operatorname{tg} x$
+ A) $\frac{\pi}{2}$
+ B) $\frac{\pi}{4}$
+*C) $\pi$
+ D) $2\pi$
+
+10. Сколько корней имеет уравнение $\sin x + \cos x = 1 + \sin 2x$ на отрезке $[0;\ 2\pi]$?
+*A) $5$
+ B) $3$
+ C) $4$
+ D) $6$
+
+11. Решите уравнение $(2\cos x - 1)\sqrt{\sin x} = 0$
+ A) $\pi n;\ \pm\frac{\pi}{3}+2\pi n$
+*B) $\pi n;\ \frac{\pi}{3}+2\pi n$
+ C) $\pm\frac{\pi}{3}+2\pi n$
+ D) $\frac{\pi}{3}+2\pi n$
+
+12. Решите уравнение $\sin 5x\cos 3x = \sin 6x\cos 2x$
+ A) $\frac{\pi n}{2};\ \frac{\pi}{6}+\frac{\pi n}{3}$
+ B) $\pi n;\ \frac{\pi}{3}+\frac{\pi n}{3}$
+*C) $\pi n;\ \frac{\pi}{6}+\frac{\pi n}{3}$
+ D) $\frac{\pi}{6}+\frac{\pi n}{3}$
+
+13. Сколько корней имеет уравнение $\cos x\cos 2x\cos 4x = \frac{1}{8}$ на интервале $(0;\ \pi)$?
+ A) $3$
+*B) $7$
+ C) $4$
+ D) $8$
+
+14. Найдите наименьший положительный корень уравнения $\sin x + \sin 3x = \sin 2x$
+ A) $\frac{\pi}{2}$
+ B) $\frac{\pi}{6}$
+ C) $\frac{\pi}{4}$
+*D) $\frac{\pi}{3}$
+
+15. Решите уравнение $3\sin^2 x + \sin x\cos x = 2$
+ A) $\frac{\pi}{4}+\pi n;\ \operatorname{arctg} 2+\pi n$
+*B) $\frac{\pi}{4}+\pi n;\ -\operatorname{arctg} 2+\pi n$
+ C) $-\frac{\pi}{4}+\pi n;\ \operatorname{arctg} 2+\pi n$
+ D) $\frac{\pi}{4}+\pi n$
+
+=== Тригонометрические неравенства · Уровень A (базовый) ===
+
+1. Решите неравенство $\sin x > \frac{1}{2}$
+ A) $[\frac{\pi}{6}+2\pi n;\ \frac{5\pi}{6}+2\pi n]$
+ B) $(-\frac{7\pi}{6}+2\pi n;\ \frac{\pi}{6}+2\pi n)$
+*C) $(\frac{\pi}{6}+2\pi n;\ \frac{5\pi}{6}+2\pi n)$
+ D) $(\frac{\pi}{3}+2\pi n;\ \frac{2\pi}{3}+2\pi n)$
+
+2. Решите неравенство $\cos x \le \frac{1}{2}$
+ A) $[-\frac{\pi}{3}+2\pi n;\ \frac{\pi}{3}+2\pi n]$
+*B) $[\frac{\pi}{3}+2\pi n;\ \frac{5\pi}{3}+2\pi n]$
+ C) $(\frac{\pi}{3}+2\pi n;\ \frac{5\pi}{3}+2\pi n)$
+ D) $[\frac{\pi}{6}+2\pi n;\ \frac{11\pi}{6}+2\pi n]$
+
+3. Решите неравенство $\operatorname{tg} x > 1$
+*A) $(\frac{\pi}{4}+\pi n;\ \frac{\pi}{2}+\pi n)$
+ B) $(-\frac{\pi}{2}+\pi n;\ \frac{\pi}{4}+\pi n)$
+ C) $[\frac{\pi}{4}+\pi n;\ \frac{\pi}{2}+\pi n)$
+ D) $(\frac{\pi}{4}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+
+4. Решите неравенство $\sin x \ge 0$
+ A) $(2\pi n;\ \pi+2\pi n)$
+*B) $[2\pi n;\ \pi+2\pi n]$
+ C) $[-\pi+2\pi n;\ 2\pi n]$
+ D) $[-\frac{\pi}{2}+2\pi n;\ \frac{\pi}{2}+2\pi n]$
+
+5. Решите неравенство $\cos x < 0$
+ A) $(-\frac{\pi}{2}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+*B) $(\frac{\pi}{2}+2\pi n;\ \frac{3\pi}{2}+2\pi n)$
+ C) $[\frac{\pi}{2}+2\pi n;\ \frac{3\pi}{2}+2\pi n]$
+ D) $(\pi+2\pi n;\ 2\pi+2\pi n)$
+
+6. Решите неравенство $\sin x < -\frac{\sqrt{2}}{2}$
+*A) $(-\frac{3\pi}{4}+2\pi n;\ -\frac{\pi}{4}+2\pi n)$
+ B) $(\frac{\pi}{4}+2\pi n;\ \frac{3\pi}{4}+2\pi n)$
+ C) $[-\frac{3\pi}{4}+2\pi n;\ -\frac{\pi}{4}+2\pi n]$
+ D) $(-\frac{\pi}{4}+2\pi n;\ \frac{5\pi}{4}+2\pi n)$
+
+7. Решите неравенство $\operatorname{ctg} x < 1$
+ A) $(\pi n;\ \frac{\pi}{4}+\pi n)$
+*B) $(\frac{\pi}{4}+\pi n;\ \pi+\pi n)$
+ C) $(\frac{\pi}{4}+\pi n;\ \frac{\pi}{2}+\pi n)$
+ D) $(-\frac{\pi}{4}+\pi n;\ \frac{\pi}{4}+\pi n)$
+
+8. Решите неравенство $\sin x \le 1$
+ A) нет решений
+*B) $(-\infty;\ +\infty)$
+ C) $[2\pi n;\ \pi+2\pi n]$
+ D) $\frac{\pi}{2}+2\pi n$
+
+9. Решите неравенство $\cos x > 1$
+ A) $(-\infty;\ +\infty)$
+ B) $(-\frac{\pi}{2}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+ C) $2\pi n$
+*D) нет решений
+
+10. Решите неравенство $\sin x > 0$ на отрезке $[0;\ 2\pi]$
+*A) $(0;\ \pi)$
+ B) $[0;\ \pi]$
+ C) $(\pi;\ 2\pi)$
+ D) $(0;\ \frac{\pi}{2})$
+
+11. Сколько целых чисел на отрезке $[0;\ 7]$ удовлетворяют неравенству $\cos x > 0$?
+ A) $4$
+ B) $6$
+*C) $5$
+ D) $3$
+
+12. Решите неравенство $\operatorname{tg} x \le \frac{\sqrt{3}}{3}$
+ A) $(-\frac{\pi}{2}+\pi n;\ \frac{\pi}{6}+\pi n)$
+ B) $[\frac{\pi}{6}+\pi n;\ \frac{\pi}{2}+\pi n)$
+*C) $(-\frac{\pi}{2}+\pi n;\ \frac{\pi}{6}+\pi n]$
+ D) $(-\frac{\pi}{2}+\pi n;\ \frac{\pi}{3}+\pi n]$
+
+13. Решите неравенство $2\cos x + \sqrt{3} > 0$
+ A) $(-\frac{\pi}{6}+2\pi n;\ \frac{\pi}{6}+2\pi n)$
+*B) $(-\frac{5\pi}{6}+2\pi n;\ \frac{5\pi}{6}+2\pi n)$
+ C) $(\frac{5\pi}{6}+2\pi n;\ \frac{7\pi}{6}+2\pi n)$
+ D) $(-\frac{2\pi}{3}+2\pi n;\ \frac{2\pi}{3}+2\pi n)$
+
+14. Решите неравенство $\sin x \ge -\frac{1}{2}$
+ A) $(-\frac{\pi}{6}+2\pi n;\ \frac{7\pi}{6}+2\pi n)$
+*B) $[-\frac{\pi}{6}+2\pi n;\ \frac{7\pi}{6}+2\pi n]$
+ C) $[-\frac{5\pi}{6}+2\pi n;\ -\frac{\pi}{6}+2\pi n]$
+ D) $[\frac{\pi}{6}+2\pi n;\ \frac{5\pi}{6}+2\pi n]$
+
+15. Решите неравенство $\operatorname{ctg} x \ge -1$
+ A) $[\frac{3\pi}{4}+\pi n;\ \pi+\pi n)$
+ B) $(\pi n;\ \frac{3\pi}{4}+\pi n)$
+ C) $(2\pi n;\ \frac{3\pi}{4}+2\pi n]$
+*D) $(\pi n;\ \frac{3\pi}{4}+\pi n]$
+
+=== Тригонометрические неравенства · Уровень B (средний) ===
+
+1. Решите неравенство $\sin 2x > \frac{1}{2}$
+*A) $(\frac{\pi}{12}+\pi n;\ \frac{5\pi}{12}+\pi n)$
+ B) $(\frac{\pi}{12}+2\pi n;\ \frac{5\pi}{12}+2\pi n)$
+ C) $(\frac{\pi}{6}+\pi n;\ \frac{5\pi}{6}+\pi n)$
+ D) $[\frac{\pi}{12}+\pi n;\ \frac{5\pi}{12}+\pi n]$
+
+2. Решите неравенство $\cos\left(x - \frac{\pi}{3}\right) \ge \frac{1}{2}$
+ A) $[-\frac{\pi}{3}+2\pi n;\ \frac{\pi}{3}+2\pi n]$
+*B) $[2\pi n;\ \frac{2\pi}{3}+2\pi n]$
+ C) $(2\pi n;\ \frac{2\pi}{3}+2\pi n)$
+ D) $[\frac{\pi}{3}+2\pi n;\ \pi+2\pi n]$
+
+3. Решите неравенство $2\sin^2 x - \sin x < 0$
+ A) $(\frac{\pi}{6}+2\pi n;\ \frac{5\pi}{6}+2\pi n)$
+ B) $[2\pi n;\ \frac{\pi}{6}+2\pi n)\cup(\frac{5\pi}{6}+2\pi n;\ \pi+2\pi n]$
+*C) $(2\pi n;\ \frac{\pi}{6}+2\pi n)\cup(\frac{5\pi}{6}+2\pi n;\ \pi+2\pi n)$
+ D) $(2\pi n;\ \pi+2\pi n)$
+
+4. Решите неравенство $\operatorname{tg}^2 x < 3$
+ A) $(-\frac{\pi}{6}+\pi n;\ \frac{\pi}{6}+\pi n)$
+ B) $(\frac{\pi}{3}+\pi n;\ \frac{2\pi}{3}+\pi n)$
+*C) $(-\frac{\pi}{3}+\pi n;\ \frac{\pi}{3}+\pi n)$
+ D) $(-\frac{\pi}{3}+2\pi n;\ \frac{\pi}{3}+2\pi n)$
+
+5. Решите неравенство $\sin x + \cos x > 1$
+ A) $(\frac{\pi}{4}+2\pi n;\ \frac{3\pi}{4}+2\pi n)$
+ B) $(2\pi n;\ \pi+2\pi n)$
+*C) $(2\pi n;\ \frac{\pi}{2}+2\pi n)$
+ D) $(-\frac{\pi}{2}+2\pi n;\ 2\pi n)$
+
+6. Решите неравенство $\cos^2 x - \sin^2 x < \frac{1}{2}$
+ A) $(\frac{\pi}{6}+2\pi n;\ \frac{5\pi}{6}+2\pi n)$
+ B) $(-\frac{\pi}{6}+\pi n;\ \frac{\pi}{6}+\pi n)$
+ C) $(\frac{\pi}{3}+\pi n;\ \frac{2\pi}{3}+\pi n)$
+*D) $(\frac{\pi}{6}+\pi n;\ \frac{5\pi}{6}+\pi n)$
+
+7. Решите неравенство $\cos x \ge \frac{1}{2}$ на отрезке $[0;\ 2\pi]$
+ A) $[\frac{\pi}{3};\ \frac{5\pi}{3}]$
+ B) $[0;\ \frac{\pi}{3}]$
+*C) $[0;\ \frac{\pi}{3}]\cup[\frac{5 \pi}{3};\ 2 \pi]$
+ D) $[0;\ \frac{\pi}{6}]\cup[\frac{11\pi}{6};\ 2\pi]$
+
+8. Сколько целых чисел на отрезке $[0;\ 10]$ удовлетворяют неравенству $\sin x < 0$?
+*A) $4$
+ B) $3$
+ C) $5$
+ D) $6$
+
+9. Решите неравенство $\sin 2x \ge -\frac{\sqrt{3}}{2}$
+ A) $(-\frac{\pi}{6}+\pi n;\ \frac{2\pi}{3}+\pi n)$
+ B) $[-\frac{\pi}{6}+2\pi n;\ \frac{2\pi}{3}+2\pi n]$
+ C) $[-\frac{\pi}{3}+\pi n;\ \frac{2\pi}{3}+\pi n]$
+*D) $[-\frac{\pi}{6}+\pi n;\ \frac{2\pi}{3}+\pi n]$
+
+10. Решите неравенство $\operatorname{tg} 2x \ge 1$
+ A) $[\frac{\pi}{8}+\pi n;\ \frac{\pi}{4}+\pi n)$
+ B) $[\frac{\pi}{4}+\frac{\pi n}{2};\ \frac{\pi}{2}+\frac{\pi n}{2})$
+*C) $[\frac{\pi}{8}+\frac{\pi n}{2};\ \frac{\pi}{4}+\frac{\pi n}{2})$
+ D) $(\frac{\pi}{8}+\frac{\pi n}{2};\ \frac{\pi}{4}+\frac{\pi n}{2})$
+
+11. Решите неравенство $2\cos^2 x + \cos x - 1 > 0$
+ A) $[-\frac{\pi}{3}+2\pi n;\ \frac{\pi}{3}+2\pi n]$
+ B) $(\frac{\pi}{3}+2\pi n;\ \frac{5\pi}{3}+2\pi n)$
+*C) $(-\frac{\pi}{3}+2\pi n;\ \frac{\pi}{3}+2\pi n)$
+ D) $(-\frac{\pi}{6}+2\pi n;\ \frac{\pi}{6}+2\pi n)$
+
+12. Найдите наименьшее натуральное решение неравенства $\operatorname{tg} x < 0$
+*A) $2$
+ B) $1$
+ C) $3$
+ D) $4$
+
+13. Решите неравенство $\sin x > \cos x$
+ A) $(\frac{\pi}{4}+\pi n;\ \frac{\pi}{2}+\pi n)$
+*B) $(\frac{\pi}{4}+2\pi n;\ \frac{5\pi}{4}+2\pi n)$
+ C) $(-\frac{3\pi}{4}+2\pi n;\ \frac{\pi}{4}+2\pi n)$
+ D) $(\frac{\pi}{4}+2\pi n;\ \frac{3\pi}{4}+2\pi n)$
+
+14. Решите неравенство $\sin\frac{x}{2} \le -\frac{1}{2}$
+ A) $[-\frac{5\pi}{3}+2\pi n;\ -\frac{\pi}{3}+2\pi n]$
+ B) $[-\frac{5\pi}{6}+2\pi n;\ -\frac{\pi}{6}+2\pi n]$
+*C) $[-\frac{5\pi}{3}+4\pi n;\ -\frac{\pi}{3}+4\pi n]$
+ D) $[\frac{\pi}{3}+4\pi n;\ \frac{5\pi}{3}+4\pi n]$
+
+15. Решите неравенство $4\sin^2 x > 3$
+ A) $(\frac{\pi}{3}+2\pi n;\ \frac{2\pi}{3}+2\pi n)$
+ B) $(-\frac{\pi}{3}+\pi n;\ \frac{\pi}{3}+\pi n)$
+*C) $(\frac{\pi}{3}+\pi n;\ \frac{2\pi}{3}+\pi n)$
+ D) $(\frac{\pi}{6}+\pi n;\ \frac{5\pi}{6}+\pi n)$
+
+=== Тригонометрические неравенства · Уровень C (сложный) ===
+
+1. Решите неравенство $\cos 2x + 3\sin x > 2$
+ A) $(\frac{\pi}{6}+2\pi n;\ \frac{5\pi}{6}+2\pi n)$
+ B) $(\frac{\pi}{6}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+*C) $(\frac{\pi}{6}+2\pi n;\ \frac{\pi}{2}+2\pi n)\cup(\frac{\pi}{2}+2\pi n;\ \frac{5\pi}{6}+2\pi n)$
+ D) $[\frac{\pi}{6}+2\pi n;\ \frac{5\pi}{6}+2\pi n]$
+
+2. Решите неравенство $\sin x + \sqrt{3}\cos x < 1$
+ A) $(-\frac{\pi}{6}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+ B) $[\frac{\pi}{2}+2\pi n;\ \frac{11\pi}{6}+2\pi n]$
+ C) $(\frac{\pi}{6}+2\pi n;\ \frac{5\pi}{6}+2\pi n)$
+*D) $(\frac{\pi}{2}+2\pi n;\ \frac{11\pi}{6}+2\pi n)$
+
+3. Решите неравенство $\sin x\cos x\cos 2x > \frac{1}{8}$
+ A) $(\frac{\pi}{24}+\pi n;\ \frac{5\pi}{24}+\pi n)$
+ B) $(\frac{\pi}{12}+\frac{\pi n}{2};\ \frac{5\pi}{12}+\frac{\pi n}{2})$
+*C) $(\frac{\pi}{24}+\frac{\pi n}{2};\ \frac{5\pi}{24}+\frac{\pi n}{2})$
+ D) $[\frac{\pi}{24}+\frac{\pi n}{2};\ \frac{5\pi}{24}+\frac{\pi n}{2}]$
+
+4. Решите неравенство $2\sin^2 x \ge \sin x$ на отрезке $[0;\ 2\pi]$
+ A) $[\frac{\pi}{6};\ \frac{5\pi}{6}]\cup[\pi;\ 2\pi]$
+ B) $[0;\ \frac{\pi}{6}]\cup[\frac{5\pi}{6};\ 2\pi]$
+*C) $\{0\}\cup[\frac{\pi}{6};\ \frac{5 \pi}{6}]\cup[\pi;\ 2 \pi]$
+ D) $[\frac{\pi}{6};\ \frac{5\pi}{6}]$
+
+5. Найдите сумму целых решений неравенства $\sin x\cos x > 0$ на отрезке $[-5;\ 5]$
+*A) $-5$
+ B) $5$
+ C) $0$
+ D) $-1$
+
+6. Решите неравенство $\sin^4 x - \cos^4 x \ge \frac{1}{2}$
+*A) $[\frac{\pi}{3}+\pi n;\ \frac{2\pi}{3}+\pi n]$
+ B) $(\frac{\pi}{3}+\pi n;\ \frac{2\pi}{3}+\pi n)$
+ C) $[\frac{\pi}{3}+2\pi n;\ \frac{2\pi}{3}+2\pi n]$
+ D) $[\frac{\pi}{6}+\pi n;\ \frac{5\pi}{6}+\pi n]$
+
+7. Решите неравенство $\operatorname{tg} x + \operatorname{ctg} x \ge 2$
+*A) $(\pi n;\ \frac{\pi}{2}+\pi n)$
+ B) $(\frac{\pi}{4}+\pi n;\ \frac{\pi}{2}+\pi n)$
+ C) $\frac{\pi}{4}+\pi n$
+ D) $(\pi n;\ \frac{\pi}{4}+\pi n]$
+
+8. Решите неравенство $\operatorname{tg}\left(2x - \frac{\pi}{4}\right) \le 1$
+ A) $(-\frac{\pi}{8}+\pi n;\ \frac{\pi}{4}+\pi n]$
+*B) $(-\frac{\pi}{8}+\frac{\pi n}{2};\ \frac{\pi}{4}+\frac{\pi n}{2}]$
+ C) $[-\frac{\pi}{8}+\frac{\pi n}{2};\ \frac{\pi}{4}+\frac{\pi n}{2})$
+ D) $(-\frac{\pi}{4}+\frac{\pi n}{2};\ \frac{\pi}{4}+\frac{\pi n}{2}]$
+
+9. Решите неравенство $\cos 2x \ge \cos x$
+ A) $[\frac{2\pi}{3}+2\pi n;\ \frac{4\pi}{3}+2\pi n]$
+ B) $[\frac{\pi}{3}+2\pi n;\ \frac{5\pi}{3}+2\pi n]$
+ C) $[\frac{2\pi}{3}+2\pi n;\ \frac{4\pi}{3}+2\pi n]\cup\{\frac{\pi}{2}+2\pi n\}$
+*D) $[\frac{2\pi}{3}+2\pi n;\ \frac{4\pi}{3}+2\pi n]\cup\{2\pi n\}$
+
+10. Найдите наибольшее целое решение неравенства $\cos x < -\frac{1}{2}$ на отрезке $[-10;\ 0]$
+ A) $-2$
+*B) $-3$
+ C) $-4$
+ D) $-1$
+
+11. Решите неравенство $\sin 3x > \sin x$ на отрезке $[0;\ \pi]$
+ A) $(\frac{\pi}{4};\ \frac{3\pi}{4})$
+*B) $(0;\ \frac{\pi}{4})\cup(\frac{3 \pi}{4};\ \pi)$
+ C) $[0;\ \frac{\pi}{4})\cup(\frac{3\pi}{4};\ \pi]$
+ D) $(0;\ \frac{\pi}{2})$
+
+12. Решите неравенство $\operatorname{tg}^2 x - (1+\sqrt{3})\operatorname{tg} x + \sqrt{3} < 0$
+ A) $(\frac{\pi}{6}+\pi n;\ \frac{\pi}{4}+\pi n)$
+ B) $[\frac{\pi}{4}+\pi n;\ \frac{\pi}{3}+\pi n]$
+*C) $(\frac{\pi}{4}+\pi n;\ \frac{\pi}{3}+\pi n)$
+ D) $(\frac{\pi}{4}+2\pi n;\ \frac{\pi}{3}+2\pi n)$
+
+13. Решите неравенство $\sin^2 x + \sin x\cos x - 2\cos^2 x > 0$
+ A) $(\frac{\pi}{4}+\pi n;\ \frac{\pi}{2}+\pi n)\cup(\frac{\pi}{2}+\pi n;\ \pi-\operatorname{arctg} 2+\pi n)$
+ B) $(-\operatorname{arctg} 2+\pi n;\ \frac{\pi}{4}+\pi n)$
+*C) $(\frac{\pi}{4}+\pi n;\ \pi-\operatorname{arctg} 2+\pi n)$
+ D) $(\frac{\pi}{4}+\pi n;\ \operatorname{arctg} 2+\pi n)$
+
+14. Решите неравенство $\sin x + \sin 2x + \sin 3x > 0$ на отрезке $[0;\ \pi]$
+ A) $(0;\ \frac{\pi}{2})$
+*B) $(0;\ \frac{\pi}{2})\cup(\frac{2 \pi}{3};\ \pi)$
+ C) $(0;\ \frac{2\pi}{3})$
+ D) $(\frac{\pi}{2};\ \frac{2\pi}{3})$
+
+15. Решите неравенство $\cos^2 x - 3\cos x + 2 > 0$
+ A) $(-\infty;\ +\infty)$
+ B) нет решений
+*C) $(2\pi n;\ 2\pi+2\pi n)$
+ D) $2\pi n$
+
+=== Системы тригонометрических уравнений · Уровень A (базовый) ===
+
+1. Решите систему уравнений $\begin{cases} \sin x = 1 \\ y = x + \pi \end{cases}$
+ A) $(\frac{\pi}{2}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+ B) $(\frac{\pi}{2}+\pi n;\ \frac{3\pi}{2}+\pi n)$
+*C) $(\frac{\pi}{2}+2\pi n;\ \frac{3\pi}{2}+2\pi n)$
+ D) $(\pi n;\ \pi+\pi n)$
+
+2. Решите систему уравнений $\begin{cases} x + y = \pi \\ \cos x - \cos y = 1 \end{cases}$
+ A) $(\pm\frac{\pi}{6}+2\pi n;\ \pi\mp\frac{\pi}{6}-2\pi n)$
+ B) $(\pm\frac{2\pi}{3}+2\pi n;\ \pi\mp\frac{2\pi}{3}-2\pi n)$
+ C) $(\frac{\pi}{3}+2\pi n;\ \frac{\pi}{3}-2\pi n)$
+*D) $(\pm\frac{\pi}{3}+2\pi n;\ \pi\mp\frac{\pi}{3}-2\pi n)$
+
+3. Решите систему уравнений $\begin{cases} y = \sin x \\ y = 1 \end{cases}$
+ A) $(\frac{\pi}{2}+\pi n;\ 1)$
+ B) $(1;\ \frac{\pi}{2}+2\pi n)$
+*C) $(\frac{\pi}{2}+2\pi n;\ 1)$
+ D) $(\pi n;\ 1)$
+
+4. Решите систему уравнений $\begin{cases} \cos x = 0 \\ y = 2x \end{cases}$
+*A) $(\frac{\pi}{2}+\pi n;\ \pi+2\pi n)$
+ B) $(\frac{\pi}{2}+\pi n;\ \frac{\pi}{2}+\pi n)$
+ C) $(\pi n;\ 2\pi n)$
+ D) $(\frac{\pi}{2}+2\pi n;\ \pi+2\pi n)$
+
+5. Решите систему уравнений $\begin{cases} x + y = \frac{\pi}{2} \\ \sin x + \sin y = \sqrt{2} \end{cases}$
+ A) $(\frac{\pi}{4}+\pi n;\ \frac{\pi}{4}-\pi n)$
+ B) $(\frac{\pi}{4}+2\pi n;\ \frac{\pi}{4}+2\pi n)$
+*C) $(\frac{\pi}{4}+2\pi n;\ \frac{\pi}{4}-2\pi n)$
+ D) $(\frac{\pi}{2}+2\pi n;\ -2\pi n)$
+
+6. Сколько решений имеет система $\begin{cases} y = \sin x \\ y = 0 \end{cases}$, если $x \in [0;\ 2\pi]$?
+ A) $2$
+ B) $1$
+ C) $4$
+*D) $3$
+
+7. Решите систему уравнений $\begin{cases} \operatorname{tg} x = 1 \\ x + y = \pi \end{cases}$
+ A) $(\frac{\pi}{4}+\pi n;\ \frac{\pi}{4}-\pi n)$
+ B) $(\frac{\pi}{4}+2\pi n;\ \frac{3\pi}{4}+2\pi n)$
+*C) $(\frac{\pi}{4}+\pi n;\ \frac{3\pi}{4}-\pi n)$
+ D) $(\frac{3\pi}{4}+\pi n;\ \frac{\pi}{4}-\pi n)$
+
+8. Решите систему $\begin{cases} x + y = \frac{\pi}{2} \\ x - y = \frac{\pi}{6} \end{cases}$ и найдите $\sin x + \cos y$
+ A) $1$
+ B) $\frac{\sqrt{3}}{2}$
+ C) $\frac{1+\sqrt{3}}{2}$
+*D) $\sqrt{3}$
+
+9. Решите систему уравнений $\begin{cases} \sin x = 0 \\ \cos y = 1 \end{cases}$
+ A) $(2\pi n;\ \pi k)$
+*B) $(\pi n;\ 2\pi k)$
+ C) $(\pi n;\ \pi k)$
+ D) $(\frac{\pi}{2}+\pi n;\ 2\pi k)$
+
+10. Решите систему уравнений $\begin{cases} y = \cos x \\ y = -1 \end{cases}$
+ A) $(\pi n;\ -1)$
+ B) $(-1;\ \pi+2\pi n)$
+*C) $(\pi+2\pi n;\ -1)$
+ D) $(-\frac{\pi}{2}+2\pi n;\ -1)$
+
+11. Решите систему уравнений $\begin{cases} \sin(x + y) = 0 \\ x - y = 0 \end{cases}$
+ A) $(\pi n;\ \pi n)$
+ B) $(\frac{\pi n}{2};\ -\frac{\pi n}{2})$
+ C) $(\frac{\pi}{2}+\pi n;\ \frac{\pi}{2}+\pi n)$
+*D) $(\frac{\pi n}{2};\ \frac{\pi n}{2})$
+
+12. Сколько решений имеет система $\begin{cases} y = \cos x \\ y = \frac{1}{2} \end{cases}$, если $x \in [0;\ 2\pi]$?
+ A) $1$
+ B) $3$
+*C) $2$
+ D) $4$
+
+13. Решите систему уравнений $\begin{cases} \operatorname{tg} x = \sqrt{3} \\ y = x - \frac{\pi}{3} \end{cases}$
+ A) $(\frac{\pi}{3}+\pi n;\ \frac{2\pi}{3}+\pi n)$
+ B) $(\frac{\pi}{6}+\pi n;\ -\frac{\pi}{6}+\pi n)$
+ C) $(\frac{\pi}{3}+2\pi n;\ 2\pi n)$
+*D) $(\frac{\pi}{3}+\pi n;\ \pi n)$
+
+14. Решите систему уравнений $\begin{cases} \cos x = 1 \\ \sin y = 1 \end{cases}$
+ A) $(\pi n;\ \frac{\pi}{2}+\pi k)$
+ B) $(2\pi n;\ \pi k)$
+ C) $(\frac{\pi}{2}+2\pi n;\ 2\pi k)$
+*D) $(2\pi n;\ \frac{\pi}{2}+2\pi k)$
+
+15. Решите систему уравнений $\begin{cases} x + y = \pi \\ \sin x = 1 \end{cases}$
+ A) $(\frac{\pi}{2}+\pi n;\ \frac{\pi}{2}-\pi n)$
+*B) $(\frac{\pi}{2}+2\pi n;\ \frac{\pi}{2}-2\pi n)$
+ C) $(\frac{\pi}{2}+2\pi n;\ \frac{3\pi}{2}+2\pi n)$
+ D) $(\pi n;\ \pi-\pi n)$
+
+=== Системы тригонометрических уравнений · Уровень B (средний) ===
+
+1. Решите систему уравнений $\begin{cases} x + y = \frac{\pi}{2} \\ \sin x\cos y = \frac{1}{4} \end{cases}$
+*A) $(\pm\frac{\pi}{6}+\pi n;\ \frac{\pi}{2}\mp\frac{\pi}{6}-\pi n)$
+ B) $(\pm\frac{\pi}{3}+\pi n;\ \frac{\pi}{2}\mp\frac{\pi}{3}-\pi n)$
+ C) $((-1)^n\frac{\pi}{6}+\pi n;\ \frac{\pi}{2}-(-1)^n\frac{\pi}{6}-\pi n)$
+ D) $(\frac{\pi}{6}+2\pi n;\ \frac{\pi}{3}-2\pi n)$
+
+2. Решите систему уравнений $\begin{cases} x + y = \frac{\pi}{2} \\ \sin x + \sin y = 1 \end{cases}$
+ A) $(2\pi n;\ \frac{\pi}{2}-2\pi n)$
+ B) $(\frac{\pi}{4}+2\pi n;\ \frac{\pi}{4}-2\pi n)$
+*C) $(2\pi n;\ \frac{\pi}{2}-2\pi n),\ (\frac{\pi}{2}+2\pi n;\ -2\pi n)$
+ D) $(\pi n;\ \frac{\pi}{2}-\pi n)$
+
+3. Решите систему уравнений $\begin{cases} x + y = \frac{2\pi}{3} \\ \cos x + \cos y = 1 \end{cases}$
+ A) $(\frac{\pi}{3}+\pi n;\ \frac{\pi}{3}-\pi n)$
+ B) $(\frac{\pi}{6}+2\pi n;\ \frac{\pi}{2}-2\pi n)$
+*C) $(\frac{\pi}{3}+2\pi n;\ \frac{\pi}{3}-2\pi n)$
+ D) $(\frac{2\pi}{3}+2\pi n;\ -2\pi n)$
+
+4. Сколько решений имеет система $\begin{cases} y = \sin x \\ y = \cos x \end{cases}$, если $x \in [0;\ 2\pi]$?
+ A) $1$
+*B) $2$
+ C) $3$
+ D) $4$
+
+5. Решите систему уравнений $\begin{cases} \sin x = \cos y \\ x + y = \pi \end{cases}$
+ A) $(\frac{\pi}{4}+\pi n;\ \frac{3\pi}{4}-\pi n)$
+ B) $(-\frac{\pi}{4}+2\pi n;\ \frac{5\pi}{4}+2\pi n)$
+ C) $(\frac{\pi}{2}+\pi n;\ \frac{\pi}{2}-\pi n)$
+*D) $(-\frac{\pi}{4}+\pi n;\ \frac{5\pi}{4}-\pi n)$
+
+6. Сколько решений имеет система $\begin{cases} \sin x + \cos y = 1 \\ x + y = \frac{\pi}{2} \end{cases}$, если $x \in [0;\ 2\pi]$?
+ A) $1$
+ B) $4$
+ C) $3$
+*D) $2$
+
+7. Решите систему уравнений $\begin{cases} x - y = \frac{\pi}{2} \\ \sin x + \sin y = 0 \end{cases}$
+ A) $(\frac{\pi}{4}+2\pi n;\ -\frac{\pi}{4}+2\pi n)$
+ B) $(-\frac{\pi}{4}+\pi n;\ -\frac{3\pi}{4}+\pi n)$
+ C) $(\frac{\pi}{2}+\pi n;\ \pi n)$
+*D) $(\frac{\pi}{4}+\pi n;\ -\frac{\pi}{4}+\pi n)$
+
+8. Решите систему уравнений $\begin{cases} \operatorname{tg} x + \operatorname{tg} y = 2 \\ x + y = \frac{\pi}{2} \end{cases}$
+ A) $(\frac{\pi}{4}+2\pi n;\ \frac{\pi}{4}-2\pi n)$
+*B) $(\frac{\pi}{4}+\pi n;\ \frac{\pi}{4}-\pi n)$
+ C) $(\frac{\pi}{4}+\pi n;\ \frac{\pi}{4}+\pi n)$
+ D) $(\frac{\pi}{3}+\pi n;\ \frac{\pi}{6}-\pi n)$
+
+9. Найдите сумму абсцисс решений системы $\begin{cases} y = \sin x \\ 2y = 1 \end{cases}$, если $x \in [0;\ 2\pi]$
+ A) $\frac{\pi}{3}$
+*B) $\pi$
+ C) $2\pi$
+ D) $\frac{5\pi}{6}$
+
+10. Решите систему уравнений $\begin{cases} \sin x + \sin y = 1 \\ \sin x - \sin y = 0 \end{cases}$
+ A) $((-1)^n\frac{\pi}{6}+\pi n;\ (-1)^n\frac{\pi}{6}+\pi n)$
+*B) $((-1)^n\frac{\pi}{6}+\pi n;\ (-1)^k\frac{\pi}{6}+\pi k)$
+ C) $(\frac{\pi}{6}+2\pi n;\ \frac{\pi}{6}+2\pi k)$
+ D) $((-1)^n\frac{\pi}{3}+\pi n;\ (-1)^k\frac{\pi}{3}+\pi k)$
+
+11. Решите систему уравнений $\begin{cases} \cos(x + y) = 1 \\ \cos(x - y) = 0 \end{cases}$
+ A) $(\frac{\pi}{4}+\pi n;\ -\frac{\pi}{4}+\pi n)$
+ B) $(\frac{\pi}{2}+\pi n+\pi k;\ -\frac{\pi}{2}+\pi n-\pi k)$
+ C) $(\frac{\pi}{4}+2\pi n+\frac{\pi k}{2};\ \frac{\pi}{4}+2\pi n-\frac{\pi k}{2})$
+*D) $(\frac{\pi}{4}+\pi n+\frac{\pi k}{2};\ -\frac{\pi}{4}+\pi n-\frac{\pi k}{2})$
+
+12. Решите систему уравнений $\begin{cases} x + y = \pi \\ \cos x\cos y = -\frac{1}{4} \end{cases}$
+ A) $(\pm\frac{\pi}{6}+\pi n;\ \pi\mp\frac{\pi}{6}-\pi n)$
+ B) $(\pm\frac{\pi}{3}+2\pi n;\ \pi\mp\frac{\pi}{3}-2\pi n)$
+ C) $(\frac{\pi}{3}+\pi n;\ \frac{\pi}{3}-\pi n)$
+*D) $(\pm\frac{\pi}{3}+\pi n;\ \pi\mp\frac{\pi}{3}-\pi n)$
+
+13. Сколько решений имеет система $\begin{cases} y = \sin 2x \\ y = \sin x \end{cases}$, если $x \in [0;\ 2\pi]$?
+*A) $5$
+ B) $3$
+ C) $4$
+ D) $6$
+
+14. Решите систему уравнений $\begin{cases} x + y = \pi \\ \sin x + \sin y = \sqrt{3} \end{cases}$
+ A) $((-1)^n\frac{\pi}{6}+\pi n;\ \pi-(-1)^n\frac{\pi}{6}-\pi n)$
+*B) $((-1)^n\frac{\pi}{3}+\pi n;\ \pi-(-1)^n\frac{\pi}{3}-\pi n)$
+ C) $(\pm\frac{\pi}{3}+2\pi n;\ \pi\mp\frac{\pi}{3}-2\pi n)$
+ D) $(\frac{\pi}{3}+\pi n;\ \frac{2\pi}{3}-\pi n)$
+
+15. Решите систему $\begin{cases} x + y = \frac{\pi}{2} \\ \operatorname{tg} x = 2 \end{cases}$ и найдите $\operatorname{tg} y$
+*A) $\frac{1}{2}$
+ B) $2$
+ C) $-2$
+ D) $-\frac{1}{2}$
+
+=== Системы тригонометрических уравнений · Уровень C (сложный) ===
+
+1. Решите систему $\begin{cases} \sin x\cos y = \frac{3}{4} \\ \cos x\sin y = \frac{1}{4} \end{cases}$, если $x, y \in \left[0;\ \frac{\pi}{2}\right]$
+*A) $(\frac{\pi}{3};\ \frac{\pi}{6})$
+ B) $(\frac{\pi}{6};\ \frac{\pi}{3})$
+ C) $(\frac{\pi}{4};\ \frac{\pi}{4})$
+ D) $(\frac{\pi}{3};\ \frac{\pi}{3})$
+
+2. Решите систему уравнений $\begin{cases} x + y = \frac{\pi}{3} \\ \sin x\sin y = \frac{1}{4} \end{cases}$
+ A) $(\frac{\pi}{6}+2\pi n;\ \frac{\pi}{6}-2\pi n)$
+ B) $(\frac{\pi}{6}+\pi n;\ \frac{\pi}{6}+\pi n)$
+ C) $(\frac{\pi}{3}+\pi n;\ -\pi n)$
+*D) $(\frac{\pi}{6}+\pi n;\ \frac{\pi}{6}-\pi n)$
+
+3. Решите систему уравнений $\begin{cases} \operatorname{tg} x + \operatorname{tg} y = 2 \\ \cos x\cos y = \frac{1}{2} \end{cases}$
+ A) $(\frac{\pi}{4}+\pi n;\ \frac{\pi}{4}-\pi n)$
+ B) $(\frac{\pi}{4}+2\pi n;\ \frac{\pi}{4}+2\pi k)$
+*C) $(\frac{\pi}{4}+\pi(n+k);\ \frac{\pi}{4}+\pi(n-k))$
+ D) $(\frac{\pi}{4}+\pi(n+k);\ \frac{\pi}{4}-\pi(n-k))$
+
+4. Сколько решений имеет система $\begin{cases} y = \sin x \\ y = \frac{2x}{\pi} \end{cases}$?
+*A) $3$
+ B) $1$
+ C) $2$
+ D) $5$
+
+5. Решите систему уравнений $\begin{cases} \sin^2 x = \cos x\cos y \\ \cos^2 x = \sin x\sin y \end{cases}$
+ A) $(\frac{\pi}{4}+\pi k;\ \frac{\pi}{4}+\pi k-2\pi n)$
+ B) $(\frac{\pi}{4}+\frac{\pi k}{2};\ \frac{\pi}{4}-\frac{\pi k}{2})$
+ C) $(\frac{\pi}{4}+2\pi k;\ \frac{\pi}{4}+2\pi n)$
+*D) $(\frac{\pi}{4}+\frac{\pi k}{2};\ \frac{\pi}{4}+\frac{\pi k}{2}-2\pi n)$
+
+6. Найдите сумму абсцисс решений системы $\begin{cases} y = \cos x \\ y = \cos 2x \end{cases}$, если $x \in [0;\ 2\pi]$
+ A) $2\pi$
+*B) $4 \pi$
+ C) $3\pi$
+ D) $6\pi$
+
+7. Сколько решений имеет система $\begin{cases} \sin x + \cos y = 0 \\ \sin^2 x + \cos^2 y = \frac{1}{2} \end{cases}$, если $x, y \in [0;\ 2\pi]$?
+ A) $4$
+ B) $2$
+ C) $16$
+*D) $8$
+
+8. Решите систему уравнений $\begin{cases} x + y = \frac{\pi}{4} \\ \operatorname{tg} x + \operatorname{tg} y = 1 \end{cases}$
+*A) $(\pi n;\ \frac{\pi}{4}-\pi n),\ (\frac{\pi}{4}-\pi n;\ \pi n)$
+ B) $(\pi n;\ \frac{\pi}{4}-\pi n)$
+ C) $(\frac{\pi}{8}+\pi n;\ \frac{\pi}{8}-\pi n)$
+ D) $(\frac{\pi}{4}+\pi n;\ -\pi n)$
+
+9. Система $\begin{cases} \sin x + \sin y = 1 \\ \cos x + \cos y = \sqrt{3} \end{cases}$ имеет решения. Найдите $\cos(x - y)$
+ A) $\frac{1}{2}$
+ B) $0$
+*C) $1$
+ D) $-\frac{1}{2}$
+
+10. Сколько решений имеет система $\begin{cases} y = \cos x \\ y = \frac{x}{2\pi} \end{cases}$?
+ A) $3$
+ B) $4$
+*C) $5$
+ D) $6$
+
+11. Решите систему уравнений $\begin{cases} \sin x\sin y = \frac{3}{4} \\ \operatorname{tg} x\operatorname{tg} y = 3 \end{cases}$
+*A) $(\pm\frac{\pi}{3}+\pi(k+n);\ \pm\frac{\pi}{3}+\pi(k-n))$
+ B) $(\pm\frac{\pi}{6}+\pi(k+n);\ \pm\frac{\pi}{6}+\pi(k-n))$
+ C) $(\frac{\pi}{3}+\pi n;\ \frac{\pi}{3}+\pi k)$
+ D) $(\pm\frac{\pi}{3}+2\pi n;\ \mp\frac{\pi}{3}+2\pi k)$
+
+12. Сколько решений имеет система $\begin{cases} \sin x = \sin y \\ x + 2y = \pi \end{cases}$, если $x \in [0;\ 2\pi]$?
+ A) $2$
+ B) $4$
+*C) $3$
+ D) $1$
+
+13. Найдите сумму абсцисс решений системы $\begin{cases} y = \operatorname{tg} x \\ y = \sin 2x \end{cases}$, если $x \in [0;\ \pi]$
+*A) $2 \pi$
+ B) $\pi$
+ C) $\frac{3\pi}{2}$
+ D) $\frac{5\pi}{2}$
+
+14. Решите систему уравнений $\begin{cases} x - y = \frac{\pi}{3} \\ \cos^2 x - \sin^2 y = \frac{1}{4} \end{cases}$
+ A) $(\frac{\pi}{3}+\pi n;\ \pi n)$
+ B) $(\frac{\pi}{6}+\pi n;\ -\frac{\pi}{6}+\pi n)$
+*C) $(\frac{\pi}{3}+\pi n;\ \pi n),\ (\pi n;\ -\frac{\pi}{3}+\pi n)$
+ D) $(\frac{\pi}{3}+2\pi n;\ 2\pi n),\ (2\pi n;\ -\frac{\pi}{3}+2\pi n)$
+
+15. Решите систему уравнений $\begin{cases} \operatorname{tg} x\operatorname{tg} y = \frac{1}{3} \\ x + y = \frac{\pi}{3} \end{cases}$
+*A) $(\frac{\pi}{6}+\pi n;\ \frac{\pi}{6}-\pi n)$
+ B) $(\frac{\pi}{6}+\pi n;\ \frac{\pi}{6}+\pi n)$
+ C) $(\frac{\pi}{3}+\pi n;\ -\pi n)$
+ D) $(\frac{\pi}{6}+2\pi n;\ \frac{\pi}{6}-2\pi n)$
+
+=== Системы тригонометрических неравенств · Уровень A (базовый) ===
+
+1. Решите систему неравенств $\begin{cases} \sin x > 0 \\ \cos x > 0 \end{cases}$
+ A) $(2\pi n;\ \pi+2\pi n)$
+ B) $(\pi n;\ \frac{\pi}{2}+\pi n)$
+*C) $(2\pi n;\ \frac{\pi}{2}+2\pi n)$
+ D) $(-\frac{\pi}{2}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+
+2. Решите систему неравенств $\begin{cases} \sin x \ge 0 \\ \cos x \le 0 \end{cases}$
+ A) $(\frac{\pi}{2}+2\pi n;\ \pi+2\pi n)$
+ B) $[2\pi n;\ \pi+2\pi n]$
+ C) $[\pi+2\pi n;\ \frac{3\pi}{2}+2\pi n]$
+*D) $[\frac{\pi}{2}+2\pi n;\ \pi+2\pi n]$
+
+3. Решите систему неравенств $\begin{cases} \sin x > \frac{1}{2} \\ \cos x > 0 \end{cases}$
+*A) $(\frac{\pi}{6}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+ B) $(\frac{\pi}{6}+2\pi n;\ \frac{5\pi}{6}+2\pi n)$
+ C) $(2\pi n;\ \frac{\pi}{6}+2\pi n)$
+ D) $(\frac{\pi}{3}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+
+4. Решите систему неравенств $\begin{cases} \cos x < \frac{1}{2} \\ \sin x > 0 \end{cases}$
+ A) $(\frac{\pi}{3}+2\pi n;\ \frac{5\pi}{3}+2\pi n)$
+ B) $(2\pi n;\ \frac{\pi}{3}+2\pi n)$
+ C) $(\frac{\pi}{6}+2\pi n;\ \pi+2\pi n)$
+*D) $(\frac{\pi}{3}+2\pi n;\ \pi+2\pi n)$
+
+5. Решите систему неравенств $\begin{cases} \operatorname{tg} x > 0 \\ \sin x < 0 \end{cases}$
+ A) $(\pi n;\ \frac{\pi}{2}+\pi n)$
+*B) $(\pi+2\pi n;\ \frac{3\pi}{2}+2\pi n)$
+ C) $(2\pi n;\ \frac{\pi}{2}+2\pi n)$
+ D) $(\frac{3\pi}{2}+2\pi n;\ 2\pi+2\pi n)$
+
+6. Решите систему неравенств $\begin{cases} \sin x > 0 \\ x^2 < 4 \end{cases}$
+ A) $(-2;\ 2)$
+*B) $(0;\ 2)$
+ C) $(0;\ \pi)$
+ D) $(-2;\ 0)$
+
+7. Решите систему неравенств $\begin{cases} \cos x > 0 \\ 0 < x < 2\pi \end{cases}$
+ A) $(0;\ \frac{\pi}{2})$
+ B) $(\frac{\pi}{2};\ \frac{3\pi}{2})$
+ C) $(0;\ \pi)$
+*D) $(0;\ \frac{\pi}{2})\cup(\frac{3 \pi}{2};\ 2 \pi)$
+
+8. Решите систему неравенств $\begin{cases} \sin x < 0 \\ \cos x > 0 \end{cases}$
+ A) $(\frac{\pi}{2}+2\pi n;\ \pi+2\pi n)$
+*B) $(-\frac{\pi}{2}+2\pi n;\ 2\pi n)$
+ C) $(-\pi+2\pi n;\ 2\pi n)$
+ D) $(-\frac{\pi}{2}+\pi n;\ \pi n)$
+
+9. Решите систему неравенств $\begin{cases} \sin x \ge \frac{\sqrt{2}}{2} \\ \cos x \ge \frac{\sqrt{2}}{2} \end{cases}$
+*A) $\frac{\pi}{4}+2\pi n$
+ B) нет решений
+ C) $[\frac{\pi}{4}+2\pi n;\ \frac{3\pi}{4}+2\pi n]$
+ D) $\frac{\pi}{4}+\pi n$
+
+10. Решите систему неравенств $\begin{cases} \sin x > \frac{1}{2} \\ \cos x > \frac{\sqrt{3}}{2} \end{cases}$
+ A) $(-\frac{\pi}{6}+2\pi n;\ \frac{\pi}{6}+2\pi n)$
+ B) $(\frac{\pi}{6}+2\pi n;\ \frac{5\pi}{6}+2\pi n)$
+ C) $\frac{\pi}{6}+2\pi n$
+*D) нет решений
+
+11. Сколько целых решений имеет система $\begin{cases} \sin x > 0 \\ 0 \le x \le 10 \end{cases}$?
+ A) $5$
+ B) $7$
+*C) $6$
+ D) $3$
+
+12. Решите систему неравенств $\begin{cases} \cos x \ge 0 \\ -\pi \le x \le \pi \end{cases}$
+ A) $(-\frac{\pi}{2};\ \frac{\pi}{2})$
+ B) $[0;\ \pi]$
+ C) $[0;\ \frac{\pi}{2}]$
+*D) $[- \frac{\pi}{2};\ \frac{\pi}{2}]$
+
+13. Решите систему неравенств $\begin{cases} \operatorname{tg} x \ge 1 \\ \cos x > 0 \end{cases}$
+*A) $[\frac{\pi}{4}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+ B) $[\frac{\pi}{4}+\pi n;\ \frac{\pi}{2}+\pi n)$
+ C) $[\frac{\pi}{4}+2\pi n;\ \frac{\pi}{2}+2\pi n]$
+ D) $[\pi+2\pi n;\ \frac{5\pi}{4}+2\pi n)$
+
+14. Решите систему неравенств $\begin{cases} \cos x < 0 \\ 0 < x < 4 \end{cases}$
+ A) $(\frac{\pi}{2};\ \frac{3\pi}{2})$
+*B) $(\frac{\pi}{2};\ 4)$
+ C) $(0;\ 4)$
+ D) $(0;\ \frac{\pi}{2})$
+
+15. Решите систему неравенств $\begin{cases} \sin x > 0 \\ \operatorname{tg} x < 0 \end{cases}$
+ A) $(\frac{\pi}{2}+\pi n;\ \pi+\pi n)$
+ B) $(2\pi n;\ \frac{\pi}{2}+2\pi n)$
+*C) $(\frac{\pi}{2}+2\pi n;\ \pi+2\pi n)$
+ D) $(\frac{3\pi}{2}+2\pi n;\ 2\pi+2\pi n)$
+
+=== Системы тригонометрических неравенств · Уровень B (средний) ===
+
+1. Решите систему неравенств $\begin{cases} \sin x > \frac{1}{2} \\ \cos x < \frac{\sqrt{3}}{2} \end{cases}$
+ A) $(\frac{\pi}{3}+2\pi n;\ \frac{5\pi}{6}+2\pi n)$
+*B) $(\frac{\pi}{6}+2\pi n;\ \frac{5\pi}{6}+2\pi n)$
+ C) $(\frac{\pi}{6}+2\pi n;\ \frac{11\pi}{6}+2\pi n)$
+ D) $(\frac{\pi}{6}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+
+2. Решите систему неравенств $\begin{cases} \sin x \ge \frac{1}{2} \\ \cos x \ge \frac{1}{2} \end{cases}$
+ A) $(\frac{\pi}{6}+2\pi n;\ \frac{\pi}{3}+2\pi n)$
+*B) $[\frac{\pi}{6}+2\pi n;\ \frac{\pi}{3}+2\pi n]$
+ C) $[\frac{\pi}{6}+2\pi n;\ \frac{5\pi}{6}+2\pi n]$
+ D) $[-\frac{\pi}{3}+2\pi n;\ \frac{\pi}{3}+2\pi n]$
+
+3. Решите систему неравенств $\begin{cases} \sin x \le 0 \\ -2\pi \le x \le 0 \end{cases}$
+ A) $[-\pi;\ 0]$
+*B) $\{- 2 \pi\}\cup[- \pi;\ 0]$
+ C) $[-2\pi;\ -\pi]$
+ D) $[-2\pi;\ 0]$
+
+4. Решите систему неравенств $\begin{cases} \sin 2x > 0 \\ \sin x < 0 \end{cases}$
+ A) $(\pi n;\ \frac{\pi}{2}+\pi n)$
+*B) $(\pi+2\pi n;\ \frac{3\pi}{2}+2\pi n)$
+ C) $(\frac{3\pi}{2}+2\pi n;\ 2\pi+2\pi n)$
+ D) $(\pi+2\pi n;\ 2\pi+2\pi n)$
+
+5. Решите систему неравенств $\begin{cases} \operatorname{tg} x < 1 \\ \sin x > 0 \end{cases}$
+*A) $(2\pi n;\ \frac{\pi}{4}+2\pi n)\cup(\frac{\pi}{2}+2\pi n;\ \pi+2\pi n)$
+ B) $(2\pi n;\ \frac{\pi}{4}+2\pi n)$
+ C) $(\frac{\pi}{4}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+ D) $(2\pi n;\ \frac{\pi}{4}+2\pi n]\cup(\frac{\pi}{2}+2\pi n;\ \pi+2\pi n)$
+
+6. Решите систему неравенств $\begin{cases} \cos 2x > 0 \\ \sin x > 0 \end{cases}$
+ A) $(\frac{\pi}{4}+2\pi n;\ \frac{3\pi}{4}+2\pi n)$
+*B) $(2\pi n;\ \frac{\pi}{4}+2\pi n)\cup(\frac{3\pi}{4}+2\pi n;\ \pi+2\pi n)$
+ C) $(2\pi n;\ \frac{\pi}{4}+2\pi n)$
+ D) $(-\frac{\pi}{4}+\pi n;\ \frac{\pi}{4}+\pi n)$
+
+7. Решите систему неравенств $\begin{cases} \sin x < 0 \\ x^2 \le 16 \end{cases}$
+ A) $[-4;\ -\pi)\cup(\pi;\ 4]$
+ B) $[-4;\ 0)$
+*C) $(- \pi;\ 0)\cup(\pi;\ 4]$
+ D) $(-\pi;\ 0)\cup(\pi;\ 4)$
+
+8. Сколько целых решений имеет система $\begin{cases} \cos x > 0 \\ x^2 < 30 \end{cases}$?
+ A) $3$
+ B) $7$
+*C) $5$
+ D) $11$
+
+9. Решите систему неравенств $\begin{cases} \sin x \ge 0 \\ \cos x \ge 0 \\ \operatorname{tg} x \le 1 \end{cases}$
+ A) $[2\pi n;\ \frac{\pi}{2}+2\pi n]$
+ B) $[\pi n;\ \frac{\pi}{4}+\pi n]$
+ C) $[\frac{\pi}{4}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+*D) $[2\pi n;\ \frac{\pi}{4}+2\pi n]$
+
+10. Решите систему неравенств $\begin{cases} \cos x > -\frac{1}{2} \\ \sin x < \frac{\sqrt{3}}{2} \end{cases}$
+ A) $(-\frac{2\pi}{3}+2\pi n;\ \frac{2\pi}{3}+2\pi n)$
+ B) $(-\frac{\pi}{3}+2\pi n;\ \frac{\pi}{3}+2\pi n)$
+ C) $(\frac{\pi}{3}+2\pi n;\ \frac{2\pi}{3}+2\pi n)$
+*D) $(-\frac{2\pi}{3}+2\pi n;\ \frac{\pi}{3}+2\pi n)$
+
+11. Решите систему неравенств $\begin{cases} \sin x > 0 \\ \cos 2x < 0 \end{cases}$
+ A) $(\frac{\pi}{4}+\pi n;\ \frac{3\pi}{4}+\pi n)$
+ B) $(2\pi n;\ \frac{\pi}{4}+2\pi n)$
+ C) $[\frac{\pi}{4}+2\pi n;\ \frac{3\pi}{4}+2\pi n]$
+*D) $(\frac{\pi}{4}+2\pi n;\ \frac{3\pi}{4}+2\pi n)$
+
+12. Найдите сумму целых решений системы $\begin{cases} \sin x > 0 \\ \cos x < 0 \\ -10 \le x \le 10 \end{cases}$
+ A) $22$
+ B) $-8$
+*C) $8$
+ D) $5$
+
+13. Решите систему неравенств $\begin{cases} \operatorname{tg} x > 1 \\ \operatorname{tg} x < \sqrt{3} \end{cases}$
+ A) $(\frac{\pi}{4}+2\pi n;\ \frac{\pi}{3}+2\pi n)$
+ B) $(\frac{\pi}{6}+\pi n;\ \frac{\pi}{4}+\pi n)$
+*C) $(\frac{\pi}{4}+\pi n;\ \frac{\pi}{3}+\pi n)$
+ D) $[\frac{\pi}{4}+\pi n;\ \frac{\pi}{3}+\pi n]$
+
+14. Решите систему неравенств $\begin{cases} 2\cos x - 1 \ge 0 \\ 2\sin x + 1 \ge 0 \end{cases}$
+ A) $[-\frac{\pi}{3}+2\pi n;\ \frac{\pi}{3}+2\pi n]$
+*B) $[-\frac{\pi}{6}+2\pi n;\ \frac{\pi}{3}+2\pi n]$
+ C) $[-\frac{\pi}{6}+2\pi n;\ \frac{7\pi}{6}+2\pi n]$
+ D) $(-\frac{\pi}{6}+2\pi n;\ \frac{\pi}{3}+2\pi n)$
+
+15. Найдите наименьшее натуральное решение системы $\begin{cases} \sin x < 0 \\ \cos x < 0 \end{cases}$
+ A) $3$
+ B) $5$
+*C) $4$
+ D) $1$
+
+=== Системы тригонометрических неравенств · Уровень C (сложный) ===
+
+1. Решите систему неравенств $\begin{cases} \sin x + \cos x > 1 \\ \sin x - \cos x > 0 \end{cases}$
+ A) $(2\pi n;\ \frac{\pi}{2}+2\pi n)$
+ B) $(\frac{\pi}{4}+2\pi n;\ \frac{5\pi}{4}+2\pi n)$
+ C) $(2\pi n;\ \frac{\pi}{4}+2\pi n)$
+*D) $(\frac{\pi}{4}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+
+2. Решите систему неравенств $\begin{cases} \sin 2x > 0 \\ \cos x > \sin x \end{cases}$
+ A) $(\pi n;\ \frac{\pi}{4}+\pi n)$
+ B) $(2\pi n;\ \frac{\pi}{4}+2\pi n)$
+*C) $(2\pi n;\ \frac{\pi}{4}+2\pi n)\cup(\frac{5\pi}{4}+2\pi n;\ \frac{3\pi}{2}+2\pi n)$
+ D) $(2\pi n;\ \frac{\pi}{4}+2\pi n)\cup(\pi+2\pi n;\ \frac{5\pi}{4}+2\pi n)$
+
+3. Решите систему неравенств $\begin{cases} \sin x \ge 0 \\ x^2 \le 4\pi^2 \end{cases}$
+ A) $[-2\pi;\ -\pi]\cup[0;\ \pi]$
+ B) $[0;\ \pi]$
+*C) $[- 2 \pi;\ - \pi]\cup[0;\ \pi]\cup\{2 \pi\}$
+ D) $[-\pi;\ 0]\cup[\pi;\ 2\pi]$
+
+4. Найдите сумму целых решений системы $\begin{cases} \cos x \le 0 \\ x^2 - 7x \le 0 \end{cases}$
+*A) $9$
+ B) $6$
+ C) $10$
+ D) $12$
+
+5. Решите систему неравенств $\begin{cases} -1 \le \operatorname{tg} x \le 1 \\ \sin x \ge 0 \end{cases}$
+*A) $[2\pi n;\ \frac{\pi}{4}+2\pi n]\cup[\frac{3\pi}{4}+2\pi n;\ \pi+2\pi n]$
+ B) $[-\frac{\pi}{4}+\pi n;\ \frac{\pi}{4}+\pi n]$
+ C) $[2\pi n;\ \frac{\pi}{4}+2\pi n]$
+ D) $[\frac{\pi}{4}+2\pi n;\ \frac{3\pi}{4}+2\pi n]$
+
+6. Решите систему неравенств $\begin{cases} \cos x > 0 \\ \sin x > \frac{1}{2} \\ \operatorname{tg} x < \sqrt{3} \end{cases}$
+ A) $(\frac{\pi}{6}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+ B) $(\frac{\pi}{6}+\pi n;\ \frac{\pi}{3}+\pi n)$
+*C) $(\frac{\pi}{6}+2\pi n;\ \frac{\pi}{3}+2\pi n)$
+ D) $(\frac{\pi}{3}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+
+7. Сколько целых решений имеет система $\begin{cases} \sin x \ge \frac{1}{2} \\ 0 \le x \le 20 \end{cases}$?
+ A) $6$
+ B) $8$
+ C) $9$
+*D) $7$
+
+8. Решите систему неравенств $\begin{cases} \sin x > \cos x \\ \sin x\cos x > 0 \end{cases}$
+ A) $(\frac{\pi}{4}+2\pi n;\ \frac{5\pi}{4}+2\pi n)$
+ B) $(\frac{\pi}{4}+\pi n;\ \frac{\pi}{2}+\pi n)$
+*C) $(\frac{\pi}{4}+2\pi n;\ \frac{\pi}{2}+2\pi n)\cup(\pi+2\pi n;\ \frac{5\pi}{4}+2\pi n)$
+ D) $(\frac{\pi}{4}+2\pi n;\ \frac{\pi}{2}+2\pi n)\cup(\frac{5\pi}{4}+2\pi n;\ \frac{3\pi}{2}+2\pi n)$
+
+9. Решите систему неравенств $\begin{cases} 2\cos^2 x + \cos x - 1 \le 0 \\ \sin x > 0 \end{cases}$
+*A) $[\frac{\pi}{3}+2\pi n;\ \pi+2\pi n)$
+ B) $[\frac{\pi}{3}+2\pi n;\ \pi+2\pi n]$
+ C) $[\frac{\pi}{3}+2\pi n;\ \frac{5\pi}{3}+2\pi n]$
+ D) $(2\pi n;\ \frac{\pi}{3}+2\pi n]$
+
+10. Решите систему неравенств $\begin{cases} \operatorname{tg} x > 0 \\ x^2 < 9 \end{cases}$
+ A) $(0;\ \frac{\pi}{2})$
+ B) $(-\frac{\pi}{2};\ \frac{\pi}{2})$
+*C) $(-3;\ - \frac{\pi}{2})\cup(0;\ \frac{\pi}{2})$
+ D) $(-3;\ -\frac{\pi}{2})\cup(\frac{\pi}{2};\ 3)$
+
+11. Найдите наибольшее целое решение системы $\begin{cases} \cos x < 0 \\ \sin x > 0 \\ x < 30 \end{cases}$
+ A) $27$
+*B) $28$
+ C) $29$
+ D) $26$
+
+12. Решите систему неравенств $\begin{cases} \sin x + \sqrt{3}\cos x \ge 0 \\ \sin x \ge 0 \end{cases}$
+ A) $[-\frac{\pi}{3}+2\pi n;\ \frac{2\pi}{3}+2\pi n]$
+ B) $[2\pi n;\ \pi+2\pi n]$
+*C) $[2\pi n;\ \frac{2\pi}{3}+2\pi n]$
+ D) $[2\pi n;\ \frac{\pi}{3}+2\pi n]$
+
+13. Решите систему неравенств $\begin{cases} \sin^2 x > \frac{1}{4} \\ \cos x > 0 \end{cases}$
+ A) $(\frac{\pi}{6}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+ B) $(-\frac{\pi}{6}+2\pi n;\ \frac{\pi}{6}+2\pi n)$
+ C) $(\frac{\pi}{6}+\pi n;\ \frac{\pi}{2}+\pi n)$
+*D) $(-\frac{\pi}{2}+2\pi n;\ -\frac{\pi}{6}+2\pi n)\cup(\frac{\pi}{6}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+
+14. Сколько целых решений имеет система $\begin{cases} \cos x \le 0 \\ 1 \le x \le 20 \end{cases}$?
+*A) $9$
+ B) $10$
+ C) $8$
+ D) $6$
+
+15. Решите систему неравенств $\begin{cases} 2\sin x > 1 \\ 2\cos x < 1 \\ \operatorname{tg} x < 0 \end{cases}$
+ A) $(\frac{\pi}{3}+2\pi n;\ \frac{5\pi}{6}+2\pi n)$
+ B) $(\frac{\pi}{2}+2\pi n;\ \pi+2\pi n)$
+ C) $(\frac{\pi}{3}+2\pi n;\ \frac{\pi}{2}+2\pi n)$
+*D) $(\frac{\pi}{2}+2\pi n;\ \frac{5\pi}{6}+2\pi n)$
