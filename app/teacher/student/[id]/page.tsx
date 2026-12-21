@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireTeacher, type Profile } from '@/lib/auth';
 import { getDoneSet, summarize, pct } from '@/lib/progress';
-import { getResults, scoreColor, type TestInfo } from '@/lib/tests';
+import { getResults, scoreColor, byLevel, type TestInfo } from '@/lib/tests';
 import Shell from '@/components/Shell';
 import Icon from '@/components/Icon';
 import { getGroups } from '@/lib/groups';
@@ -31,6 +31,7 @@ export default async function StudentProgress({ params, searchParams }: { params
   const tests: TestInfo[] = (testRows ?? []).map((t) => ({ id: t.id, unit_id: t.unit_id, title: t.title, question_count: t.questions.length }));
   const testsByUnit = new Map<string, TestInfo[]>();
   for (const t of tests) testsByUnit.set(t.unit_id, [...(testsByUnit.get(t.unit_id) ?? []), t]);
+  for (const list of testsByUnit.values()) list.sort(byLevel);
   const bests = [...results.byTest.values()];
   const avg = bests.length ? Math.round(bests.reduce((a, b) => a + b.percent, 0) / bests.length) : null;
   const sumScore = bests.reduce((a, b) => a + b.score, 0), sumMax = bests.reduce((a, b) => a + b.max, 0);

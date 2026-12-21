@@ -4,6 +4,7 @@ import { SECTIONS } from '@/lib/course';
 import Shell from '@/components/Shell';
 import { fmtDate } from '@/lib/mock';
 import RenameTest from '@/components/RenameTest';
+import { byLevel } from '@/lib/tests';
 import RetakeRequests, { RetakeFlash } from '@/components/RetakeRequests';
 
 type Row = { id: string; track: string; unit_id: string; title: string; questions: unknown[]; published: boolean; created_at: string; due_at: string | null; opens_at: string | null };
@@ -26,6 +27,7 @@ export default async function TeacherTests({ searchParams }: { searchParams: Pro
   }
   const byUnit = new Map<string, Row[]>();
   for (const t of all.filter((t) => t.track === 'ent')) byUnit.set(t.unit_id, [...(byUnit.get(t.unit_id) ?? []), t]);
+  for (const list of byUnit.values()) list.sort(byLevel);
   const g6 = all.filter((t) => t.track === 'g6').reverse();
   const sel = SECTIONS.find((s) => s.num === sp.s) ?? SECTIONS[0];
   const entCount = all.filter((t) => t.track === 'ent').length;
