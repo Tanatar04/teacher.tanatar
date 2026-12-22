@@ -7,13 +7,16 @@ import Shell from '@/components/Shell';
 import StartTestLink from '@/components/StartTestLink';
 import InstallApp from '@/components/InstallApp';
 import Icon from '@/components/Icon';
+import { NIS, isNis, nisLevel } from '@/lib/nis';
 
 const TINTS = [['#EEF0FA', '#4F46E5'], ['#DCFCE7', '#16A34A'], ['#FEF3C7', '#D97706'], ['#FCE7F3', '#DB2777'], ['#E0F2FE', '#0284C7'], ['#EDE9FE', '#7C3AED']];
 
 export default async function Grade6() {
   const { supabase, user, profile } = await requireStudent('g6');
   const [byUnit, results] = await Promise.all([listTests(supabase, 'g6'), getResults(supabase, user.id, 'g6')]);
-  const tests = [...byUnit.values()].flat().reverse(); // новые сверху
+  const own = [...byUnit.values()].flat().filter((t) => !isNis(t.unit_id)).reverse(); // тесты учителя: новые сверху
+  const nisTests = NIS.flatMap((s) => s.topics.flatMap((tp) => byUnit.get(tp.id) ?? [])); // НЗМ: по порядку тем, A → B → C
+  const tests = [...own, ...nisTests];
   const solved = tests.filter((t) => results.byTest.has(t.id));
   const avg = solved.length ? Math.round(solved.reduce((a, t) => a + results.byTest.get(t.id)!.percent, 0) / solved.length) : null;
   const st = streak(results.rows.map((r) => r.created_at));
@@ -47,7 +50,7 @@ export default async function Grade6() {
         </section>
       </div>
 
-      <h2 style={{ fontSize: 22, margin: '8px 0 16px' }}>{t('Все тесты', 'Барлық тесттер')}</h2>
+      {(own.length > 0 || nisTests.length === 0) && <h2 style={{ fontSize: 22, margin: '8px 0 16px' }}>{nisTests.length ? t('Тесты от учителя', 'Мұғалімнің тесттері') : t('Все тесты', 'Барлық тесттер')}</h2>}
       {tests.length === 0 ? (
         <div className="card" style={{ textAlign: 'center', padding: 48, border: '2px dashed #C9CCE0', boxShadow: 'none', background: 'transparent' }}>
           <div style={{ fontSize: 44 }}>📝</div>
@@ -55,8 +58,8 @@ export default async function Grade6() {
           <p className="muted">{t('Как только учитель опубликует тест, он появится здесь.', 'Мұғалім тест жариялаған кезде, ол осында шығады.')}</p>
         </div>
       ) : (
-        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}>
-          {tests.map((t, i) => {
+        own.length > 0 && <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}>
+          {own.map((t, i) => {
             const b = results.byTest.get(t.id);
             const dueMs = t.due_at ? new Date(t.due_at).getTime() : null;
             const late = !b && dueMs !== null && dueMs < Date.now();
@@ -79,6 +82,52 @@ export default async function Grade6() {
             );
           })}
         </div>
+      )}
+
+      {nisTests.length > 0 && (
+        <>
+          <h2 style={{ fontSize: 22, margin: '28px 0 4px' }}>{t('Подготовка к НИШ: темы 5–6 классов', 'НЗМ-ге дайындық: 5–6 сынып тақырыптары')}</h2>
+          <p className="muted" style={{ marginBottom: 16 }}>{t('По каждой теме 3 теста по 15 вопросов: A — базовый, B — средний, C — сложный.', 'Әр тақырып бойынша 15 сұрақтан 3 тест: A — базалық, B — орта, C — күрделі.')}</p>
+          {[5, 6].map((g) => {
+            const secs = NIS.filter((s) => s.grade === g && s.topics.some((tp) => byUnit.has(tp.id)));
+            if (!secs.length) return null;
+            return (
+              <div key={g} style={{ marginBottom: 20 }}>
+                <h3 style={{ fontSize: 18, margin: '0 0 10px' }}>{g}-{t('й класс', 'сынып')}</h3>
+                <div className="grid" style={{ gap: 10 }}>
+                  {secs.map((s) => {
+                    const list = s.topics.flatMap((tp) => byUnit.get(tp.id) ?? []);
+                    const done = list.filter((x) => results.byTest.has(x.id)).length;
+                    return (
+                      <details key={s.num} className="mist-group">
+                        <summary>
+                          <span className="dot">{s.num}</span>
+                          <span style={{ flex: 1 }}>{s.name}</span>
+                          <span className={'chip' + (done === list.length ? ' green' : '')}>{done}/{list.length}</span>
+                        </summary>
+                        <div className="nis-topics">
+                          {s.topics.filter((tp) => byUnit.has(tp.id)).map((tp, j) => (
+                            <div key={tp.id} className="nis-row">
+                              <span className="nis-name"><span className="muted">{g}.{s.num}.{j + 1}</span> {tp.name}</span>
+                              <span className="nis-lv">
+                                {byUnit.get(tp.id)!.map((x) => {
+                                  const b = results.byTest.get(x.id), lv = nisLevel(x.title);
+                                  return b
+                                    ? <Link key={x.id} href={`/test/${x.id}`} className={'lv ' + scoreColor(b.percent)} title={x.title}>{lv} · {b.percent}%</Link>
+                                    : <StartTestLink key={x.id} href={`/test/${x.id}`} className="lv" title={x.title} count={x.question_count} lang={lang}>{lv} <span className="hide-xs">{L(lv === 'A' ? 'базовый' : lv === 'B' ? 'средний' : 'сложный', lv === 'A' ? 'базалық' : lv === 'B' ? 'орта' : 'күрделі')}</span></StartTestLink>;
+                                })}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </details>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </>
       )}
     </Shell>
   );

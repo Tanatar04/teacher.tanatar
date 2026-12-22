@@ -23,10 +23,11 @@ export function fmtGiven(q: PublicQ, given: string | null | undefined, lang: 'ru
 export type TestInfo = { id: string; unit_id: string; title: string; question_count: number; opens_at?: string | null; due_at?: string | null; created_at?: string };
 export type Best = { score: number; max: number; percent: number; tries: number };
 
-/** Порядок уровней в названии: «Уровень A» → B → C, остальные тесты — после них. */
+/** Порядок уровней в названии: «Уровень A» / «A деңгейі» → B → C, остальные тесты — после них. */
 export const levelRank = (title: string) => {
-  const m = title.match(/Уровень\s+([ABCАВС])/);
-  return m ? ({ A: 0, А: 0, B: 1, В: 1, C: 2, С: 2 } as Record<string, number>)[m[1]] : 3;
+  const m = title.match(/Уровень\s+([ABCАВС])|([ABCАВС])\s+деңгей/);
+  const l = m ? m[1] ?? m[2] : null;
+  return l ? ({ A: 0, А: 0, B: 1, В: 1, C: 2, С: 2 } as Record<string, number>)[l] : 3;
 };
 export const byLevel = (a: { title: string }, b: { title: string }) => levelRank(a.title) - levelRank(b.title);
 

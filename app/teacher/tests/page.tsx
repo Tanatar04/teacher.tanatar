@@ -5,6 +5,7 @@ import Shell from '@/components/Shell';
 import { fmtDate } from '@/lib/mock';
 import RenameTest from '@/components/RenameTest';
 import { byLevel } from '@/lib/tests';
+import { NIS, isNis } from '@/lib/nis';
 import RetakeRequests, { RetakeFlash } from '@/components/RetakeRequests';
 
 type Row = { id: string; track: string; unit_id: string; title: string; questions: unknown[]; published: boolean; created_at: string; due_at: string | null; opens_at: string | null };
@@ -29,6 +30,10 @@ export default async function TeacherTests({ searchParams }: { searchParams: Pro
   for (const t of all.filter((t) => t.track === 'ent')) byUnit.set(t.unit_id, [...(byUnit.get(t.unit_id) ?? []), t]);
   for (const list of byUnit.values()) list.sort(byLevel);
   const g6 = all.filter((t) => t.track === 'g6').reverse();
+  const g6own = g6.filter((t) => !isNis(t.unit_id));
+  const nisBy = new Map<string, Row[]>();
+  for (const t of all.filter((t) => t.track === 'g6' && isNis(t.unit_id))) nisBy.set(t.unit_id, [...(nisBy.get(t.unit_id) ?? []), t]);
+  for (const list of nisBy.values()) list.sort(byLevel);
   const sel = SECTIONS.find((s) => s.num === sp.s) ?? SECTIONS[0];
   const entCount = all.filter((t) => t.track === 'ent').length;
 
@@ -76,7 +81,35 @@ export default async function TeacherTests({ searchParams }: { searchParams: Pro
             <p className="muted" style={{ marginBottom: 18 }}>Создайте первый — ученики 6 класса сразу увидят его у себя.</p>
             <Link className="btn" href="/teacher/tests/edit?track=g6">+ Создать тест</Link>
           </div>
-        ) : <div className="card" style={{ padding: 12 }}>{g6.map((t) => <TestLine key={t.id} t={t} />)}</div>
+        ) : (
+          <>
+            {g6own.length > 0 && <div className="card" style={{ padding: 12 }}>{g6own.map((t) => <TestLine key={t.id} t={t} />)}</div>}
+            {nisBy.size > 0 && (
+              <>
+                <h2 style={{ fontSize: 20, margin: '24px 0 4px' }}>НЗМ (НИШ) · 5–6 класс</h2>
+                <p className="muted" style={{ marginBottom: 12 }}>По каждой теме 3 теста (A — базовый, B — средний, C — сложный). Нажмите на раздел, чтобы открыть.</p>
+                <div className="grid" style={{ gap: 10 }}>
+                  {NIS.filter((s) => s.topics.some((tp) => nisBy.has(tp.id))).map((s) => {
+                    const n = s.topics.reduce((a, tp) => a + (nisBy.get(tp.id)?.length ?? 0), 0);
+                    return (
+                      <details key={`${s.grade}-${s.num}`} className="mist-group">
+                        <summary><span className="chip">{s.grade} класс</span><span style={{ flex: 1 }}>{s.num}. {s.name}</span><span className="muted small">{n} тестов</span></summary>
+                        <div className="card" style={{ padding: 12, marginTop: 6 }}>
+                          {s.topics.filter((tp) => nisBy.has(tp.id)).map((tp, j) => (
+                            <div key={tp.id} style={{ padding: '8px 4px', borderBottom: '1px solid #F3F4F8' }}>
+                              <div style={{ fontWeight: 600, marginBottom: 4 }}><span className="muted">{s.grade}.{s.num}.{j + 1}</span> {tp.name}</div>
+                              {nisBy.get(tp.id)!.map((t) => <div key={t.id} style={{ paddingLeft: 16 }}><TestLine t={t} /></div>)}
+                            </div>
+                          ))}
+                        </div>
+                      </details>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+          </>
+        )
       ) : (
         <>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
