@@ -4,6 +4,7 @@ import { SECTIONS } from '@/lib/course';
 import Shell from '@/components/Shell';
 import { fmtDate } from '@/lib/mock';
 import RenameTest from '@/components/RenameTest';
+import DeleteTests from '@/components/DeleteTests';
 import { byLevel } from '@/lib/tests';
 import { NIS, isNis } from '@/lib/nis';
 import RetakeRequests, { RetakeFlash } from '@/components/RetakeRequests';
@@ -51,6 +52,7 @@ export default async function TeacherTests({ searchParams }: { searchParams: Pro
         <span className="link">Изменить</span>
       </Link>
       <RenameTest id={t.id} title={t.title} />
+      <DeleteTests ids={[t.id]} what={t.title} />
       <Link className="xl-btn" href={`/teacher/tests/results/${t.id}`} title="Кто сдал, баллы, обнулить результаты">👥<span className="hide-xs"> Результаты</span></Link>
       {st && <a className="xl-btn" href={`/teacher/export?test=${t.id}`} title="Скачать результаты в Excel" download>📊<span className="hide-xs"> Excel</span></a>}
       </div>
@@ -95,9 +97,12 @@ export default async function TeacherTests({ searchParams }: { searchParams: Pro
                       <details key={`${s.grade}-${s.num}`} className="mist-group">
                         <summary><span className="chip">{s.grade} класс</span><span style={{ flex: 1 }}>{s.num}. {s.name}</span><span className="muted small">{n} тестов</span></summary>
                         <div className="card" style={{ padding: 12, marginTop: 6 }}>
+                          <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 4 }}>
+                            <DeleteTests ids={s.topics.flatMap((tp) => (nisBy.get(tp.id) ?? []).map((t) => t.id))} what={`все тесты раздела «${s.name}»`} label="🗑 Удалить весь раздел" />
+                          </div>
                           {s.topics.filter((tp) => nisBy.has(tp.id)).map((tp, j) => (
                             <div key={tp.id} style={{ padding: '8px 4px', borderBottom: '1px solid #F3F4F8' }}>
-                              <div style={{ fontWeight: 600, marginBottom: 4 }}><span className="muted">{s.grade}.{s.num}.{j + 1}</span> {tp.name}</div>
+                              <div style={{ fontWeight: 600, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}><span style={{ flex: 1 }}><span className="muted">{s.grade}.{s.num}.{j + 1}</span> {tp.name}</span>{nisBy.get(tp.id)!.length > 1 && <DeleteTests ids={nisBy.get(tp.id)!.map((t) => t.id)} what={`все тесты темы «${tp.name}»`} label="🗑 Удалить тему" className="btn sm white" />}</div>
                               {nisBy.get(tp.id)!.map((t) => <div key={t.id} style={{ paddingLeft: 16 }}><TestLine t={t} /></div>)}
                             </div>
                           ))}

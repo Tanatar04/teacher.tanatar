@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { requireTeacher } from '@/lib/auth';
 import { getLesson } from '@/lib/course';
 import { deleteTest } from '@/app/actions';
+import ConfirmButton from '@/components/ConfirmButton';
 import type { Question } from '@/lib/tests';
 import Shell from '@/components/Shell';
 import TestEditor from '@/components/TestEditor';
@@ -40,7 +41,7 @@ export default async function EditTest({ searchParams }: { searchParams: Promise
         {init.id && (
           <form action={deleteTest}>
             <input type="hidden" name="id" value={init.id} /><input type="hidden" name="track" value={track} />
-            <button className="btn sm danger">Удалить тест</button>
+            <ConfirmButton className="btn sm danger" text="Удалить этот тест? Результаты учеников по нему тоже удалятся. Отменить нельзя.">Удалить тест</ConfirmButton>
           </form>
         )}
       </div>

@@ -110,8 +110,8 @@ export default async function Grade6() {
                             <div key={tp.id} className="nis-row">
                               <span className="nis-name"><span className="muted">{g}.{s.num}.{j + 1}</span> {tp.name}</span>
                               <span className="nis-lv">
-                                {byUnit.get(tp.id)!.map((x) => {
-                                  const b = results.byTest.get(x.id), lv = nisLevel(x.title);
+                                {byUnit.get(tp.id)!.map((x, k) => {
+                                  const b = results.byTest.get(x.id), lv0 = nisLevel(x.title), lv = lv0 === '?' ? 'ABC'[k] ?? String(k + 1) : lv0;
                                   return b
                                     ? <Link key={x.id} href={`/test/${x.id}`} className={'lv ' + scoreColor(b.percent)} title={x.title}>{lv} · {b.percent}%</Link>
                                     : <StartTestLink key={x.id} href={`/test/${x.id}`} className="lv" title={x.title} count={x.question_count} lang={lang}>{lv} <span className="hide-xs">{L(lv === 'A' ? 'базовый' : lv === 'B' ? 'средний' : 'сложный', lv === 'A' ? 'базалық' : lv === 'B' ? 'орта' : 'күрделі')}</span></StartTestLink>;

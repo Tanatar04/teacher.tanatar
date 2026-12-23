@@ -339,3 +339,14 @@ export async function renameTest(id: string, title: string) {
   revalidatePath('/', 'layout');
   return { ok: true };
 }
+
+/** Учитель удаляет один или несколько тестов (вместе с результатами учеников по ним). */
+export async function deleteTests(ids: string[]) {
+  const { supabase } = await requireTeacher();
+  const list = ids.filter((x) => typeof x === 'string' && x).slice(0, 500);
+  if (!list.length) return { error: 'Нечего удалять.' };
+  const { error, count } = await supabase.from('tests').delete({ count: 'exact' }).in('id', list);
+  if (error) return { error: 'Не удалось удалить: ' + error.message };
+  revalidatePath('/', 'layout');
+  return { ok: true, count: count ?? 0 };
+}
