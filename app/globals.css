@@ -539,3 +539,5 @@ span.pf-av { cursor: default; }
 .nis-lv .lv.green { background: var(--green-soft); color: var(--green-ink); }
 .nis-lv .lv.orange { background: #FEF3C7; color: #92400E; }
 .nis-lv .lv.red { background: var(--red-soft); color: var(--red); }
+.nis-lv .lv.locked { background: #F3F4F6; color: #9CA3AF; cursor: not-allowed; }
+.nis-lv .lv.locked:hover { filter: none; }

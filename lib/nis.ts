@@ -23,3 +23,16 @@ export const NIS: NisSection[] = [
 export const isNis = (unitId: string) => unitId.startsWith('nis');
 /** Деңгей әрпі тест атауынан: «… · A деңгейі» → 'A'. */
 export const nisLevel = (title: string) => title.match(/([ABC])\s+деңгей/)?.[1] ?? '?';
+
+/** Следующий уровень (B, C) открывается, только когда предыдущий сдан больше чем на 70%. */
+export const NIS_PASS = 70;
+/**
+ * Тест, который ученик должен сначала сдать (> NIS_PASS %), чтобы открылся тест `id`; null — тест открыт.
+ * `list` — тесты одной темы в порядке A → B → C, `pct` — лучший процент ученика по тесту.
+ */
+export function nisLockedBy<T extends { id: string }>(list: T[], id: string, pct: (id: string) => number | undefined): T | null {
+  const i = list.findIndex((x) => x.id === id);
+  if (i <= 0) return null;
+  const prev = list[i - 1], p = pct(prev.id);
+  return p !== undefined && p > NIS_PASS ? null : prev;
+}

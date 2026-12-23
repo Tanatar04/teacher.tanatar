@@ -4,7 +4,8 @@ import { requireStudent } from '@/lib/auth';
 import { getLesson } from '@/lib/course';
 import Shell from '@/components/Shell';
 import TestRunner, { Review } from '@/components/TestRunner';
-import { getMyFlags, flagsOf, type PublicQ } from '@/lib/tests';
+import { getMyFlags, flagsOf, listTests, type PublicQ } from '@/lib/tests';
+import { isNis, nisLockedBy, NIS_PASS } from '@/lib/nis';
 import { fmtDate } from '@/lib/mock';
 import RetakeAsk, { type RetakeReq } from '@/components/RetakeAsk';
 import { langOf, tr, fmtDateL } from '@/lib/i18n';
@@ -27,7 +28,18 @@ export default async function TestPage({ params, searchParams }: { params: Promi
   const { data: done } = profile.role !== 'teacher'
     ? await supabase.from('test_results').select('score, max_score, details, created_at').eq('user_id', profile.id).eq('test_id', id).order('created_at').limit(1).maybeSingle()
     : { data: null };
-  const late = !done && profile.role !== 'teacher' && !!t.due_at && new Date(t.due_at).getTime() < Date.now() && !t.started_at;
+  // НЗМ: уровень B/C закрыт, пока предыдущий не сдан больше чем на 70%
+  let locked: { id: string; title: string; pct?: number } | null = null;
+  if (!done && profile.role !== 'teacher' && t.track === 'g6' && isNis(t.unit_id)) {
+    const list = (await listTests(supabase, 'g6')).get(t.unit_id) ?? [];
+    const i = list.findIndex((x) => x.id === id), prev = i > 0 ? list[i - 1] : null;
+    if (prev) {
+      const { data: rs } = await supabase.from('test_results').select('score, max_score').eq('user_id', profile.id).eq('test_id', prev.id);
+      const pct = rs?.length ? Math.max(...rs.map((r) => r.max_score ? Math.round((r.score / r.max_score) * 100) : 0)) : undefined;
+      if (nisLockedBy(list, id, () => pct)) locked = { id: prev.id, title: prev.title, pct };
+    }
+  }
+  const late = !locked && !done && profile.role !== 'teacher' && !!t.due_at && new Date(t.due_at).getTime() < Date.now() && !t.started_at;
   const { data: req } = late || done ? await supabase.from('retake_requests').select('status, reason, created_at, decided_at').eq('user_id', profile.id).eq('test_id', id).order('created_at', { ascending: false }).limit(1).maybeSingle() : { data: null };
   const myFlags = late && !done ? {} : flagsOf(await getMyFlags(supabase, profile.id, id), id);
   const lang = langOf(profile), L = tr(lang);
@@ -53,7 +65,14 @@ export default async function TestPage({ params, searchParams }: { params: Promi
         <div className="grid" style={{ gap: 14, maxWidth: 820 }}>
           {t.questions.map((q, i) => <Review key={i} n={i + 1} q={q} d={(done.details ?? [])[i]} testId={id} flag={myFlags[i] ?? null} lang={lang} />)}
         </div>
-      </>) : late ? (<>
+      </>) : locked ? (
+        <div className="card" style={{ textAlign: 'center', padding: 40, maxWidth: 620 }}>
+          <div style={{ fontSize: 48 }}>🔒</div>
+          <h2 style={{ fontSize: 22, margin: '8px 0 6px' }}>{L('Этот уровень пока закрыт', 'Бұл деңгей әзірге жабық')}</h2>
+          <p className="muted" style={{ marginBottom: 18 }}>{L(`Сначала сдайте «${locked.title}» больше чем на ${NIS_PASS}% (11 из 15).`, `Алдымен «${locked.title}» тестінен ${NIS_PASS}%-дан көп (15-тен 11) жина.`)}{locked.pct !== undefined && <><br />{L(`Ваш результат: ${locked.pct}%. Можно попросить учителя о пересдаче.`, `Сенің нәтижең: ${locked.pct}%. Мұғалімнен қайта тапсыруды сұрауға болады.`)}</>}</p>
+          <Link className="btn" href={`/test/${locked.id}`}>{locked.pct !== undefined ? L('Открыть предыдущий уровень', 'Алдыңғы деңгейді ашу') : L('Перейти к предыдущему уровню', 'Алдыңғы деңгейге өту')} →</Link>
+        </div>
+      ) : late ? (<>
         <div className="card" style={{ textAlign: 'center', padding: 40, maxWidth: 620 }}>
           <div style={{ fontSize: 48 }}>⏰</div>
           <h2 style={{ fontSize: 22, margin: '8px 0 6px' }}>{L('Срок сдачи истёк', 'Тапсыру мерзімі өтіп кетті')}</h2>

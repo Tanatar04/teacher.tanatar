@@ -7,7 +7,7 @@ import Shell from '@/components/Shell';
 import StartTestLink from '@/components/StartTestLink';
 import InstallApp from '@/components/InstallApp';
 import Icon from '@/components/Icon';
-import { NIS, isNis, nisLevel } from '@/lib/nis';
+import { NIS, isNis, nisLevel, nisLockedBy, NIS_PASS } from '@/lib/nis';
 
 const TINTS = [['#EEF0FA', '#4F46E5'], ['#DCFCE7', '#16A34A'], ['#FEF3C7', '#D97706'], ['#FCE7F3', '#DB2777'], ['#E0F2FE', '#0284C7'], ['#EDE9FE', '#7C3AED']];
 
@@ -22,7 +22,11 @@ export default async function Grade6() {
   const st = streak(results.rows.map((r) => r.created_at));
   const lang = langOf(profile), t = tr(lang), L = t;
   const first = profile.full_name.split(' ')[0] || t('друг', 'досым');
-  const next = tests.find((t) => !results.byTest.has(t.id));
+  const pctOf = (id: string) => results.byTest.get(id)?.percent;
+  // НЗМ: B открывается после A > 70%, C — после B > 70%
+  const lockedBy = new Map<string, string>();
+  for (const x of nisTests) { const p = nisLockedBy(byUnit.get(x.unit_id) ?? [], x.id, pctOf); if (p) lockedBy.set(x.id, p.title); }
+  const next = tests.find((t) => !results.byTest.has(t.id) && !lockedBy.has(t.id));
 
   return (
     <Shell profile={profile} active="/g6">
@@ -87,7 +91,7 @@ export default async function Grade6() {
       {nisTests.length > 0 && (
         <>
           <h2 style={{ fontSize: 22, margin: '28px 0 4px' }}>{t('Подготовка к НИШ: темы 5–6 классов', 'НЗМ-ге дайындық: 5–6 сынып тақырыптары')}</h2>
-          <p className="muted" style={{ marginBottom: 16 }}>{t('По каждой теме 3 теста по 15 вопросов: A — базовый, B — средний, C — сложный.', 'Әр тақырып бойынша 15 сұрақтан 3 тест: A — базалық, B — орта, C — күрделі.')}</p>
+          <p className="muted" style={{ marginBottom: 16 }}>{t(`По каждой теме 3 теста по 15 вопросов: A — базовый, B — средний, C — сложный. Следующий уровень откроется, когда предыдущий сдан больше чем на ${NIS_PASS}% (11 из 15).`, `Әр тақырып бойынша 15 сұрақтан 3 тест: A — базалық, B — орта, C — күрделі. Келесі деңгей алдыңғысынан ${NIS_PASS}%-дан көп (15-тен 11) жинағанда ашылады.`)}</p>
           {[5, 6].map((g) => {
             const secs = NIS.filter((s) => s.grade === g && s.topics.some((tp) => byUnit.has(tp.id)));
             if (!secs.length) return null;
@@ -112,6 +116,12 @@ export default async function Grade6() {
                               <span className="nis-lv">
                                 {byUnit.get(tp.id)!.map((x, k) => {
                                   const b = results.byTest.get(x.id), lv0 = nisLevel(x.title), lv = lv0 === '?' ? 'ABC'[k] ?? String(k + 1) : lv0;
+                                  const lk = lockedBy.get(x.id);
+                                  if (!b && lk) {
+                                    const plv = byUnit.get(tp.id)![k - 1] ? (nisLevel(lk) === '?' ? 'ABC'[k - 1] : nisLevel(lk)) : '';
+                                    const tip = L(`Откроется, когда уровень ${plv} будет сдан больше чем на ${NIS_PASS}%`, `${plv} деңгейінен ${NIS_PASS}%-дан көп жинағанда ашылады`);
+                                    return <span key={x.id} className="lv locked" title={tip} aria-disabled="true">🔒 {lv} <span className="hide-xs">{L(`нужно > ${NIS_PASS}% за ${plv}`, `${plv}: ${NIS_PASS}%-дан көп керек`)}</span></span>;
+                                  }
                                   return b
                                     ? <Link key={x.id} href={`/test/${x.id}`} className={'lv ' + scoreColor(b.percent)} title={x.title}>{lv} · {b.percent}%</Link>
                                     : <StartTestLink key={x.id} href={`/test/${x.id}`} className="lv" title={x.title} count={x.question_count} lang={lang}>{lv} <span className="hide-xs">{L(lv === 'A' ? 'базовый' : lv === 'B' ? 'средний' : 'сложный', lv === 'A' ? 'базалық' : lv === 'B' ? 'орта' : 'күрделі')}</span></StartTestLink>;
